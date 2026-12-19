@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>옆집 아줌마</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; height: 100%; min-height: 60px">
+<svg viewBox="0 -40 200 280" style="width: 100%; height: 100%; display: block; overflow: visible" role="img" aria-label="{{label}}">
+<g stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<animateTransform attributeName="transform" type="translate" values="{{idleVals}}" dur="{{idleDur}}" begin="{{begin}}" repeatCount="indefinite"></animateTransform>
+<path d="M20 240 Q26 186 100 182 Q174 186 180 240 Z" fill="#5CC4A8"></path>
+<path d="M100 186 V240" fill="none" stroke-width="3"></path>
+<path d="M96 196 h8 v8 h-8 z" fill="#ddd" stroke-width="2"></path>
+<path d="M76 186 Q88 200 100 190 Q112 200 124 186" fill="#fff" stroke-width="3"></path>
+<circle cx="100" cy="6" r="26" fill="#4A2E1E"></circle>
+<path d="M80 14 q20 -14 40 0" fill="none" stroke="#7A5038" stroke-width="3"></path>
+<path d="M76 26 h48" fill="none" stroke="#FF4F7B" stroke-width="7"></path>
+<path d="M34 112 Q30 44 100 40 Q170 44 166 112 Q168 128 160 140 L40 140 Q32 128 34 112 Z" fill="#4A2E1E"></path>
+<path d="M40 108 Q40 52 100 50 Q160 52 160 108 Q162 150 144 170 Q124 190 100 190 Q76 190 56 170 Q38 150 40 108 Z" fill="#FFE1C4"></path>
+<path d="M44 96 Q56 52 100 50 Q140 52 156 90 Q132 70 104 72 Q90 62 74 74 Q58 76 44 96 Z" fill="#4A2E1E"></path>
+<circle cx="42" cy="132" r="5" fill="#FFD23F" stroke-width="2.5"></circle><circle cx="158" cy="132" r="5" fill="#FFD23F" stroke-width="2.5"></circle>
+<path d="{{brow}}" fill="none" stroke-width="6"></path>
+<g opacity="{{eh}}"><path d="M58 118 q12 -10 24 0 M118 118 q12 -10 24 0" fill="none" stroke-width="5"></path><path d="M54 112 l-6 -4 M146 112 l6 -4" fill="none" stroke-width="3"></path></g>
+<g opacity="{{eo}}"><ellipse cx="70" cy="118" rx="12" ry="12" fill="#fff"></ellipse><ellipse cx="130" cy="118" rx="12" ry="12" fill="#fff"></ellipse><circle cx="{{pxL}}" cy="119" r="{{pr}}" fill="#1b1b1b" stroke="none"></circle><circle cx="{{pxR}}" cy="119" r="{{pr}}" fill="#1b1b1b" stroke="none"></circle>
+<path d="M56 108 l-6 -6 M144 108 l6 -6" fill="none" stroke-width="3"></path></g>
+<g opacity="{{lash}}" fill="none" stroke-width="3"><path d="M58 112 l-6 -3 M142 112 l6 -3"></path></g>
+<path d="M100 122 q-6 12 0 16" fill="none" stroke-width="3"></path>
+<path d="{{mouth}}" fill="{{mf}}"></path>
+<g opacity="{{lip}}" stroke="none" fill="#E8322E"><path d="M86 160 q14 -6 28 0 q-14 4 -28 0 z"></path></g>
+<g opacity="{{bl}}" stroke="none" fill="#FF9EB5"><ellipse cx="56" cy="142" rx="11" ry="6"></ellipse><ellipse cx="144" cy="142" rx="11" ry="6"></ellipse></g>
+<g opacity="{{vein}}" fill="none" stroke="#E8322E" stroke-width="3.5"><path d="M138 70 q6 6 0 12 M152 70 q-6 6 0 12 M140 68 q6 6 12 0 M140 84 q6 -6 12 0"></path></g>
+<g opacity="{{sweat}}" fill="#8FD3FF" stroke-width="3"><path d="M166 80 q9 13 0 20 q-9 -7 0 -20 z"></path><path d="M34 96 q7 10 0 15 q-7 -5 0 -15 z"></path></g>
+<g opacity="{{lines}}" fill="none" stroke-width="2.5"><path d="M70 60 v-14 M84 56 v-16 M100 54 v-18 M116 56 v-16 M130 60 v-14"></path></g>
+<g opacity="{{wave}}">
+<path d="M150 240 Q152 212 162 200 L178 166 Q186 156 194 164 Q196 172 190 180 L178 206 Q174 230 170 240 Z" fill="#5CC4A8"></path>
+<path d="M180 168 q-2 -16 8 -22 q12 -2 12 10 q0 10 -10 14 z" fill="#FFE1C4"></path>
+<path d="M196 138 q8 4 8 12 M206 132 q10 8 8 20" fill="none" stroke-width="2.5"></path>
+</g>
+<g opacity="{{hip}}">
+<path d="M22 240 Q20 214 30 204 L50 200 Q44 220 48 240 Z" fill="#5CC4A8"></path>
+<path d="M28 206 q-10 -10 -2 -20 q10 -4 16 6 z" fill="#FFE1C4"></path>
+<path d="M178 240 Q180 214 170 204 L150 200 Q156 220 152 240 Z" fill="#5CC4A8"></path>
+<path d="M172 206 q10 -10 2 -20 q-10 -4 -16 6 z" fill="#FFE1C4"></path>
+</g>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["smug","angry","shock","meek"],"default":"smug"},"$preview":{"width":240,"height":288}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const base = { eh: 0, eo: 0, lash: 1, lip: 0, bl: 0, vein: 0, sweat: 0, lines: 0, wave: 0, hip: 0, mf: 'none', pxL: 70, pxR: 130, pr: 5,
+      brow: 'M56 100 q14 -6 28 0 M116 100 q14 -6 28 0', mouth: 'M86 160 q14 8 28 0' };
+    const M = {
+      smug: { eh: 1, lip: 1, wave: 1, brow: 'M56 102 q14 -4 28 0 M116 96 q14 -10 28 -2', mouth: 'M84 158 q18 12 34 -6', label: '뻔뻔한 옆집 아줌마' },
+      angry: { eo: 1, pr: 4, vein: 1, hip: 1, brow: 'M52 96 l34 12 M148 96 l-34 12', mouth: 'M78 154 q22 -8 44 0 q0 22 -22 24 q-22 -2 -22 -24 z', mf: '#5a1a1a', label: '대드는 옆집 아줌마' },
+      shock: { eo: 1, pr: 2.5, sweat: 1, lines: 1, brow: 'M54 94 q14 -10 30 -4 M116 90 q16 -6 30 4', mouth: 'M94 160 q6 -8 12 0 q0 10 -6 10 q-6 0 -6 -10 z', mf: '#5a1a1a', label: '말이 막힌 옆집 아줌마' },
+      meek: { eo: 1, pr: 3, pxL: 66, pxR: 126, sweat: 1, bl: 0.5, brow: 'M56 104 q14 -12 28 -6 M144 104 q-14 -12 -28 -6', mouth: 'M88 164 q12 -6 24 0', label: '조용해진 옆집 아줌마' }
+    };
+    const m = this.props.mood ?? 'smug';
+    const v = { ...base, ...(M[m] || M.smug) };
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    v.begin = reduced ? 'indefinite' : '0s';
+    v.idleVals = m === 'angry' ? '0 0;-1.4 0;1.4 0;0 0' : (m === 'shock' ? '0 0;0 -4;0 0' : '0 0;0 -2;0 0');
+    v.idleDur = m === 'angry' ? '0.3s' : (m === 'shock' ? '0.5s' : '2.6s');
+    return v;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>나 (2화 사연자)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; height: 100%; min-height: 60px">
+<svg viewBox="0 -40 200 280" style="width: 100%; height: 100%; display: block; overflow: visible" role="img" aria-label="{{label}}">
+<g stroke="#1b1b1b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<animateTransform attributeName="transform" type="translate" values="{{idleVals}}" dur="{{idleDur}}" begin="{{begin}}" repeatCount="indefinite"></animateTransform>
+
+<g opacity="{{bA}}">
+<ellipse cx="56" cy="44" rx="16" ry="16" fill="#FFC93C"></ellipse><ellipse cx="144" cy="44" rx="16" ry="16" fill="#FFC93C"></ellipse>
+<ellipse cx="56" cy="44" rx="7" ry="7" fill="#FFE9A8" stroke-width="2.5"></ellipse><ellipse cx="144" cy="44" rx="7" ry="7" fill="#FFE9A8" stroke-width="2.5"></ellipse>
+<path d="M26 140 Q22 50 100 44 Q178 50 174 140 L160 180 L40 180 Z" fill="#FFC93C"></path>
+</g>
+<g opacity="{{bB}}"><path d="M30 120 Q24 40 100 36 Q176 40 170 120 Q178 160 168 200 Q176 220 160 232 L144 200 Q150 150 146 120 L54 120 Q50 150 56 200 L40 232 Q24 220 32 200 Q22 160 30 120 Z" fill="#8A5A3C"></path>
+<path d="M38 150 q-6 16 4 30 M162 150 q6 16 -4 30 M36 196 q-4 12 4 22 M164 196 q4 12 -4 22" fill="none" stroke="#5E3A22" stroke-width="3"></path></g>
+<g opacity="{{bC}}"><path d="M150 60 Q186 70 182 120 Q178 160 156 178 Q170 140 160 108 Z" fill="#3B2A20"></path><path d="M160 70 q12 4 14 14" fill="none" stroke="#5C4436" stroke-width="3"></path></g>
+
+<path d="M20 240 Q26 186 100 182 Q174 186 180 240 Z" fill="{{top}}"></path>
+<g opacity="{{cA}}"><path d="M84 184 v26 M116 184 v26" fill="none" stroke-width="3"></path><circle cx="84" cy="214" r="4" fill="#fff" stroke-width="2"></circle><circle cx="116" cy="214" r="4" fill="#fff" stroke-width="2"></circle>
+<path d="M60 222 h80 v18 h-80 z" fill="#FFB800" stroke-width="3"></path><path d="M100 222 v18" fill="none" stroke-width="2.5"></path></g>
+<g opacity="{{cB}}"><path d="M34 210 H166 M28 226 H172" fill="none" stroke="#fff" stroke-width="6"></path><path d="M78 186 L100 204 L122 186" fill="#fff" stroke-width="3.5"></path><circle cx="100" cy="216" r="3" fill="#fff" stroke-width="2"></circle><circle cx="100" cy="232" r="3" fill="#fff" stroke-width="2"></circle></g>
+<g opacity="{{cC}}"><path d="M78 184 Q100 198 122 184" fill="none" stroke-width="5" stroke="#3E9C84"></path><path d="M70 214 h60" fill="none" stroke="#fff" stroke-width="2.5" opacity="0"></path>
+<text x="100" y="228" text-anchor="middle" font-family="Black Han Sans" font-size="18" fill="#fff" stroke="none">SLEEP</text></g>
+
+<path d="M40 112 Q38 50 100 48 Q162 50 160 112 Q162 152 142 172 Q122 190 100 190 Q78 190 58 172 Q38 152 40 112 Z" fill="#FFE6D2"></path>
+
+<g opacity="{{hA}}"><path d="M30 150 Q22 50 100 42 Q178 50 170 150 L156 150 Q160 110 152 92 Q136 108 100 106 Q64 108 48 92 Q40 110 44 150 Z" fill="#1F1F2E"></path>
+<path d="M48 92 Q60 96 74 92 L74 106 M126 92 Q140 96 152 92" fill="none" stroke="#1F1F2E" stroke-width="0"></path>
+<path d="M60 64 q40 -16 80 0" fill="none" stroke="#4A4A66" stroke-width="3"></path></g>
+<g opacity="{{hB}}"><path d="M40 120 Q36 46 100 42 Q164 46 160 120 Q150 84 128 74 Q110 92 70 90 Q50 96 40 120 Z" fill="#8A5A3C"></path>
+<path d="M44 78 Q100 40 156 78" fill="none" stroke="#E8322E" stroke-width="9"></path><path d="M44 78 Q100 40 156 78" fill="none" stroke="#FF8FAB" stroke-width="3"></path>
+<path d="M70 90 q10 -10 4 -18 M96 86 q8 -10 2 -16" fill="none" stroke="#5E3A22" stroke-width="2.5"></path></g>
+<g opacity="{{hC}}"><path d="M38 116 Q34 44 100 40 Q166 44 162 116 Q156 76 120 70 Q130 84 110 92 Q100 72 80 80 Q60 82 38 116 Z" fill="#3B2A20"></path>
+<circle cx="150" cy="58" r="9" fill="#FF4F7B" stroke-width="3"></circle>
+<path d="M82 52 q18 -8 36 0" fill="none" stroke="#5C4436" stroke-width="3"></path></g>
+
+<ellipse cx="42" cy="124" rx="7" ry="11" fill="#FFE6D2" opacity="{{earShow}}"></ellipse><ellipse cx="158" cy="124" rx="7" ry="11" fill="#FFE6D2" opacity="{{earShow}}"></ellipse>
+
+<path d="{{brow}}" fill="none" stroke="{{browC}}" stroke-width="6"></path>
+<g opacity="{{eOpen}}">
+<ellipse cx="72" cy="120" rx="14" ry="16" fill="#fff"></ellipse><ellipse cx="128" cy="120" rx="14" ry="16" fill="#fff"></ellipse>
+<circle cx="{{pxL}}" cy="{{py}}" r="{{pr}}" fill="#2B1B12" stroke="none"></circle><circle cx="{{pxR}}" cy="{{py}}" r="{{pr}}" fill="#2B1B12" stroke="none"></circle>
+<circle cx="{{hxL}}" cy="{{hy}}" r="{{hr}}" fill="#fff" stroke="none"></circle><circle cx="{{hxR}}" cy="{{hy}}" r="{{hr}}" fill="#fff" stroke="none"></circle>
+<path d="M58 108 l-7 -5 M60 104 l-4 -7 M142 108 l7 -5 M140 104 l4 -7" fill="none" stroke-width="3"></path>
+</g>
+<g opacity="{{eLid}}" fill="#FFE6D2" stroke-width="3.5"><path d="M56 108 Q72 100 88 108 L88 120 Q72 116 56 120 Z M112 108 Q128 100 144 108 L144 120 Q128 116 112 120 Z"></path></g>
+<g opacity="{{eHappy}}" fill="none" stroke-width="5"><path d="M58 124 q14 -16 28 0 M114 124 q14 -16 28 0"></path><path d="M56 118 l-6 -3 M144 118 l6 -3" stroke-width="3"></path></g>
+<g opacity="{{eSqueeze}}" fill="none" stroke-width="5"><path d="M58 110 l24 10 l-24 10 M142 110 l-24 10 l24 10"></path></g>
+<g opacity="{{eHeart}}" fill="#FF4F7B" stroke-width="3">
+<g transform="translate(72 120)"><g><animateTransform attributeName="transform" type="scale" values="1;1.3;1" dur="0.7s" begin="{{begin}}" repeatCount="indefinite" additive="sum"></animateTransform><path d="M0 13 l-15 -15 a8 8 0 0 1 15 -11 a8 8 0 0 1 15 11 z"></path></g></g>
+<g transform="translate(128 120)"><g><animateTransform attributeName="transform" type="scale" values="1.2;1;1.2" dur="0.7s" begin="{{begin}}" repeatCount="indefinite" additive="sum"></animateTransform><path d="M0 13 l-15 -15 a8 8 0 0 1 15 -11 a8 8 0 0 1 15 11 z"></path></g></g>
+</g>
+<g opacity="{{dark}}" fill="none" stroke="#7A5A8A" stroke-width="3"><path d="M58 140 q14 6 28 0 M114 140 q14 6 28 0 M60 146 q12 4 24 0 M116 146 q12 4 24 0"></path></g>
+<g opacity="{{glasses}}" fill="none" stroke-width="4"><circle cx="72" cy="122" r="21"></circle><circle cx="128" cy="122" r="21"></circle><path d="M93 120 q7 -5 14 0 M51 118 l-10 -4 M149 118 l10 -4"></path>
+<path d="M60 110 l8 -6 M116 110 l8 -6" stroke="#fff" stroke-width="3"></path></g>
+
+<path d="M100 128 q-4 8 0 10" fill="none" stroke-width="3"></path>
+<path d="{{mouth}}" fill="{{mf}}"></path>
+<g opacity="{{teeth}}" stroke-width="2.5"><path d="M80 158 h40 v10 h-40 z" fill="#fff"></path><path d="M90 158 v10 M100 158 v10 M110 158 v10" fill="none"></path></g>
+<g opacity="{{tongue}}"><path d="M88 172 q12 -8 24 0 q-12 6 -24 0 z" fill="#FF7A8A" stroke-width="2.5"></path></g>
+<g opacity="{{bl}}" stroke="none" fill="#FF8FAB"><ellipse cx="58" cy="146" rx="13" ry="7"></ellipse><ellipse cx="142" cy="146" rx="13" ry="7"></ellipse></g>
+<g opacity="{{vein}}" fill="none" stroke="#E8322E" stroke-width="3.5"><path d="M134 62 q6 6 0 12 M148 62 q-6 6 0 12 M136 60 q6 6 12 0 M136 76 q6 -6 12 0"></path></g>
+<g opacity="{{sweat}}" fill="#8FD3FF" stroke-width="3"><path d="M164 86 q9 13 0 20 q-9 -7 0 -20 z"></path><path d="M34 104 q7 10 0 15 q-7 -5 0 -15 z"></path></g>
+<g opacity="{{gloom}}" fill="none" stroke="#5B6EA8" stroke-width="3"><path d="M62 54 v-18 M78 50 v-22 M94 48 v-24 M110 48 v-24 M126 50 v-22 M142 54 v-18"></path></g>
+<g opacity="{{steam}}" fill="#fff" stroke-width="3"><path d="M40 40 q-12 -10 -4 -22 q10 -6 14 4 q10 -8 16 2 q4 12 -8 16 z"></path><path d="M150 36 q-10 -12 0 -22 q10 -4 14 6 q10 -6 14 4 q2 12 -10 14 z"></path></g>
+<g opacity="{{sparkle}}" fill="#FFD23F" stroke-width="2.5"><path d="M24 70 l5 12 l12 5 l-12 5 l-5 12 l-5 -12 l-12 -5 l12 -5 z"></path><path d="M178 60 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4 z"></path></g>
+<g opacity="{{zz}}"><text x="160" y="30" font-family="Black Han Sans" font-size="22" fill="#5B6EA8" stroke="none">z</text><text x="176" y="12" font-family="Black Han Sans" font-size="28" fill="#5B6EA8" stroke="none">Z</text></g>
+
+<g opacity="{{hCover}}">
+<path d="M22 240 Q18 200 26 170 L44 160 Q42 200 46 240 Z" fill="{{top}}"></path><path d="M178 240 Q182 200 174 170 L156 160 Q158 200 154 240 Z" fill="{{top}}"></path>
+<path d="M24 144 q-6 -26 12 -34 q16 -2 18 14 q2 20 -12 30 z" fill="#FFE6D2"></path><path d="M176 144 q6 -26 -12 -34 q-16 -2 -18 14 q-2 20 12 30 z" fill="#FFE6D2"></path>
+<path d="M36 114 v14 M44 112 v16 M164 114 v14 M156 112 v16" fill="none" stroke-width="2"></path>
+</g>
+<g opacity="{{hCup}}">
+<path d="M164 240 Q170 200 178 170 L166 156 Q156 200 150 240 Z" fill="{{top}}"></path>
+<path d="M168 104 q-10 4 -8 22 q4 16 16 18 q10 -4 8 -20 q-4 -16 -16 -20 z" fill="#FFE6D2"></path>
+<path d="M170 112 q4 8 4 18" fill="none" stroke-width="2.5"></path>
+<path d="M192 104 q8 10 0 24 M202 96 q12 16 0 36" fill="none" stroke-width="3"></path>
+</g>
+<g opacity="{{hFists}}">
+<path d="M14 240 Q16 214 34 206 L52 214 Q40 226 42 240 Z M186 240 Q184 214 166 206 L148 214 Q160 226 158 240 Z" fill="{{top}}"></path>
+<circle cx="40" cy="200" r="15" fill="#FFE6D2"></circle><circle cx="160" cy="200" r="15" fill="#FFE6D2"></circle>
+<path d="M30 196 h18 M30 204 h18 M150 196 h18 M150 204 h18" fill="none" stroke-width="2"></path>
+<path d="M14 182 l-8 -6 M18 172 l-4 -10 M186 182 l8 -6 M182 172 l4 -10" fill="none" stroke-width="2.5"></path>
+</g>
+<g opacity="{{hCheer}}">
+<path d="M20 240 Q20 200 30 160 L44 104 L58 110 L46 170 Q40 210 44 240 Z" fill="{{top}}"></path>
+<circle cx="50" cy="96" r="15" fill="#FFE6D2"></circle><path d="M40 92 h18 M40 100 h18" fill="none" stroke-width="2"></path>
+<path d="M26 74 l-8 -8 M42 70 l-2 -12 M60 74 l6 -10" fill="none" stroke-width="3"></path>
+</g>
+<g opacity="{{hPray}}">
+<path d="M44 240 Q66 222 88 226 L92 240 Z" fill="{{top}}"></path><path d="M156 240 Q134 222 112 226 L108 240 Z" fill="{{top}}"></path>
+<path d="M86 238 Q82 204 100 192 Q118 204 114 238 Z" fill="#FFE6D2"></path><path d="M100 196 V236" fill="none" stroke-width="2.5"></path>
+</g>
+<g opacity="{{hKnock}}">
+<path d="M150 240 Q154 210 166 196 L178 170 L190 176 L180 202 Q172 226 172 240 Z" fill="{{top}}"></path>
+<path d="M176 168 q-6 -14 6 -20 q12 -2 14 10 q0 10 -10 14 z" fill="#FFE6D2"></path>
+<path d="M182 152 h10 M180 160 h12" fill="none" stroke-width="2"></path>
+</g>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["calm","zombie","noise","awkward","fume","listen","shock","cheer","fan"],"default":"calm"},"look":{"editor":"enum","options":["a","b","c"],"default":"a"},"$preview":{"width":240,"height":288}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const L = this.props.look ?? 'a';
+    const base = { eOpen: 1, eLid: 0, eHappy: 0, eSqueeze: 0, eHeart: 0, dark: 0, teeth: 0, tongue: 0, bl: 0.35, vein: 0, sweat: 0, gloom: 0, steam: 0, sparkle: 0, zz: 0,
+      hCover: 0, hCup: 0, hFists: 0, hCheer: 0, hPray: 0, hKnock: 0, mf: 'none', pxL: 72, pxR: 128, py: 122, pr: 8, hxL: 76, hxR: 132, hy: 116, hr: 3.5,
+      brow: 'M58 98 q14 -7 28 0 M114 98 q14 -7 28 0', mouth: 'M88 160 q12 8 24 0' };
+    const M = {
+      calm: { mouth: 'M86 158 q14 10 28 0', label: '평소의 나' },
+      zombie: { eLid: 1, dark: 1, gloom: 1, zz: 1, bl: 0, pr: 6, py: 124, hy: 120, brow: 'M58 102 q14 -4 28 0 M114 102 q14 -4 28 0', mouth: 'M90 162 q10 -4 20 0', label: '잠 못 잔 좀비' },
+      noise: { eOpen: 0, eSqueeze: 1, hCover: 1, sweat: 1, vein: 1, bl: 0, brow: 'M56 96 l30 10 M144 96 l-30 10', mouth: 'M80 156 q20 -8 40 0 v12 q-20 6 -40 0 z', mf: '#fff', teeth: 1, label: '귀 막고 괴로움' },
+      awkward: { eHappy: 1, eOpen: 0, sweat: 1, hKnock: 1, brow: 'M58 100 q14 -10 28 -4 M142 100 q-14 -10 -28 -4', mouth: 'M84 160 q6 -6 12 0 q6 6 12 0 q6 -6 12 0', label: '어색하게 항의' },
+      fume: { eLid: 1, vein: 1, steam: 1, hFists: 1, bl: 0.6, pr: 7, brow: 'M56 94 l30 12 M144 94 l-30 12', mouth: 'M84 164 q16 -10 32 0', label: '부글부글' },
+      listen: { eLid: 0.6, hCup: 1, pxL: 80, pxR: 136, hxL: 83, hxR: 139, pr: 6, brow: 'M58 100 q14 -4 28 0 M114 94 q14 -8 28 0', mouth: 'M92 162 q8 -4 16 0', label: '창문에 귀 기울임' },
+      shock: { pr: 3, hr: 0, sweat: 1, gloom: 1, brow: 'M56 92 q14 -12 30 -4 M114 88 q16 -8 30 4', mouth: 'M84 154 q16 -6 32 0 q2 26 -16 28 q-18 -2 -16 -28 z', mf: '#5a1a1a', tongue: 1, bl: 0, label: '경악' },
+      cheer: { eOpen: 0, eHappy: 1, hCheer: 1, sparkle: 1, bl: 0.7, mouth: 'M80 154 q20 -6 40 0 q-2 22 -20 22 q-18 0 -20 -22 z', mf: '#5a1a1a', tongue: 1, label: '속이 뻥!' },
+      fan: { eOpen: 0, eHeart: 1, hPray: 1, sparkle: 1, bl: 1, mouth: 'M84 156 q16 16 32 0 z', mf: '#5a1a1a', label: '아저씨 팬 됨' }
+    };
+    const m = this.props.mood ?? 'calm';
+    const v = { ...base, ...(M[m] || M.calm) };
+    v.top = L === 'a' ? '#FFC93C' : (L === 'b' ? '#5B8DEF' : '#5CC4A8');
+    v.bA = L === 'a' ? 1 : 0; v.bB = L === 'b' ? 1 : 0; v.bC = L === 'c' ? 1 : 0;
+    v.hA = v.bA; v.hB = v.bB; v.hC = v.bC; v.cA = v.bA; v.cB = v.bB; v.cC = v.bC;
+    v.glasses = L === 'a' ? 1 : 0;
+    v.earShow = L === 'a' ? 0 : 1;
+    v.browC = L === 'a' ? '#1F1F2E' : (L === 'b' ? '#5E3A22' : '#3B2A20');
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    v.begin = reduced ? 'indefinite' : '0s';
+    const shaky = m === 'noise' || m === 'fume' || m === 'shock';
+    v.idleVals = shaky ? '0 0;-1.4 1;1.4 -1;0 0' : (m === 'cheer' ? '0 0;0 -6;0 0' : '0 0;0 -2;0 0');
+    v.idleDur = shaky ? '0.28s' : (m === 'cheer' ? '0.5s' : '2.6s');
+    return v;
+  }
+}
+</script>
+</body>
+</html>
