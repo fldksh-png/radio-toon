@@ -84,7 +84,7 @@ class Component extends DCLogic {
   componentWillUnmount() { if (this.lvI) clearInterval(this.lvI); this.stopAll(); if (this.tt) clearTimeout(this.tt); if (this.iv) clearInterval(this.iv); if (this.rt) clearTimeout(this.rt); if (this.bt) clearTimeout(this.bt); }
   share() {
     const SHARE_URL = 'https://toon.cocoranggames.com/s/1/', SITE = 'https://toon.cocoranggames.com/';
-    const text = '📻 라디오 레전드 사연툰\n[화장실에서 받은 고백(?)]\n\n짝사랑 오빠한테 고백받는 그 순간…\n하필 장에서 2차 신호가 왔다 💩\n\n결말 듣고 3초간 말을 잃음ㅋㅋㅋ\n너도 들어봐 (소리 켜고!)' + (SHARE_URL ? '\n' + SHARE_URL : '');
+    const text = SHARE_URL;
     const done = (m) => this.setState({ shareMsg: m });
     const copy = () => {
       try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); document.body.removeChild(t); if (ok) { done('복사 완료!'); return; } } catch (e) {}
@@ -93,7 +93,7 @@ class Component extends DCLogic {
     // 폰: 시스템 공유창 → 카톡 앱으로 바로 (링크는 미리보기 카드로 보임)
     const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
     if (mobile && navigator.share) {
-      navigator.share({ title: '라디오 레전드 사연툰', text }).then(() => { if (window.gtag) window.gtag('event', 'share', { method: 'native' }); }, (e) => { if (!e || e.name !== 'AbortError') copy(); });
+      navigator.share({ url: SHARE_URL }).then(() => { if (window.gtag) window.gtag('event', 'share', { method: 'native' }); }, (e) => { if (!e || e.name !== 'AbortError') copy(); });
       return;
     }
     try {
@@ -106,7 +106,7 @@ class Component extends DCLogic {
         return;
       }
     } catch (e) {}
-    if (navigator.share) navigator.share({ title: '라디오 레전드 사연툰', text }).then(() => done(''), (e) => { if (!e || e.name !== 'AbortError') copy(); });
+    if (navigator.share) navigator.share({ url: SHARE_URL }).then(() => done(''), (e) => { if (!e || e.name !== 'AbortError') copy(); });
     else copy();
   }
   lvTick() {
