@@ -83,7 +83,7 @@ class Component extends DCLogic {
   }
   componentWillUnmount() { if (this.lvI) clearInterval(this.lvI); this.stopAll(); if (this.tt) clearTimeout(this.tt); if (this.iv) clearInterval(this.iv); if (this.rt) clearTimeout(this.rt); if (this.bt) clearTimeout(this.bt); }
   share() {
-    const SHARE_URL = 'https://toon.cocoranggames.com/';
+    const SHARE_URL = 'https://toon.cocoranggames.com/s/1/', SITE = 'https://toon.cocoranggames.com/';
     const text = '📻 라디오 레전드 사연툰\n[화장실에서 받은 고백(?)]\n\n짝사랑 오빠한테 고백받는 그 순간…\n하필 장에서 2차 신호가 왔다 💩\n\n결말 듣고 3초간 말을 잃음ㅋㅋㅋ\n너도 들어봐 (소리 켜고!)' + (SHARE_URL ? '\n' + SHARE_URL : '');
     const done = (m) => this.setState({ shareMsg: m });
     const copy = () => {
@@ -100,7 +100,7 @@ class Component extends DCLogic {
       if (window.Kakao && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
         window.Kakao.Share.sendDefault({ objectType: 'feed',
           content: { title: '화장실에서 받은 고백(?) | 라디오 레전드 사연툰', description: '짝사랑 오빠한테 고백받는 그 순간… 하필 장에서 2차 신호가 왔다 💩',
-            imageUrl: SHARE_URL + 'img/kakao.png?v=2', imageWidth: 800, imageHeight: 400, link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
+            imageUrl: SITE + 'img/kakao.png?v=2', imageWidth: 800, imageHeight: 400, link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
           buttons: [{ title: '사연 보러가기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }] });
         if (window.gtag) window.gtag('event', 'share', { method: 'kakao' });
         return;
