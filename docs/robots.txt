@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
 Sitemap: https://toon.cocoranggames.com/sitemap.xml
+
+#DaumWebMasterTool:ce829c953894b0e53b1a23752ce0258bdf99632ca6f1791e2d87443ec993294d:arGxi2t6C59i6ialfzgqEw==
