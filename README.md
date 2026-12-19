@@ -1,6 +1,6 @@
 # 라디오 레전드 사연툰
 
-https://toon.cocoranggames.com — 듣고 보는 2분 오디오툰. © 코코랑게임즈
+https://toon.cocoranggames.com — 듣고 보는 2분 오디오툰. © 코코랑 게임즈
 
 - `docs/` : 배포되는 사이트 (GitHub Pages)
 - `src/*.dc.html` : 사연툰 컴포넌트 원본

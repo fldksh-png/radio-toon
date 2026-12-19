@@ -56,9 +56,12 @@ body{margin:0}
 <path d="M86 152 v18 M100 148 v22 M114 152 v18" fill="none" stroke-width="2"></path>
 </g>
 <g opacity="{{shush}}">
-<path d="M120 240 Q124 214 134 204 L118 176 Q114 166 122 162 Q130 162 132 170 L150 206 Q154 228 150 240 Z" fill="#5CC4A8"></path>
-<path d="M112 168 q-2 -10 8 -12 q10 0 10 10 q0 8 -8 10 z" fill="#FFE1C4"></path>
-<path d="M104 166 v-26 q0 -6 6 -6 q6 0 6 6 v26" fill="#FFE1C4" stroke-width="3"></path>
+<path d="M124 240 L156 240 Q150 214 128 190 L106 196 Q114 216 124 240 Z" fill="#5CC4A8"></path>
+<path d="M104 198 q-10 -2 -10 -14 q0 -12 14 -14 q16 0 18 14 q0 12 -10 16 z" fill="#FFE1C4"></path>
+<path d="M104 184 q6 4 14 2 M106 192 q6 3 12 1" fill="none" stroke-width="2.5"></path>
+<rect x="96" y="140" width="12" height="40" rx="6" fill="#FFE1C4" stroke-width="3.5"></rect>
+<path d="M99 146 h6" fill="none" stroke-width="2"></path>
+<path d="M78 150 q-8 -4 -10 -12 M70 158 q-10 0 -14 -6 M128 150 q8 -4 10 -12" fill="none" stroke-width="2.5" opacity=".7"></path>
 </g>
 <g opacity="{{cross}}">
 <path d="M30 240 Q30 212 50 204 Q100 222 150 204 Q170 212 170 240 Z" fill="#5CC4A8"></path>
@@ -92,7 +95,7 @@ class Component extends DCLogic {
       teary: { eTear: 1, bl: 0.6, sweat: 0.6, brow: 'M56 104 q14 -12 28 -6 M144 104 q-14 -12 -28 -6', mouth: 'M84 168 q16 -14 32 0 q-16 -4 -32 0 z', mf: '#5a1a1a', label: '울먹이는 아줌마' },
       stunned: { eDots: 1, pale: 1, soul: 1, lash: 0, brow: 'M58 104 h24 M118 104 h24', mouth: 'M90 164 h20', label: '영혼 나간 아줌마 (K.O.)' },
       meek: { eo: 1, pr: 3, pxL: 66, pxR: 126, sweat: 1, bl: 0.5, brow: 'M56 104 q14 -12 28 -6 M144 104 q-14 -12 -28 -6', mouth: 'M88 164 q12 -6 24 0', label: '조용해진 옆집 아줌마' },
-      whisper: { eh: 1, shush: 1, sweat: 0.6, brow: 'M56 102 q14 -8 28 -4 M144 102 q-14 -8 -28 -4', mouth: 'M94 164 q6 -4 12 0', label: '소곤소곤 아줌마' }
+      whisper: { eSquint: 1, shush: 1, sweat: 0.6, lip: 0, brow: 'M54 98 l30 8 M146 98 l-30 8', mouth: 'M90 162 q10 -6 20 0', label: '소곤소곤 아줌마' }
     };
     const m = this.props.mood ?? 'smug';
     const v = { ...base, ...(M[m] || M.smug) };

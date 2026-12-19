@@ -30,9 +30,9 @@
     a.innerHTML = (h.logo ? '<span class="h-emo h-logo">' + h.logo + '</span>' : '<span class="h-emo">' + h.emoji + '</span>') + '<span class="h-txt"><b>' + h.title + '</b><small>' + h.desc + '</small></span><span class="h-go" style="background:' + h.ac + ';color:#111">' + (h.go || '하러 가기') + '</span>';
     a.addEventListener('click', function () { if (window.gtag) gtag('event', 'house_ad_click', { slot: key, game: h.title }); });
     box.appendChild(a);
-    var lab = w.querySelector('.ad-label'); if (lab) lab.textContent = '코코랑게임즈의 다른 게임';
+    var lab = w.querySelector('.ad-label'); if (lab) lab.textContent = '코코랑 게임즈의 다른 게임';
     w.classList.add('on');
-    if (w.classList.contains('dc-end-ad')) { w.style.display = 'flex'; var l2 = w.querySelector('span'); if (l2) l2.textContent = '코코랑게임즈의 다른 게임'; }
+    if (w.classList.contains('dc-end-ad')) { w.style.display = 'flex'; var l2 = w.querySelector('span'); if (l2) l2.textContent = '코코랑 게임즈의 다른 게임'; }
   }
   function setupAds(root) {
     (root || document).querySelectorAll('[data-ad]').forEach(function (w) {

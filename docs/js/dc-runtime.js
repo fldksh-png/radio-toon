@@ -1,4 +1,4 @@
-/* 작은 컴포넌트 런타임 (코코랑게임즈) — 템플릿: sc-if / sc-for / {{hole}} / dc-import / onClick */
+/* 작은 컴포넌트 런타임 (코코랑 게임즈) — 템플릿: sc-if / sc-for / {{hole}} / dc-import / onClick */
 (function () {
   'use strict';
   var defs = {}, headDone = {};
