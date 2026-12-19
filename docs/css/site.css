@@ -65,3 +65,6 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .rail .house{flex-direction:column;text-align:center;padding:28px 18px;gap:14px;min-height:250px;justify-content:center}
 .rail .h-emo{font-size:56px}.rail .h-txt b{font-size:22px}
 .house-end{font-family:'Noto Sans KR',sans-serif}
+/* 넓은 화면: 헤더를 본문 폭에 맞추고, 광고는 카드 줄 아래로 */
+.top{padding:0 max(16px,calc((100% - 1180px)/2 + 16px))}
+@media (min-width:640px){.ad-in-grid{order:9}}
