@@ -90,6 +90,12 @@ class Component extends DCLogic {
       try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); document.body.removeChild(t); if (ok) { done('복사 완료!'); return; } } catch (e) {}
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done('복사 완료!'), () => done('')); else done('');
     };
+    // 폰: 시스템 공유창 → 카톡 앱으로 바로 (링크는 미리보기 카드로 보임)
+    const mobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    if (mobile && navigator.share) {
+      navigator.share({ title: '라디오 레전드 사연툰', text }).then(() => { if (window.gtag) window.gtag('event', 'share', { method: 'native' }); }, (e) => { if (!e || e.name !== 'AbortError') copy(); });
+      return;
+    }
     try {
       if (window.Kakao && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
         window.Kakao.Share.sendDefault({ objectType: 'feed',
