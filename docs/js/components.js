@@ -331,7 +331,7 @@ class Component extends DCLogic {
       oppaMood: l.om || (oppa ? oppa.m : 'sparkle'),
       oppaL: oppa ? oppa.x : 0, oppaB: oppa ? oppa.b : 0, oppaW: oppa ? oppa.w : 0, oppaH: oppa ? Math.round(oppa.w * 1.4) : 0,
       bottles: Array.from({ length: bottleN }, (_, k) => ({ k, x: 150 + (k % 6) * 22 - Math.floor(k / 6) * 8 })),
-      hasFx: !!fx && !l.fxc, hasFxC: !!fx && !!l.fxc, fxcDelay: still ? 0 : (l.fxc || 0), nextBg: st.boom ? '#999' : '#FFD23F', nextOp: st.boom ? .5 : 1, fx, popCls: pop, fxTop: l.big ? 40 : (isHold ? 140 : 18), fxSize: l.big ? 88 : (fx.length > 6 ? 30 : 40),
+      hasFx: !!fx && !l.fxc, hasFxC: !!fx && !!l.fxc, fxcDelay: still ? 0 : (l.fxc || 0), nextBg: (st.boom || !st.started) ? '#999' : '#FFD23F', nextOp: (st.boom || !st.started) ? .5 : 1, fx, popCls: pop, fxTop: l.big ? 40 : (isHold ? 140 : 18), fxSize: l.big ? 88 : (fx.length > 6 ? 30 : 40),
       fxColor: l.big ? '#fff' : (l.s === 'me' ? '#FF4F7B' : '#FFD23F'),
       shakeCls: l.shakeLoop ? 'shL' : (l.shake ? (st.step % 2 ? 'shA' : 'shB') : ''), burstSpin: l.ono ? 'spin' : '',
       showGut: !isHold && (g !== undefined || !!l.gut), gutStage: l.gut || (gv > 30 ? 'hold' : 'crit'), showOno: !!l.ono, showPray: !!l.pray, patBegin: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'indefinite' : '0s',
@@ -356,7 +356,7 @@ class Component extends DCLogic {
       shownText: l.t.slice(0, st.shown), restText: l.t.slice(st.shown), caret: st.typing ? '▍' : '',
       eqCls: st.typing && !st.sound ? 'eq' : '', bars: hs.map((h, i) => ({ h: st.sound && !still ? 3 + Number((st.lf || '0000000000000')[i < 13 ? 12 - i : i - 13]) * 3.4 : h, d: (i % 7) * 0.07 })),
       next: () => {
-        if (st.boom || Date.now() - (this.lineAt || 0) < 350) return;
+        if (!st.started || st.boom || Date.now() - (this.lineAt || 0) < 350) return;
         if (st.typing && !st.sound) { if (this.tt) clearTimeout(this.tt); this.setState({ shown: l.t.length, typing: false }); return; }
         this.advance();
       },
