@@ -1,6 +1,6 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
-<style>body{margin:0}.tt{position:absolute;left:4%;font-family:'Black Han Sans',sans-serif;-webkit-text-stroke:.16em #111;paint-order:stroke fill;line-height:1.05;white-space:nowrap}</style></head>
+<style>body{margin:0}.sfx{display:none!important}.tt{position:absolute;left:4%;font-family:'Black Han Sans',sans-serif;-webkit-text-stroke:.16em #111;paint-order:stroke fill;line-height:1.05;white-space:nowrap}</style></head>
 <body><div id="f" style="position:relative;overflow:hidden;background:#1b1b1b">
 <div id="s" style="position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0"></div>
 <div style="position:absolute;left:0;right:0;bottom:0;height:55%;background:linear-gradient(transparent,rgba(0,0,0,.6))"></div>
@@ -8,8 +8,8 @@
 <script src="../docs/js/morphdom.min.js"></script><script src="../docs/js/dc-runtime.js"></script><script src="../docs/js/components.js"></script>
 <script>
 var q=new URLSearchParams(location.search),W=+q.get('w'),H=+q.get('h'),f=document.getElementById('f');
-f.style.width=W+'px';f.style.height=H+'px';var k=W/390,s=document.getElementById('s');
-s.style.transform='translate(0,'+(-(+q.get('y')||350)*k)+'px) scale('+k+')';
+f.style.width=W+'px';f.style.height=H+'px';var X=+(q.get('x')||26),CW=+(q.get('cw')||338),k=W/CW,s=document.getElementById('s');
+s.style.transform='translate('+(-X*k)+'px,'+(-(+q.get('y')||350)*k)+'px) scale('+k+')';
 var fs=Math.round(H*0.15);['a','b'].forEach(function(id,i){var e=document.getElementById(id);e.style.fontSize=fs+'px';e.style.bottom=(i?H*0.06:H*0.06+fs*1.12)+'px'});
 DC.mount('Story',s,{still:true,board:true,startCut:17,startLine:0});
 </script></body></html>

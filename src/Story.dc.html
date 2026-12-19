@@ -488,7 +488,7 @@ class Component extends DCLogic {
       if (window.Kakao && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
         window.Kakao.Share.sendDefault({ objectType: 'feed',
           content: { title: '화장실에서 받은 고백(?) | 라디오 레전드 사연툰', description: '짝사랑 오빠한테 고백받는 그 순간… 하필 장에서 2차 신호가 왔다 💩',
-            imageUrl: SHARE_URL + 'img/kakao.png', imageWidth: 800, imageHeight: 400, link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
+            imageUrl: SHARE_URL + 'img/kakao.png?v=2', imageWidth: 800, imageHeight: 400, link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
           buttons: [{ title: '사연 보러가기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }] });
         if (window.gtag) window.gtag('event', 'share', { method: 'kakao' });
         return;
