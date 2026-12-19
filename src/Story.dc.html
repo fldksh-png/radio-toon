@@ -62,7 +62,7 @@ body{margin:0}
 <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px">
 <span style="flex: none; color: #FFD23F; font-size: 13px">컷 {{cutNum}}/19</span>
 <div style="flex: 1; height: 6px; border-radius: 3px; background: #444; overflow: hidden"><div style="width: {{progress}}%; height: 100%; background: #FFD23F"></div></div>
-<button onClick="{{restart}}" style="flex: none; min-height: 32px; padding: 0 12px; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer">처음부터</button>
+<button onClick="{{goHome}}" aria-label="사연 목록으로" style="flex: none; min-height: 32px; padding: 0 12px; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer">← 목록</button>
 </div>
 
 <div class="{{shakeCls}}" style="position: relative; flex: 1; margin: 0 8px; border: 4px solid #1b1b1b; outline: 3px solid #fff; border-radius: 10px; overflow: hidden; background: {{bg}}; min-height: 0">
@@ -750,6 +750,7 @@ class Component extends DCLogic {
       },
       showStart: !st.started,
       start: () => { this.setState({ started: true, sound: true }); this.state.sound = true; this.setLine(st.ci, st.li); },
+      goHome: () => { this.stopAll(); if (location.hash && location.hash !== '#') location.hash = '#'; },
       restart: () => { this.setState({ bells: 0, bellLine: '', pr: 30 }); this.setLine(0, 0); }
     };
   }
