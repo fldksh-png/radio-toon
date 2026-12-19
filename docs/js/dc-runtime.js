@@ -125,7 +125,7 @@
     morphdom(this.host, out, {
       childrenOnly: true,
       getNodeKey: function (n) { return n.getAttribute ? n.getAttribute('data-dc-child') || undefined : undefined; },
-      onBeforeElUpdated: function (from) { return !(from.hasAttribute && from.hasAttribute('data-dc-child')); }
+      onBeforeElUpdated: function (from) { return !(from.hasAttribute && (from.hasAttribute('data-dc-child') || from.hasAttribute('data-ad'))); }
     });
     for (var c in this.children) if (!used[c]) { this.children[c].destroy(); delete this.children[c]; }
     kids.forEach(function (kd) {

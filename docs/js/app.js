@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   // 애드센스 승인 후 슬롯 ID만 채우면 광고가 켜짐. 비어 있으면 자리도 숨김.
-  var AD_CFG = { client: 'ca-pub-6638542684443591', slots: { home: '', end: '', top: '', rail: '', rail2: '' } };
+  var AD_CFG = { client: 'ca-pub-6638542684443591', slots: { feed: '', home: '', end: '', top: '', rail: '', rail2: '' } };
 
   function fillAd(box, slot, format) {
     if (!slot || box.__ad) return false;
@@ -24,7 +24,7 @@
   var hi = Math.floor(Math.random() * HOUSE.length);
   function house(w, box, key) {
     if (box.__house) return; box.__house = 1;
-    var h = HOUSE[hi++ % HOUSE.length], a = document.createElement('a');
+    var h = key === 'home' ? HOUSE[0] : HOUSE[hi++ % HOUSE.length], a = document.createElement('a');
     a.href = h.url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'house house-' + key;
     a.style.background = h.bg; a.style.color = h.fg;
     a.innerHTML = '<span class="h-emo">' + h.emoji + '</span><span class="h-txt"><b>' + h.title + '</b><small>' + h.desc + '</small></span><span class="h-go" style="background:' + h.ac + ';color:#111">하러 가기</span>';
@@ -38,7 +38,13 @@
     (root || document).querySelectorAll('[data-ad]').forEach(function (w) {
       var key = w.getAttribute('data-ad'), slot = AD_CFG.slots[key];
       var box = w.querySelector('.ad-box') || w;
-      if (!slot) { house(w, box, key); return; }
+      if (!slot) {
+        if (key === 'home') { house(w, box, key); return; }
+        // 승인 전: 자리만 잡아두고 비워둠
+        w.classList.add('on', 'ad-empty');
+        if (w.classList.contains('dc-end-ad')) w.style.display = 'flex';
+        return;
+      }
       fillAd(box, slot, key === 'top' ? 'horizontal' : '');
       w.classList.add('on');
       if (w.classList.contains('dc-end-ad')) w.style.display = 'flex';
@@ -75,6 +81,26 @@
   if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
   // 본편 끝 화면 광고: 끝 화면이 그려질 때 채움
   new MutationObserver(function () { if (host.querySelector('.dc-end-ad')) setupAds(host); }).observe(host, { childList: true, subtree: true });
+  // 검색·분류 칩
+  var cat = '', q = document.getElementById('q');
+  function filt() {
+    var t = (q.value || '').trim(), n = 0;
+    home.querySelectorAll('.grid .card').forEach(function (c) {
+      var soon = c.classList.contains('soon');
+      var ok = soon ? (!cat && !t) : ((!cat || (c.dataset.cat || '').indexOf(cat) >= 0) && (!t || c.textContent.indexOf(t) >= 0));
+      c.classList.toggle('hide', !ok); if (ok) n++;
+    });
+    home.querySelector('.empty').hidden = n > 0;
+  }
+  home.querySelectorAll('.chip').forEach(function (b) {
+    b.addEventListener('click', function () {
+      home.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', x === b); });
+      cat = b.dataset.cat; filt();
+    });
+  });
+  q.addEventListener('input', filt);
+  home.querySelector('.sopen').addEventListener('click', function () { home.classList.add('searching'); q.focus(); });
+  q.addEventListener('blur', function () { if (!q.value) home.classList.remove('searching'); });
   setupAds(home);
   route();
 })();
