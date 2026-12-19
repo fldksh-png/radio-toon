@@ -131,3 +131,8 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .ad-in-grid .h-go{flex:1 1 100%}
 @media (min-width:640px){.ad-in-grid .house{flex-wrap:nowrap;padding:20px 24px}.ad-in-grid .h-go{flex:0 0 auto}}
 .ad-in-grid .house{border-color:#111;box-shadow:0 5px 0 #111}
+/* 모바일 정리: 빌런 홍보는 항상 카드들 아래, 칩 바 배경 꽉 차게, 빈 광고 메타 간단히 */
+.ad-in-grid{order:9}
+.chips{margin:0 -16px 4px;padding:4px 16px 12px}
+.ad-feed.ad-empty .av,.ad-feed.ad-empty .ad-ttl{display:none}
+.ad-feed.ad-empty .meta{padding-left:0}
