@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://toon.cocoranggames.com/sitemap.xml

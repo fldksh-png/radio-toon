@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>장 속 똥 행진</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Jua&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 100%; height: 100%; min-height: 40px">
+<svg viewBox="0 0 366 600" preserveAspectRatio="xMidYMid slice" style="width: 100%; height: 100%; display: block" role="img" aria-label="{{label}}">
+<defs>
+<pattern id="pdots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="2" fill="#000" opacity="0.1"></circle></pattern>
+<path id="lane" d="M-40 90 C300 60 340 170 190 210 S20 320 170 360 S350 450 250 520 L250 640"></path>
+<g id="poo">
+<ellipse cx="0" cy="22" rx="34" ry="14" fill="#8B5A2B"></ellipse>
+<ellipse cx="0" cy="6" rx="26" ry="12" fill="#9C6634"></ellipse>
+<ellipse cx="0" cy="-8" rx="18" ry="10" fill="#A8713C"></ellipse>
+<path d="M0 -18 q6 -10 -2 -16" fill="none"></path>
+<path d="M-24 4 h20 q2 10 -9 11 q-11 0 -11 -11 z M4 4 h20 q0 11 -11 11 q-11 -1 -9 -11 z" fill="#1b1b1b"></path>
+<path d="M-4 6 h8" fill="none" stroke-width="3"></path>
+<path d="M-18 7 l5 -2" stroke="#fff" stroke-width="2.5"></path><path d="M10 7 l5 -2" stroke="#fff" stroke-width="2.5"></path>
+</g>
+</defs>
+<g stroke="#1b1b1b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="0" y="0" width="366" height="600" fill="{{bgc}}" stroke="none"></rect>
+<rect x="0" y="0" width="366" height="600" fill="url(#pdots)" stroke="none"></rect>
+<use href="#lane" fill="none" stroke="#1b1b1b" stroke-width="160"></use>
+<use href="#lane" fill="none" stroke="{{tubeA}}" stroke-width="150"></use>
+<use href="#lane" fill="none" stroke="{{tubeB}}" stroke-width="96"></use>
+<use href="#lane" fill="none" stroke="{{tubeA}}" stroke-width="4" stroke-dasharray="14 18"></use>
+
+<g opacity="{{marchO}}">
+<rect x="8" y="10" width="350" height="44" rx="8" fill="#E8322E"></rect>
+<text x="183" y="40" text-anchor="middle" font-family="Black Han Sans" font-size="22" fill="#fff" stroke="none">위장 노조 총파업 · 출구 개방하라!</text>
+</g>
+<g opacity="{{outO}}">
+<rect x="8" y="10" width="350" height="44" rx="8" fill="#1E88E5"></rect>
+<text x="183" y="40" text-anchor="middle" font-family="Black Han Sans" font-size="22" fill="#fff" stroke="none">워터슬라이드 그랜드 오픈!!</text>
+<g stroke="none"><circle cx="40" cy="80" r="5" fill="#FFD23F"></circle><rect x="300" y="74" width="9" height="9" fill="#FF4F7B" transform="rotate(20 304 78)"></rect><circle cx="330" cy="160" r="5" fill="#9BE37D"></circle><rect x="22" y="250" width="9" height="9" fill="#FFD23F" transform="rotate(-20 26 254)"></rect><circle cx="340" cy="330" r="6" fill="#FF4F7B"></circle><rect x="16" y="430" width="9" height="9" fill="#9B7BFF"></rect><circle cx="120" cy="120" r="4" fill="#FF4F7B"></circle></g>
+<g fill="none" stroke="#fff" stroke-width="4"><path d="M300 520 q10 -20 20 0 q10 -20 20 0"></path><path d="M210 560 q8 -16 16 0 q8 -16 16 0"></path></g>
+</g>
+
+<g opacity="{{animO}}">
+<sc-for list="{{poos}}" as="p" hint-placeholder-count="4">
+<g>
+<animateMotion dur="{{dur}}" begin="{{p.b}}" repeatCount="indefinite"><mpath href="#lane"></mpath></animateMotion>
+<g transform="scale({{p.k}})">
+<g opacity="{{outO}}"><ellipse cx="0" cy="30" rx="44" ry="13" fill="{{p.ring}}"></ellipse><ellipse cx="0" cy="30" rx="20" ry="5" fill="#1b1b1b" stroke="none" opacity="0.25"></ellipse></g>
+<g><animateTransform attributeName="transform" type="rotate" values="{{wiggle}}" dur="0.6s" begin="{{begin}}" repeatCount="indefinite"></animateTransform>
+<g opacity="{{p.signO}}"><path d="M30 10 V-58" fill="none" stroke="#8A5A2B" stroke-width="4"></path><rect x="-4" y="-92" width="68" height="34" rx="4" fill="#fff"></rect><text x="30" y="-70" text-anchor="middle" font-family="Black Han Sans" font-size="13" fill="#E8322E" stroke="none">{{p.sign}}</text></g>
+<g opacity="{{p.megaO}}"><path d="M24 -2 l26 -14 v28 z" fill="#FFD23F"></path><text x="56" y="-14" font-family="Black Han Sans" font-size="14" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke">투쟁!</text></g>
+<g opacity="{{outO}}"><path d="M-26 2 l-16 -26 M26 2 l16 -26" fill="none" stroke-width="4"></path></g>
+<use href="#poo"></use>
+<ellipse cx="8" cy="22" rx="4" ry="5" fill="#5A3416" opacity="{{marchO}}"></ellipse>
+<path d="M-6 18 q6 10 14 0 z" fill="#FF4F7B" opacity="{{outO}}"></path>
+</g>
+<text x="-10" y="-34" font-family="Black Han Sans" font-size="20" fill="#1b1b1b" stroke="#fff" stroke-width="4" paint-order="stroke" opacity="{{marchO}}">♪</text>
+</g>
+</g>
+</sc-for>
+</g>
+<g opacity="{{staticO}}">
+<sc-for list="{{still}}" as="p" hint-placeholder-count="4">
+<g transform="translate({{p.x}} {{p.y}}) scale({{p.k}}) rotate({{p.r}})">
+<g opacity="{{outO}}"><ellipse cx="0" cy="30" rx="44" ry="13" fill="{{p.ring}}"></ellipse></g>
+<g opacity="{{p.signO}}"><path d="M30 10 V-58" fill="none" stroke="#8A5A2B" stroke-width="4"></path><rect x="-4" y="-92" width="68" height="34" rx="4" fill="#fff"></rect><text x="30" y="-70" text-anchor="middle" font-family="Black Han Sans" font-size="13" fill="#E8322E" stroke="none">{{p.sign}}</text></g>
+<g opacity="{{p.megaO}}"><path d="M24 -2 l26 -14 v28 z" fill="#FFD23F"></path><text x="56" y="-14" font-family="Black Han Sans" font-size="14" fill="#1b1b1b" stroke="#fff" stroke-width="3" paint-order="stroke">투쟁!</text></g>
+<g opacity="{{outO}}"><path d="M-26 2 l-16 -26 M26 2 l16 -26" fill="none" stroke-width="4"></path></g>
+<use href="#poo"></use>
+<path d="M-6 18 q6 10 14 0 z" fill="#FF4F7B" opacity="{{outO}}"></path>
+</g>
+</sc-for>
+</g>
+
+<g transform="translate(14 420)">
+<path d="M0 0 h140 a14 14 0 0 1 14 14 v34 a14 14 0 0 1 -14 14 h-100 l-14 14 l-2 -14 h-24 a14 14 0 0 1 -14 -14 v-34 a14 14 0 0 1 14 -14 z" fill="#fff"></path>
+<text x="77" y="27" text-anchor="middle" font-family="Black Han Sans" font-size="17" fill="#1b1b1b" stroke="none">{{bubble1}}</text>
+<text x="77" y="50" text-anchor="middle" font-family="Jua" font-size="14" fill="#6E4A8A" stroke="none">{{bubble2}}</text>
+</g>
+
+<g opacity="{{marchO}}">
+<path d="M186 548 h128 l-6 22 h-116 z" fill="#FFD23F"></path>
+<path d="M200 548 l-8 22 M230 548 l-8 22 M260 548 l-8 22 M290 548 l-8 22" stroke-width="5"></path>
+<g transform="translate(332 512)">
+<animateTransform attributeName="transform" type="translate" values="332 512;329 513;335 511;332 512" dur="0.25s" begin="{{begin}}" repeatCount="indefinite"></animateTransform>
+<path d="M-14 -20 q14 -16 28 0 z" fill="#4E7D3A"></path>
+<circle cx="0" cy="-10" r="11" fill="#FFE0C7"></circle>
+<circle cx="-4" cy="-11" r="2" fill="#1b1b1b" stroke="none"></circle><circle cx="4" cy="-11" r="2" fill="#1b1b1b" stroke="none"></circle>
+<ellipse cx="0" cy="-3" rx="3" ry="4" fill="#1b1b1b" stroke="none"></ellipse>
+<path d="M0 1 v24 M0 25 l-8 14 M0 25 l8 14 M0 8 l-12 10 M0 8 l12 -10" fill="none"></path>
+<rect x="8" y="-30" width="26" height="22" rx="3" fill="#E8322E"></rect>
+<text x="21" y="-14" text-anchor="middle" font-family="Black Han Sans" font-size="11" fill="#fff" stroke="none">금지</text>
+<path d="M-16 -18 q-4 6 0 10" fill="none" stroke="#5EC2F0" stroke-width="3"></path>
+</g>
+<text x="300" y="594" text-anchor="middle" font-family="Black Han Sans" font-size="18" fill="#E8322E" stroke="#fff" stroke-width="5" paint-order="stroke">방어선 5%</text>
+</g>
+<g opacity="{{outO}}">
+<path d="M190 556 l14 -10 l8 14 l20 -16 l6 18 l24 -14 l6 16" fill="none" stroke-width="4"></path>
+<g transform="translate(316 486) rotate(-70)"><path d="M-14 -20 q14 -16 28 0 z" fill="#4E7D3A"></path><circle cx="0" cy="-10" r="11" fill="#FFE0C7"></circle><path d="M-6 -14 l4 4 M-2 -14 l-4 4 M3 -14 l4 4 M7 -14 l-4 4" stroke-width="2"></path><path d="M0 1 v24 M0 8 l-14 -6 M0 8 l14 -6 M0 25 l-10 10 M0 25 l10 10" fill="none"></path></g>
+<path d="M336 450 V396" stroke="#8A5A2B" stroke-width="4"></path><path d="M336 398 h28 v20 h-28" fill="#fff"></path>
+<text x="350" y="413" text-anchor="middle" font-family="Jua" font-size="10" fill="#1b1b1b" stroke="none">항복</text>
+<g fill="#FFD23F" stroke-width="2"><path d="M300 452 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1 z"></path><path d="M330 470 l2 5 l5 1 l-4 3 l1 5 l-4 -2 l-4 2 l1 -5 l-4 -3 l5 -1 z"></path></g>
+<text x="250" y="594" text-anchor="middle" font-family="Black Han Sans" font-size="22" fill="#FFD23F" stroke="#1b1b1b" stroke-width="5" paint-order="stroke">방어선 붕괴!!</text>
+</g>
+</g>
+</svg>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage": {"editor": "enum", "options": ["march", "out"], "default": "march"}, "$preview": {"width": 366, "height": 600}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const s = this.props.stage ?? 'march';
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const out = s === 'out';
+    const dur = out ? 2.4 : 8;
+    const signs = ['칼퇴 보장!', '문 열어라!', '나가자!!', ''];
+    const rings = ['#FF4F7B', '#FFD23F', '#9BE37D', '#7FC8F0'];
+    const poos = [];
+    for (let k = 0; k < 4; k++) poos.push({
+      b: reduced ? 'indefinite' : (-(k * dur / 4)).toFixed(2) + 's', k: k % 2 ? 1.45 : 1.65,
+      sign: signs[k], signO: !out && signs[k] ? 1 : 0, megaO: !out && k === 3 ? 1 : 0, ring: rings[k]
+    });
+    const pos = [[110, 150, -6], [200, 220, 8], [140, 350, -4], [258, 490, 0]];
+    return {
+      begin: reduced ? 'indefinite' : '0s',
+      animO: reduced ? 0 : 1, staticO: reduced ? 1 : 0,
+      marchO: out ? 0 : 1, outO: out ? 1 : 0,
+      bgc: out ? '#BFE9FF' : '#FFC1D3', tubeA: out ? '#2FA4E7' : '#FF8FAB', tubeB: out ? '#8FD8FF' : '#FFB3C7',
+      wiggle: out ? '-14;14;-14' : '-8;8;-8',
+      poos, dur: dur + 's',
+      still: pos.map(([x, y, r], k) => ({ x, y, r, k: poos[k].k, sign: poos[k].sign, signO: poos[k].signO, megaO: poos[k].megaO, ring: rings[k] })),
+      bubble1: out ? '꺄아아~ 자유다!!' : '♪ 휘~ 휘리릭~',
+      bubble2: out ? '(한 명씩 타세요~)' : '파업 중이라 천천히 갑니다~',
+      label: out ? '장 내부: 경비원이 쓰러지고 똥들이 튜브를 타고 워터슬라이드처럼 쏟아져 나감' : '장 내부: 선글라스 낀 똥들이 파업 피켓을 들고 휘파람 불며 행진, 경비원은 덜덜 떨며 막는 중'
+    };
+  }
+}
+</script>
+</body>
+</html>

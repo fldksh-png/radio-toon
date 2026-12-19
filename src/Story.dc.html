@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>라디오 레전드 사연툰 - 화장실에서 받은 고백(?)</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&amp;family=Jua&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.sfx{font-family:'Black Han Sans',sans-serif;-webkit-text-stroke:3px #1b1b1b;paint-order:stroke fill}
+@keyframes shA{0%,100%{translate:0 0}20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-4px -2px}80%{translate:4px 4px}}
+@keyframes shB{0%,100%{translate:0 0}20%{translate:-7px 3px}40%{translate:6px -4px}60%{translate:-4px -2px}80%{translate:4px 4px}}
+.shA{animation:shA .3s linear 4}.shB{animation:shB .3s linear 4}
+@keyframes popA{0%{scale:.2}60%{scale:1.25}100%{scale:1}}
+@keyframes popB{0%{scale:.2}60%{scale:1.25}100%{scale:1}}
+@keyframes popIn{0%{opacity:0;scale:.2}60%{opacity:1;scale:1.3}100%{opacity:1;scale:1}}.popIn{animation:popIn .5s ease-out both}
+@keyframes tok{0%,100%{scale:.85;translate:0 0}40%{scale:1.15;translate:-3px 6px}}.tok{animation:tok .5s ease-in-out infinite}
+.popA{animation:popA .45s ease-out}.popB{animation:popB .45s ease-out}
+@keyframes bob{0%,100%{scale:1}50%{scale:1.08}}
+.bob{animation:bob 1s ease-in-out infinite}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.eq{animation:eq .5s ease-in-out infinite;transform-origin:bottom}
+@keyframes cb{50%{opacity:0}}
+.caret{animation:cb .7s steps(1) infinite}
+@keyframes jit{0%,100%{rotate:0deg}50%{rotate:2deg}}
+.jit{animation:jit .15s linear infinite}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6)}60%{opacity:1;transform:scale(.85)}100%{opacity:1;transform:scale(1)}}
+.stp{transform-box:fill-box;transform-origin:center;animation:stamp .25s ease-out both}
+@keyframes thump{0%,100%{transform:translateY(-46px)}40%{transform:translateY(0)}}
+.thump{animation:thump .45s ease-in infinite}
+@keyframes drop{0%{transform:translateY(-720px)}75%{transform:translateY(6px)}100%{transform:translateY(0)}}
+.drop{animation:drop .42s ease-in both}
+@keyframes wob{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.wob{transform-box:fill-box;transform-origin:50% 100%;animation:wob .8s ease-in-out infinite}
+@keyframes runA{0%{translate:330px 0}16%{translate:0 0}78%{translate:0 0}100%{translate:330px 0}}
+@keyframes runB{0%{translate:330px 0}16%{translate:0 0}78%{translate:0 0}100%{translate:330px 0}}
+.runA{animation:runA 2s ease-in-out both}.runB{animation:runB 2s ease-in-out both}.away{translate:330px 0}
+.bobf{animation:bob .3s ease-in-out infinite}
+@keyframes shL{0%,100%{translate:0 0}25%{translate:-6px 4px}50%{translate:5px -5px}75%{translate:-4px -3px}}
+.shL{animation:shL .16s linear infinite .4s}
+@keyframes flash{0%,40%{opacity:0}48%{opacity:1}100%{opacity:0}}
+.flash{animation:flash .9s ease-out both}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin{transform-box:view-box;transform-origin:183px 330px;animation:spin 5s linear infinite}
+@keyframes flyin{0%{opacity:0;transform:translate(var(--fx),var(--fy)) scale(3) rotate(var(--fr))}100%{opacity:1;transform:none}}
+@keyframes throb{from{scale:1}to{scale:1.14}}
+.ono{animation:flyin .3s cubic-bezier(.2,1.6,.5,1) both,throb .22s ease-in-out infinite alternate;animation-delay:var(--d),calc(var(--d) + .3s)}
+@keyframes debris{0%{transform:translate(0,0) scale(.3) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) scale(1.3) rotate(540deg);opacity:0}}
+.deb{position:absolute;left:175px;top:520px;width:22px;height:16px;border-radius:50% 50% 45% 45%;background:#8B5A2B;border:3px solid #1b1b1b;animation:debris 1.1s ease-out infinite;animation-delay:var(--d)}
+@keyframes alarm{50%{border-color:#FF2D2D;box-shadow:0 0 0 4px #FF2D2D}}
+.alarm{animation:alarm .3s steps(1) infinite}
+@media (prefers-reduced-motion: reduce){.shA,.shB,.popA,.popB,.bob,.bobf,.eq,.caret,.jit,.stp,.thump,.drop,.wob,.runA,.runB,.shL,.spin,.ono,.alarm{animation:none}.flash,.deb{display:none}}
+.pb{position:absolute;padding:5px 12px;background:#fff;border:3px solid #1b1b1b;border-radius:16px;font-size:17px;box-shadow:3px 3px 0 #1b1b1b;white-space:nowrap;animation-fill-mode:backwards}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #1b1b1b; font-family: 'Jua', sans-serif; color: #1b1b1b; overflow: hidden">
+
+<div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px">
+<span style="flex: none; color: #FFD23F; font-size: 13px">컷 {{cutNum}}/19</span>
+<div style="flex: 1; height: 6px; border-radius: 3px; background: #444; overflow: hidden"><div style="width: {{progress}}%; height: 100%; background: #FFD23F"></div></div>
+<button onClick="{{restart}}" style="flex: none; min-height: 32px; padding: 0 12px; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer">처음부터</button>
+</div>
+
+<div class="{{shakeCls}}" style="position: relative; flex: 1; margin: 0 8px; border: 4px solid #1b1b1b; outline: 3px solid #fff; border-radius: 10px; overflow: hidden; background: {{bg}}; min-height: 0">
+
+<svg aria-hidden="true" viewBox="0 0 366 700" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%">
+<defs><pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="1.8" fill="#000" opacity="0.12"></circle></pattern></defs>
+<g stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round" stroke-linecap="round">
+<sc-if value="{{sPub}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#FFE27A" stroke="none"></rect>
+<path d="M0 60 H366 M0 64 H366" stroke="#E8B93A" stroke-width="3"></path>
+<sc-if value="{{noBell}}" hint-placeholder-val="{{ true }}"><rect x="210" y="90" width="120" height="90" fill="#7FC8F0"></rect><path d="M270 90 V180 M210 135 H330" fill="none"></path></sc-if>
+<path d="M80 0 V70 M290 0 V40" fill="none" stroke-width="3"></path>
+<path d="M58 70 h44 l10 26 h-64 z" fill="#FF7A59"></path><circle cx="80" cy="104" r="26" fill="#FFF6B0" stroke="none" opacity="0.6"></circle>
+<path d="M20 30 Q100 50 183 30 Q266 50 346 30" fill="none" stroke-width="2"></path>
+<circle cx="50" cy="38" r="6" fill="#FF7A59"></circle><circle cx="110" cy="44" r="6" fill="#7FC8F0"></circle><circle cx="170" cy="32" r="6" fill="#FFF27A"></circle><circle cx="230" cy="40" r="6" fill="#FF8FAB"></circle><circle cx="300" cy="40" r="6" fill="#9BE37D"></circle>
+<rect x="112" y="92" width="94" height="128" rx="6" fill="#2D3B2F"></rect>
+<text x="159" y="114" text-anchor="middle" font-family="Black Han Sans" font-size="13" fill="#FFD23F" stroke="none">오늘의 메뉴</text>
+<text x="120" y="138" font-family="Jua" font-size="10.5" fill="#fff" stroke="none">소주</text><text x="198" y="138" text-anchor="end" font-family="Jua" font-size="10.5" fill="#fff" stroke="none">5천</text>
+<text x="120" y="157" font-family="Jua" font-size="10.5" fill="#fff" stroke="none">계란말이</text><text x="198" y="157" text-anchor="end" font-family="Jua" font-size="10.5" fill="#fff" stroke="none">1.2만</text>
+<text x="120" y="176" font-family="Jua" font-size="10.5" fill="#fff" stroke="none">해물파전</text><text x="198" y="176" text-anchor="end" font-family="Jua" font-size="10.5" fill="#fff" stroke="none">1.5만</text>
+<text x="159" y="198" text-anchor="middle" font-family="Jua" font-size="10" fill="#FF8FAB" stroke="none">※알바생</text>
+<text x="159" y="212" text-anchor="middle" font-family="Jua" font-size="10" fill="#FF8FAB" stroke="none">비매품</text>
+<g fill="#6E5A8A" stroke="none" opacity="0.55"><circle cx="40" cy="300" r="22"></circle><rect x="14" y="318" width="52" height="60" rx="20"></rect><circle cx="330" cy="290" r="20"></circle><rect x="306" y="306" width="48" height="60" rx="18"></rect></g>
+<rect x="0" y="470" width="366" height="230" fill="#C98A4B"></rect>
+<path d="M0 470 H366" fill="none" stroke-width="5"></path>
+<path d="M0 520 H366 M0 580 H366 M0 640 H366" stroke="#A86F37" stroke-width="3"></path>
+</sc-if>
+<sc-if value="{{sCal}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#FFF3C4" stroke="none"></rect>
+<rect x="28" y="40" width="310" height="380" rx="10" fill="#fff"></rect>
+<path d="M28 50 q0 -10 10 -10 h290 q10 0 10 10 v40 h-310 z" fill="#E8322E"></path>
+<text x="183" y="78" text-anchor="middle" font-family="Black Han Sans" font-size="26" fill="#fff" stroke="none">술집 출근부</text>
+<text x="300" y="402" text-anchor="end" font-family="Black Han Sans" font-size="22" fill="#FF4F7B" stroke="none" transform="rotate(-8 300 402)">개근상 ♥</text>
+<path d="M40 404 q10 -14 20 0 q10 -14 20 0 l-20 18 z" fill="#FF8FAB" stroke-width="2.5"></path>
+<sc-for list="{{calCells}}" as="c" hint-placeholder-count="20">
+<g class="stp" style="animation-delay: {{c.d}}s">
+<circle cx="{{c.x}}" cy="{{c.y}}" r="24" fill="#FFE3E3" stroke="#E8322E" stroke-width="4" transform="rotate({{c.r}} {{c.x}} {{c.y}})"></circle>
+<text x="{{c.x}}" y="{{c.ty}}" text-anchor="middle" font-family="Black Han Sans" font-size="15" fill="#E8322E" stroke="none" transform="rotate({{c.r}} {{c.x}} {{c.y}})">출근</text>
+</g>
+</sc-for>
+<g class="thump"><rect x="288" y="296" width="30" height="40" rx="8" fill="#A0673A"></rect><ellipse cx="303" cy="294" rx="20" ry="10" fill="#C98A4B"></ellipse><rect x="282" y="334" width="42" height="14" rx="4" fill="#E8322E"></rect></g>
+<path d="M270 372 l-14 8 M303 380 v16 M336 372 l14 8" fill="none" stroke="#E8322E" stroke-width="4"></path>
+<text x="34" y="448" font-family="Black Han Sans" font-size="14" fill="#1b1b1b" stroke="none">{{calNote}}</text>
+<sc-if value="{{calQuit}}" hint-placeholder-val="{{ false }}">
+<g class="stp" style="animation-delay: 2.6s"><g transform="rotate(-14 183 250)">
+<circle cx="183" cy="250" r="78" fill="#fff" fill-opacity="0.85" stroke="#E8322E" stroke-width="10"></circle>
+<circle cx="183" cy="250" r="64" fill="none" stroke="#E8322E" stroke-width="3"></circle>
+<text x="183" y="270" text-anchor="middle" font-family="Black Han Sans" font-size="56" fill="#E8322E" stroke="none">퇴사</text>
+</g></g>
+</sc-if>
+</sc-if>
+<sc-if value="{{sTower}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#CFE8C9" stroke="none"></rect>
+<g class="{{towerWob}}">
+<sc-for list="{{tower}}" as="t" hint-placeholder-count="9">
+<g class="{{t.cls}}" style="animation-delay: {{t.d0}}s"><path d="{{t.d}}" fill="#5CC47A"></path><rect x="{{t.lx}}" y="{{t.ly}}" width="22" height="12" fill="#fff" stroke-width="2"></rect></g>
+</sc-for>
+</g>
+<g transform="translate(16 110)"><rect x="0" y="0" width="150" height="58" rx="8" fill="#fff" stroke-width="3"></rect>
+<text x="75" y="24" text-anchor="middle" font-family="Jua" font-size="14" fill="#555" stroke="none">하루 2병 × 30일</text>
+<text x="75" y="48" text-anchor="middle" font-family="Black Han Sans" font-size="20" fill="#E8322E" stroke="none">= 60병</text></g>
+<g transform="translate(-160 0)"><path d="M232 40 q-22 -6 -26 16 q-4 22 18 26 q18 4 30 -8 q14 -14 2 -28 q-10 -10 -24 -6 z" fill="#FF9EB5"></path>
+<path d="M216 58 l6 4 M236 56 l-6 4 M218 70 q8 -6 16 0" fill="none" stroke-width="3"></path>
+<path d="M262 46 V-4" fill="none" stroke-width="3"></path><path d="M262 -4 h40 v26 h-40" fill="#fff"></path>
+<text x="282" y="14" text-anchor="middle" font-family="Black Han Sans" font-size="11" fill="#1b1b1b" stroke="none">파업</text></g>
+<rect x="0" y="560" width="366" height="140" fill="#C98A4B"></rect>
+</sc-if>
+<sc-if value="{{sGreen}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#B9D98A" stroke="none"></rect>
+<path d="M60 120 a20 20 0 1 1 20 20 a30 30 0 1 1 -30 -30 M290 200 a16 16 0 1 1 16 16 a26 26 0 1 1 -26 -26 M300 420 a14 14 0 1 1 14 14 a22 22 0 1 1 -22 -22" fill="none" stroke="#6E9A3C" stroke-width="5"></path>
+</sc-if>
+<sc-if value="{{sSpeed}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#fff" stroke="none"></rect>
+<path d="M0 120 H260 M40 180 H366 M0 250 H200 M90 320 H366 M0 400 H240 M60 470 H366 M0 540 H180" stroke="#BDBDBD" stroke-width="6"></path>
+</sc-if>
+<sc-if value="{{sTiles}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#DCE6F0" stroke="none"></rect>
+<path d="M0 70 H366 M0 140 H366 M0 210 H366 M0 280 H366 M0 350 H366 M0 420 H366 M60 0 V480 M130 0 V480 M200 0 V480 M270 0 V480 M340 0 V480" stroke="#B8C6D4" stroke-width="2"></path>
+<rect x="0" y="480" width="366" height="220" fill="#8C6A4F"></rect>
+<path d="M0 540 H366 M0 600 H366 M0 660 H366 M90 480 V700 M180 480 V700 M270 480 V700" stroke="#6E513B" stroke-width="2"></path>
+<rect x="18" y="96" width="92" height="74" rx="6" fill="#CFE9F5"></rect><path d="M30 110 l26 26 M44 104 l34 34" stroke="#fff" stroke-width="5"></path>
+<g transform="rotate(-5 300 120)"><rect x="262" y="84" width="76" height="66" fill="#FFF27A" stroke-width="3"></rect><text x="300" y="110" text-anchor="middle" font-family="Jua" font-size="13" fill="#1b1b1b" stroke="none">변기 고장</text><text x="300" y="132" text-anchor="middle" font-family="Jua" font-size="11" fill="#1b1b1b" stroke="none">-사장 ㅠㅠ</text></g>
+<rect x="150" y="104" width="54" height="44" rx="6" fill="#E0E0E0"></rect><path d="M160 148 v10 M194 148 v10" stroke-width="3"></path><text x="177" y="130" text-anchor="middle" font-family="Jua" font-size="10" fill="#555" stroke="none">핸드드라이어</text>
+<circle cx="40" cy="380" r="14" fill="#fff"></circle><path d="M26 380 h-12 M40 366 v-10" stroke-width="3"></path><text x="62" y="386" font-family="Jua" font-size="12" fill="#555" stroke="none">휴지 없음</text>
+</sc-if>
+<sc-if value="{{sUrinal}}" hint-placeholder-val="{{ false }}">
+<path d="M300 250 q-34 0 -34 40 v80 q0 50 34 60 z" fill="#fff"></path>
+</sc-if>
+<sc-if value="{{sBucket}}" hint-placeholder-val="{{ false }}">
+<path d="M40 470 h170 l-16 110 h-138 z" fill="#AEB8C2"></path>
+<path d="M46 505 h158 M52 545 h146" fill="none" stroke-width="3"></path>
+<path d="M232 260 V560" stroke="#8A5A2B" stroke-width="9"></path>
+<path d="M214 560 h36 l6 70 h-48 z" fill="#ddd"></path>
+</sc-if>
+<sc-if value="{{sArrive}}" hint-placeholder-val="{{ false }}">
+<path d="M183 280 L0 0 H80 Z M183 280 L366 0 H286 Z M183 280 L366 400 V320 Z M183 280 L0 400 V320 Z" fill="#FFF3A0" stroke="none"></path>
+<rect x="110" y="120" width="146" height="360" fill="#7A5A3A"></rect>
+<rect x="124" y="134" width="118" height="346" fill="#FFF6C8"></rect>
+<rect x="88" y="58" width="190" height="50" rx="10" fill="#fff" stroke="#1b1b1b" stroke-width="4"></rect>
+<text x="183" y="94" text-anchor="middle" font-family="Black Han Sans" font-size="30" fill="#1b1b1b" stroke="none">공용 화장실</text>
+</sc-if>
+<sc-if value="{{sToilet}}" hint-placeholder-val="{{ false }}">
+<rect x="120" y="230" width="130" height="56" rx="8" fill="#fff"></rect>
+<path d="M104 300 h162 q0 80 -60 94 v60 h-42 v-60 q-60 -14 -60 -94 z" fill="#fff"></path>
+<ellipse cx="185" cy="300" rx="81" ry="18" fill="#8B5A2B"></ellipse>
+<path d="M140 290 q10 -16 20 0 q10 -16 20 0 q10 -16 20 0 q10 -16 20 0" fill="#8B5A2B"></path>
+<path d="M80 250 L290 420 M290 250 L80 420" stroke="#E8322E" stroke-width="14"></path>
+<path d="M310 300 V430" stroke="#8A5A2B" stroke-width="8"></path><path d="M290 430 q20 -24 40 0 z" fill="#E8322E"></path>
+<g fill="#1b1b1b" stroke="none"><circle cx="140" cy="190" r="4"></circle><circle cx="232" cy="170" r="4"></circle><circle cx="196" cy="140" r="4"></circle></g>
+<path d="M134 184 l-6 -4 M146 184 l6 -4 M226 164 l-6 -4 M238 164 l6 -4 M190 134 l-6 -4 M202 134 l6 -4" stroke-width="2"></path>
+<path d="M120 210 q-10 -20 0 -40 q10 -20 0 -40 M185 200 q-10 -20 0 -40 q10 -20 0 -40 M250 210 q-10 -20 0 -40 q10 -20 0 -40" fill="none" stroke="#7DBF4A" stroke-width="5"></path>
+</sc-if>
+<sc-if value="{{sSpot}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#1b1b1b" stroke="none"></rect>
+<path d="M150 0 L220 0 L330 600 L60 600 Z" fill="#FFF3A0" stroke="none" opacity="0.9"></path>
+<path d="M110 450 h150 l-14 100 h-122 z" fill="#AEB8C2"></path>
+<path d="M116 485 h138 M122 520 h126" fill="none" stroke-width="3"></path>
+<rect x="150" y="296" width="206" height="76" rx="14" fill="#fff" stroke="#1b1b1b" stroke-width="3.5"></rect>
+<path d="M196 371 l6 16 l12 -16" fill="#fff" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round"></path><path d="M198 369 h14" stroke="#fff" stroke-width="5"></path>
+<text x="253" y="327" text-anchor="middle" font-family="Black Han Sans" font-size="23" fill="#1b1b1b" stroke="none">옆에 대걸레</text>
+<text x="253" y="358" text-anchor="middle" font-family="Black Han Sans" font-size="23" fill="#1b1b1b" stroke="none">양동이가 있네?</text>
+<text x="185" y="428" text-anchor="middle" font-family="Black Han Sans" font-size="34" fill="#E8322E" stroke="#fff" stroke-width="2">!?</text>
+</sc-if>
+<sc-if value="{{sLight}}" hint-placeholder-val="{{ false }}">
+<path d="M230 0 L366 0 L366 700 L120 700 Z" fill="#FFE27A" stroke="none" opacity="0.8"></path>
+</sc-if>
+<sc-if value="{{sDark}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#1b1b1b" stroke="none" opacity="0.45"></rect>
+<rect x="250" y="0" width="116" height="700" fill="#5A4433"></rect>
+</sc-if>
+<sc-if value="{{sSplit}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="300" fill="#FFC8D6" stroke="none"></rect>
+<rect x="0" y="300" width="366" height="400" fill="#FF6B3D" stroke="none"></rect>
+<path d="M0 520 q30 -80 60 0 q30 -110 60 0 q30 -70 60 0 q30 -120 60 0 q30 -80 60 0 q30 -100 66 0 V700 H0 Z" fill="#FFB020"></path>
+<path d="M0 300 l30 -14 l30 14 l30 -14 l30 14 l30 -14 l30 14 l30 -14 l30 14 l30 -14 l30 14 l30 -14 l36 14" fill="none" stroke-width="5"></path>
+<text x="350" y="284" text-anchor="end" font-family="Black Han Sans" font-size="20" fill="#1b1b1b" stroke="none">겉모습</text>
+<text x="350" y="336" text-anchor="end" font-family="Black Han Sans" font-size="20" fill="#1b1b1b" stroke="none">속마음</text>
+</sc-if>
+<sc-if value="{{sFocus}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="{{focusBg}}" stroke="none"></rect>
+<g fill="#1b1b1b" stroke="none" opacity="0.85"><sc-for list="{{rays}}" as="r" hint-placeholder-count="3"><path d="{{r.d}}"></path></sc-for></g>
+<ellipse cx="183" cy="330" rx="150" ry="220" fill="{{focusBg}}" stroke="none"></ellipse>
+</sc-if>
+<sc-if value="{{sShoujo}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="#FFD6E7" stroke="none"></rect>
+<rect x="0" y="0" width="366" height="700" fill="url(#dots)" stroke="none" opacity="0.5"></rect>
+<g stroke="none"><sc-for list="{{bubbles}}" as="b" hint-placeholder-count="3"><circle cx="{{b.x}}" cy="{{b.y}}" r="{{b.r}}" fill="#fff" opacity="{{b.o}}"></circle></sc-for></g>
+<g stroke-width="2.5"><sc-for list="{{flowers}}" as="f" hint-placeholder-count="3"><g transform="translate({{f.x}} {{f.y}}) scale({{f.k}})"><circle cx="0" cy="-12" r="9" fill="#FF8FAB"></circle><circle cx="11" cy="-4" r="9" fill="#FF8FAB"></circle><circle cx="7" cy="10" r="9" fill="#FF8FAB"></circle><circle cx="-7" cy="10" r="9" fill="#FF8FAB"></circle><circle cx="-11" cy="-4" r="9" fill="#FF8FAB"></circle><circle cx="0" cy="0" r="6" fill="#FFD23F"></circle></g></sc-for></g>
+<text x="20" y="60" font-family="Black Han Sans" font-size="22" fill="#fff" stroke="#FF4F7B" stroke-width="5" paint-order="stroke">{{shoujoTag}}</text>
+</sc-if>
+<sc-if value="{{sBurst}}" hint-placeholder-val="{{ false }}">
+<rect x="0" y="0" width="366" height="700" fill="{{burstBg}}" stroke="none"></rect>
+<rect x="0" y="0" width="366" height="700" fill="url(#dots)" stroke="none"></rect>
+<g fill="{{burstFg}}" stroke="none" class="{{burstSpin}}"><path d="M183 330 L0 180 L0 250 Z M183 330 L90 0 L160 0 Z M183 330 L366 120 L366 200 Z M183 330 L366 460 L366 560 Z M183 330 L150 700 L240 700 Z M183 330 L0 520 L0 620 Z M183 330 L250 0 L320 0 Z"></path></g>
+</sc-if>
+</g>
+</svg>
+
+<sc-if value="{{sParade}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0 0 120px 0"><dc-import name="PoopParade" stage="{{paradeStage}}" hint-size="366px,600px"></dc-import></div>
+</sc-if>
+<sc-if value="{{showOppa}}" hint-placeholder-val="{{ false }}">
+<div class="{{oppaRun}}" style="position: absolute; left: {{oppaL}}px; bottom: {{oppaB}}px; width: {{oppaW}}px; height: {{oppaH}}px"><dc-import name="Oppa" mood="{{oppaMood}}" hint-size="200px,280px"></dc-import>
+<sc-if value="{{runBubble}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; left: -10px; top: 4px; padding: 5px 12px; background: #fff; border: 3px solid #1b1b1b; border-radius: 999px; font-size: 16px; white-space: nowrap">{{bellLine}}</span>
+<span class="sfx" style="position: absolute; right: -40px; top: 120px; font-size: 26px; color: #fff; rotate: 8deg">슈슝~</span></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{showWall}}" hint-placeholder-val="{{ false }}">
+<svg aria-hidden="true" viewBox="0 0 180 200" style="position: absolute; left: 192px; bottom: 96px; width: 180px; height: 200px; filter: brightness({{wallBright}})">
+<g stroke="#1b1b1b" stroke-width="4" stroke-linejoin="round">
+<rect x="2" y="8" width="190" height="200" fill="#B8C7DA"></rect>
+<rect x="-4" y="2" width="200" height="12" rx="4" fill="#8FA3BD"></rect>
+<path d="M22 40 v140 M160 40 v140" fill="none" stroke="#97A9C2" stroke-width="3"></path>
+<rect x="24" y="84" width="72" height="22" rx="4" fill="#fff" stroke-width="3"></rect>
+<text x="60" y="100" text-anchor="middle" font-family="Jua" font-size="13" fill="#E8322E" stroke="none">노크 필수</text>
+<path d="M120 120 q8 -6 14 2 q-6 8 -14 2" fill="none" stroke-width="2.5"></path>
+</g>
+</svg>
+</sc-if>
+<sc-if value="{{showHero}}" hint-placeholder-val="{{ true }}"><div class="{{heroJit}}" style="position: absolute; left: {{heroL}}px; bottom: {{heroB}}px; width: {{heroW}}px; height: {{heroH}}px; rotate: {{heroRot}}deg"><dc-import name="Face" mood="{{heroMood}}" hands="{{heroHands}}" hint-size="200px,280px"></dc-import></div></sc-if>
+<sc-if value="{{showPat}}" hint-placeholder-val="{{ false }}">
+<span class="sfx tok" style="position: absolute; left: 112px; bottom: 252px; z-index: 5; font-size: 34px; color: #FFD23F; rotate: -12deg; pointer-events: none">톡!</span>
+<span class="sfx tok" style="position: absolute; left: 160px; bottom: 230px; z-index: 5; font-size: 28px; color: #fff; rotate: 10deg; pointer-events: none; animation-delay: .25s">톡!</span>
+</sc-if>
+<sc-if value="{{sSplit}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 150px; top: 20px; width: 170px; height: 238px"><dc-import name="Face" mood="blush" hint-size="170px,238px"></dc-import></div>
+</sc-if>
+
+
+
+
+<sc-if value="{{hasFxC}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 0; right: 0; top: 26px; z-index: 3; display: flex; justify-content: center; pointer-events: none"><span class="sfx popIn" style="font-size: 76px; color: #FFD23F; rotate: -6deg; -webkit-text-stroke: 5px #1b1b1b; animation-delay: {{fxcDelay}}s; white-space: nowrap">{{fx}}</span></div>
+</sc-if>
+<sc-if value="{{hasFx}}" hint-placeholder-val="{{ false }}">
+<span class="sfx {{popCls}}" style="position: absolute; right: 16px; top: {{fxTop}}px; z-index: 3; font-size: {{fxSize}}px; color: {{fxColor}}; rotate: 7deg; pointer-events: none; max-width: 300px; text-align: right; line-height: 1.05">{{fx}}</span>
+</sc-if>
+
+<sc-for list="{{fxs}}" as="f" hint-placeholder-count="0">
+<span class="sfx {{popCls}}" style="position: absolute; left: {{f.l}}px; top: {{f.t}}px; z-index: 3; font-size: {{f.s}}px; color: {{f.c}}; rotate: {{f.r}}deg; pointer-events: none; animation-delay: {{f.d}}s; animation-fill-mode: backwards">{{f.t2}}</span>
+</sc-for>
+<sc-if value="{{showGut}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 8px; top: 8px; z-index: 3; width: 150px; height: 128px; pointer-events: none"><dc-import name="Gut" stage="{{gutStage}}" hint-size="150px,128px"></dc-import></div>
+</sc-if>
+<sc-if value="{{showPray}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 3; pointer-events: none; font-family: 'Jua', sans-serif">
+<span class="pb {{popCls}}" style="left: 16px; top: 66px; rotate: -6deg">아멘…</span>
+<span class="pb {{popCls}}" style="right: 14px; top: 92px; rotate: 5deg; animation-delay: .25s">관세음보살…</span>
+<span class="pb {{popCls}}" style="left: 40px; top: 150px; rotate: -3deg; animation-delay: .5s">나무아미타불…</span>
+<span class="pb {{popCls}}" style="right: 24px; top: 172px; rotate: 4deg; animation-delay: .75s; background: #FFF3C4">조상님 제발…</span>
+</div>
+</sc-if>
+<sc-if value="{{showOno}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 3; pointer-events: none">
+<sc-for list="{{debris}}" as="d" hint-placeholder-count="12"><span class="deb" style="--dx: {{d.x}}px; --dy: {{d.y}}px; --d: {{d.d}}s"></span></sc-for>
+<sc-for list="{{onos}}" as="o" hint-placeholder-count="6">
+<span class="sfx ono" style="position: absolute; left: {{o.l}}px; top: {{o.t}}px; font-size: {{o.s}}px; color: {{o.c}}; rotate: {{o.r}}deg; --fx: {{o.fx}}px; --fy: {{o.fy}}px; --fr: {{o.fr}}deg; --d: {{o.d}}s; white-space: nowrap">{{o.t2}}</span>
+</sc-for>
+<div class="flash" style="position: absolute; inset: 0; background: #fff; animation-delay: 5.35s"></div>
+</div>
+</sc-if>
+
+<sc-if value="{{bellMode}}" hint-placeholder-val="{{ false }}">
+<sc-for list="{{bottles}}" as="b" hint-placeholder-count="0">
+<svg aria-hidden="true" class="popA" viewBox="0 0 30 64" width="24" height="52" style="position: absolute; left: {{b.x}}px; bottom: 150px; z-index: 1"><path d="M11 2 h8 v14 q8 6 8 14 v30 q0 2 -2 2 h-20 q-2 0 -2 -2 v-30 q0 -8 8 -14 z" fill="#5CC47A" stroke="#1b1b1b" stroke-width="3"></path><rect x="6" y="34" width="18" height="12" fill="#fff" stroke="#1b1b1b" stroke-width="2"></rect></svg>
+</sc-for>
+<div style="position: absolute; right: 12px; top: 12px; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px">
+<button onClick="{{ringBell}}" aria-label="호출 벨 누르기 (선택)" class="bob" style="width: 88px; height: 88px; border-radius: 50%; border: 5px solid #1b1b1b; background: #E8322E; box-shadow: 0 7px 0 #1b1b1b, inset 0 -9px 0 #B71C1C; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 24px; cursor: pointer">벨!</button>
+<span style="padding: 3px 10px; background: #1b1b1b; color: #FFD23F; border-radius: 8px; font-size: 13px; white-space: nowrap">{{bellHint}}</span>
+</div>
+</sc-if>
+
+<sc-if value="{{isHold}}" hint-placeholder-val="{{ false }}">
+<div class="{{raceAlarm}}" style="position: absolute; left: 8px; top: 8px; z-index: 3; width: 222px; height: 118px; border: 4px solid #1b1b1b; border-radius: 12px; background: #FFF8E7; overflow: hidden; pointer-events: none">
+<div style="height: 24px; background: {{raceBg}}; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 13px; line-height: 24px; padding: 0 8px; border-bottom: 3px solid #1b1b1b; display: flex; justify-content: space-between"><span>{{raceTitle}}</span><span>{{defPct}}%</span></div>
+<svg viewBox="0 0 214 86" width="214" height="86" style="display: block">
+<g stroke="#1b1b1b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+<rect x="4" y="22" width="170" height="44" rx="22" fill="#FF8FAB"></rect>
+<rect x="14" y="32" width="150" height="24" rx="12" fill="#FFB3C7" stroke="none"></rect>
+<rect x="172" y="14" width="10" height="60" fill="#9E9E9E"></rect>
+<path d="M172 28 h10 M172 44 h10 M172 60 h10" stroke-width="2"></path>
+<g transform="translate(198 40)"><path d="M-9 -14 q9 -11 18 0 z" fill="#4E7D3A"></path><circle cx="0" cy="-7" r="7" fill="#FFE0C7"></circle><path d="M0 0 v16 M0 16 l-6 10 M0 16 l6 10 M0 5 l-10 -4 M0 5 l-10 4" fill="none" stroke-width="2.5"></path></g>
+<text x="198" y="10" text-anchor="middle" font-family="Black Han Sans" font-size="11" fill="#E8322E" stroke="none">{{guardTxt}}</text>
+<sc-for list="{{racePoos}}" as="p" hint-placeholder-count="3">
+<g style="transform: translate({{p.x}}px, 46px); transition: transform .12s linear"><g class="{{poJit}}">
+<g opacity="{{fireO}}"><path d="M-12 -2 q-6 -14 2 -24 q2 8 6 6 q2 -10 -2 -16 q14 8 12 26 q8 -8 4 -16 q10 10 4 24 z" fill="#FF7A1A"></path><path d="M-6 -2 q-2 -8 3 -12 q2 6 5 4 q4 6 0 10 z" fill="#FFD23F" stroke="none"></path></g>
+<ellipse cx="0" cy="8" rx="13" ry="6" fill="#8B5A2B"></ellipse><ellipse cx="0" cy="1" rx="10" ry="5" fill="#9C6634"></ellipse><ellipse cx="0" cy="-5" rx="7" ry="4" fill="#A8713C"></ellipse>
+<path d="M-9 1 h7 q0 4 -3.5 4 q-3.5 0 -3.5 -4 z M2 1 h7 q0 4 -3.5 4 q-3.5 0 -3.5 -4 z" fill="#1b1b1b" stroke-width="1.5"></path>
+</g></g>
+</sc-for>
+</g>
+</svg>
+<sc-if value="{{surgeOn}}" hint-placeholder-val="{{ false }}"><span class="sfx popA" style="position: absolute; left: 60px; top: 28px; font-size: 22px; color: #FFD23F">꾸르륵!</span></sc-if>
+<sc-if value="{{tapFx}}" hint-placeholder-val="{{ false }}"><span class="sfx" style="position: absolute; left: 8px; top: 60px; font-size: 18px; color: #fff">◀ 밀어!</span></sc-if>
+<span style="position: absolute; right: 4px; bottom: 2px; font-size: 11px; color: #555">연타 {{taps}}</span>
+</div>
+<sc-if value="{{boom}}" hint-placeholder-val="{{ false }}">
+<div class="flash" style="position: absolute; inset: 0; z-index: 4; background: #fff; pointer-events: none"></div>
+<div style="position: absolute; inset: 0; z-index: 4; display: flex; align-items: center; justify-content: center; pointer-events: none; padding-bottom: 120px">
+<span class="sfx popA" style="font-size: 120px; color: #FF5C2E; rotate: -8deg">펑!!!</span>
+</div>
+</sc-if>
+<button onClick="{{hold}}" class="{{holdBob}}" style="position: absolute; right: 10px; top: 10px; z-index: 3; width: 112px; height: 112px; border-radius: 50%; border: 5px solid #1b1b1b; background: #FF4F7B; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 22px; line-height: 1.1; box-shadow: 0 6px 0 #1b1b1b; cursor: pointer">{{holdTxt}}</button>
+</sc-if>
+
+<sc-if value="{{ovPause}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; left: 12px; top: 12px; z-index: 3; display: flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(0,0,0,.75); color: #fff; border-radius: 8px; font-family: 'Black Han Sans', sans-serif; font-size: 18px; pointer-events: none"><svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="#fff"></path></svg>일시정지</div>
+</sc-if>
+<sc-if value="{{ovRewind}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 3; background: rgba(20,20,40,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; pointer-events: none; padding-bottom: 160px">
+<span class="{{popCls}}" style="font-family: 'Black Han Sans', sans-serif; font-size: 40px; color: #fff">◀◀ 3시간 전</span>
+<span style="padding: 10px 18px; background: #FFD23F; border: 4px solid #1b1b1b; border-radius: 12px; font-family: 'Black Han Sans', sans-serif; font-size: 28px; rotate: -3deg">화장실에서 받은 고백(?)</span>
+</div>
+</sc-if>
+<sc-if value="{{showCm}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 3; background: rgba(20,20,30,.55); padding: 14px 12px; box-sizing: border-box">
+<div class="popIn" style="background: #fff; border: 4px solid #1b1b1b; border-radius: 16px; box-shadow: 0 6px 0 #1b1b1b; padding: 10px 12px 6px; display: flex; flex-direction: column; gap: 9px">
+<div style="display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid #eee"><span style="font-family: 'Black Han Sans', sans-serif; font-size: 20px; color: #1b1b1b">댓글 {{cmCount}}</span><span style="font-size: 12px; color: #888">인기순 · 이 사연 반응</span></div>
+<sc-for list="{{cms}}" as="m" hint-placeholder-count="9">
+<div class="popIn" style="display: flex; gap: 9px; align-items: flex-start; padding: 4px 0; animation-delay: {{m.d}}s">
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #1b1b1b; background: {{m.c}}; display: flex; align-items: center; justify-content: center; font-size: 15px">{{m.e}}</span>
+<div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #777"><span style="color: #1b1b1b">{{m.n}}</span><sc-if value="{{m.best}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border-radius: 6px; background: #FF4F7B; color: #fff; font-size: 11px">BEST</span></sc-if><span style="margin-left: auto; color: #FF4F7B">♥ {{m.l}}</span></div>
+<p style="margin: 2px 0 0; font-size: 18px; line-height: 1.35; color: #1b1b1b; white-space: pre-line">{{m.t}}</p></div>
+</div>
+</sc-for>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{showStart}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 6; background: rgba(20,20,30,.72); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px">
+<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Black Han Sans', sans-serif; font-size: 17px; letter-spacing: .5px">📻 라디오 레전드 사연툰</span>
+<span style="padding: 10px 18px; background: #FFD23F; border: 4px solid #1b1b1b; border-radius: 12px; font-family: 'Black Han Sans', sans-serif; font-size: 30px; rotate: -3deg">화장실에서 받은 고백(?)</span>
+<button onClick="{{start}}" class="bob" style="min-height: 64px; padding: 0 30px; border: 4px solid #1b1b1b; border-radius: 999px; background: #FF4F7B; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 26px; box-shadow: 0 6px 0 #1b1b1b; cursor: pointer">▶ 시작</button>
+</div>
+</sc-if>
+<sc-if value="{{ovEnd}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 4; background: rgba(20,20,20,.85); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px">
+<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Black Han Sans', sans-serif; font-size: 17px; letter-spacing: .5px">📻 라디오 레전드 사연툰</span>
+<span style="font-family: 'Black Han Sans', sans-serif; font-size: 30px; color: #FFD23F; text-align: center">화장실에서 받은 고백(?)</span>
+<span style="color: #fff; font-size: 16px">- 끝 -</span>
+<button onClick="{{share}}" style="width: 100%; min-height: 60px; border: 4px solid #1b1b1b; border-radius: 14px; background: #FEE500; color: #191919; font-family: 'Black Han Sans', sans-serif; font-size: 20px; box-shadow: 0 5px 0 #1b1b1b; cursor: pointer">💬 카톡 단톡방에 투척하기</button>
+<sc-if value="{{shareMsg}}" hint-placeholder-val="{{ false }}"><span role="status" style="color: #FEE500; font-size: 15px; text-align: center">{{shareMsg}}</span></sc-if>
+<button onClick="{{restart}}" style="width: 100%; min-height: 52px; border: 3px solid #fff; border-radius: 14px; background: transparent; color: #fff; font: inherit; font-size: 18px; cursor: pointer">처음부터 다시 보기</button>
+<div class="dc-end-ad" data-ad="end" style="width: 100%; display: none; flex-direction: column; gap: 4px"><span style="font-size: 11px; color: #aaa">광고</span><div class="ad-box" style="width: 100%; min-height: 100px"></div></div>
+</div>
+</sc-if>
+
+<div style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3; min-height: 128px; display: {{boxDisp}}; box-sizing: border-box; padding: 12px 14px; background: #fff; border: 4px solid #1b1b1b; border-radius: 12px; pointer-events: none">
+<span style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: {{spkColor}}; color: {{spkText}}; font-size: 13px; margin-bottom: 6px">{{spkName}}</span>
+<p style="margin: 0; font-size: 21px; line-height: 1.4">{{shownText}}<span class="caret" style="color: #FF4F7B">{{caret}}</span><span style="color: transparent">{{restText}}</span></p>
+</div>
+</div>
+
+<div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px 12px">
+<span style="flex: none; width: 64px; font-size: 12px; color: {{spkColor}}">{{spkName}}</span>
+<div style="flex: 1; display: flex; align-items: flex-end; gap: 3px; height: 34px">
+<sc-for list="{{bars}}" as="b" hint-placeholder-count="26">
+<span class="{{eqCls}}" style="flex: 1; height: {{b.h}}px; transition: height .07s linear; background: {{spkColor}}; border-radius: 2px; animation-delay: {{b.d}}s"></span>
+</sc-for>
+</div>
+<button onClick="{{next}}" aria-label="다음 장면" style="flex: none; min-height: 40px; padding: 0 16px; border: 3px solid #1b1b1b; border-radius: 999px; background: {{nextBg}}; color: #1b1b1b; font-family: 'Black Han Sans', sans-serif; font-size: 17px; box-shadow: 0 4px 0 #1b1b1b; cursor: pointer; opacity: {{nextOp}}">다음 ▶</button>
+</div>
+</div>
+</x-dc>
+<script>window.__STORY_LV = {"1":"112000133410222324235574262434524558427343633455842614342335674263323234446416222212344621510121212341022211111113000000000000000000000000000000000000000000000000032363621120133457571211001223635000000010141300000000002000000000000000000000000000033884753326552297176322687324222114552123483657552462277155673025228435672000414805135200013684542132021000000000000001110100011211248647546456135844775623734485597675552228257644676228714210017413836752222421482643230000113100013247622493111101860000000000000233677866865401176288786660026404001110001551100032100185075656660048174640000228427968723524962574224141088042120000225914223015600183276459772138515433344123861520255301185063005440119200000000012910000000010282100000430128135446443000830677200400187067310021014806451003222231345410412100012340020000000000000","2":"110000121132322211113246362011011433637211000022252445641141422013271002000000106000000000010500000000001040000000000102000000000000200000000000010000000000001000000000054412333336553431644544698432069273237510106904011860000491201364000000000000032102201254423244964755554346574423356733649170248870354907023676115380501248800129130016970010000000000220001012124612363344248873248265523787237829253267633476575557653127617978678101591424610120118638783461114862974135233296777213523567363620232044010003457114400000013600330000002460122680200342332277799897700166067998570017205587635100650446632523145133775362220012477635000000235552431111300110001000010000000100000000000010000100000000000000000000547533304200033722200000001261200000000235120000000011400000000000030000000000002000000000000100000000000000000100212221100143475722010024356572121111334525212112013010110000100000000000000000000000000000000000000000000000000000000010210022000022233226356548981104918443587000421000034400000000001340026732011353332596979897700248250443221113903020000111230000012110364254235442288164767346158231243420300000000000000000000000000","3":"000000010130211100012134351111001213424020000010231200000000000000000000000000000000000000001000001241101226626423665222861632266500000000000011025626323333110670765565501253031011001232231235631229936443465412950420000002494141000000211111002222100000000001221147143525334016806555613622670554440141147041323002000000000000200000000000000000000000334000492614644200058040013200000000000000001121001112211378572325441257536323433248657898756516825467546531780655211542248464300122013785888784442248164755655000100000022111353230003212279044430343239636321000012917451000012572311000000000000000000044576777882531038062789568114804168865712780454354250188012000000015500000000000000000000003314233422656222823652265621283265215752127215521575221510342256411100113003311100011301443132102232376622111223237661110010202544000000000021000000000000000000000000000443344445645434567366998892339334779669122922577956934695566578771126937244877000182374498900026202141222223989995379101582904867721248461348770001818158689100041000100000000000000000000000000000211285956846610066197796790007609545988200721975687701082087842370005718462005000060402000000000000000000000000000000000000000000044324863459863433465656998332122343477533113200103411000570200220332122100154200100100002100000000000000","4":"211103233376245864633459852595763322665248274553376414844633125320000000000000224848678733601770734620231481200000000378668434455314817364336851382855331485128368311138502861631026971148040332888003500000002000000000002480013732111564000191514383400157030130222124975445665000281302021012148110001001126958346243146724311403112562543213212194155411544039323311012013834652105640351000000000000110000000022274432149982335647346544000481936756600000000000000000000000000000000000000034865875346541381515756233126203355501300100101220000000000000000","5":"000000013342423224234889682016827375645000680300000032277452114211117628764865001751641156400075030004321286051000000359568623386602934763226752287065423686125934132053412595443215330128051530565123804241145422270435126641222113321564010000010031000000000003220000000001322000000000020100000000000000000000000000000000000000022101122665471111816687856322472624555100258050131221222210010223100011001466611491402462430377032010010124973531388711168073454351002804012200000000000033500025200003450004804010010113960323000022873889783651283255522666000000000056900271345344440022000000000323442312321110281366360141148232423114102820000000000084021000540215703210075221252211016600000000000321121000100334120000011043400000000001000000000000000","6":"237613000000012961530006751288032100298136402000000011376174237530017306845655001830300001011077153101871226815042276432211100000021101224776682110715689437000060078510600007309910070000770860005221178468703210148247437451101857452764000370702156100000000001100000000000000000000000000022284687595660057065656445228426743465412813266550320270405440000117133434000012300000000000000000000000","7":"23313222236313311233344976427945354386644883633337681287076432665346514110031122484634563541366141440000444134345862422110335889882373135786877155110112122100000000001000000000010211000000001122121384231143222229110012000116903022000022870331000554463231121322238345685654513803146773461271234688458223222345753700100111232030000000000000","8":"000100011152312100023237570311002324747121000021263411000002014120000000000200000000000000000000000000000000000000000202023223233323351245879792368176775867228708632365513781512234323337322364332015906467101201861742451221168131101664216814021057432583421116760038083566653025402001000001573324300000167152340000013814244501221261424466552211000002543121101021286611000000005450000000000000000000000000000000000001111000330000355001188031314100007739594671110570703414000000000000013348769557760014848542643000000000000000166120003430059221111197038614200126300100000000000000000000000121233126410001049171563550002906013675000580966756511167088650160214717576004122143445500400000001120000000000000000","9":"00000001004231100002313645111000131353400000012024120000000001100000000000000000000000000004388786510002139327420000003500000000000000000000000344855976713313383365565454336533223321126924202624300730000000001387362003122149535000000003870300000000000000000000001383101032100000000000000100652400543000083162053401118020101001124836111411010480400020012177010000000000000000000000000000010011482411103410158030100052113802120037422151323225861200002423564110000020032100000000000000000000000000114432000000001692415600263496443224340125832002059700353000000004432542233543121038262357500003905124750000490300373000019323315111003925187521000590536864000073023100011138496773460017607144013004932103200035865789883542474557968466123000000000000023210000001214739368389101283924745500028193664540001809265555000231126100011249271610010028626334443005808454476501770776461330157065873024001830886100501175077610032216434565004132113354721401000123140010000000000000","10":"0000000101423022100232374512010011136340000000011301000000000000000000000000000000000000000422433443487622362446448861158071231764015803010055201385253340100005607756757000470000000003773300000001068042214344225722010455301273042155460006703000153000070663477700006308571170000560000000000023000000000000000000002121110011020221034468766700006244874450002708588476122383545764000006806653763222122201202000006739575400036779778760006146313777000650300044700018515548990000070727376000007062604600001721325320000050050454000007003200010001870962490000070093057000007057677700000806535970000180704797000047096776700002609762370000070995238000008329501600000809670050000061656002110001133721400000000000000000000000000","11":"358566423301225926366530322591625730002139343411000022891544561221267230000000000000000043611582513542100086086540001018516844725511470767676641146032101110000000000011012283577562440118055761005110703456100410160234320021210010102000000000000000023002332015520100825754232000183332000000006300010001001785645122000383175001100139575620021247836135022334684976684421257166651311000122540000221013355201000105937367420000590301665000000000014500000000000340122591401444011196000200012697441310001286567989546237363587887713954520000320159230210287001310000036700000000005781100111122355111185373466400017025253420000000000000000000000000001276486473420077077756233128234651254023804055252400270214440011007403333000000000000000000000000000000","12":"111000021521422221134465382112013335427221100122431422210013243151211001213204000000000000000000000000000000000000000132235335785433596454235540000000000000443453223142223338773556761137837255455001572324200020587142240440000000000000000000000000043223435353452215435765135122861776200612252346740152223124555115232321455643712222124456461110111223525111000011130300000000000000000000000000000000000000001111000101232110263755647010178298645710238925551011010390624754101016000047900000000000120000000000012310498989825500494376520040029100002000233962410311011196052341330127600000000443432354322122797694200030164010000000000000000000054344233466672212833564012000291555100000169151300311117803100065011240101248800000000014670000760200366000062010013212138748446550010732736434000000000000022127524315461013917332654000010011032200000000000000000000000000212773975724510182367461451128054535344011805554514321171456510141246234672004222112346300311000000010000000000000000","13":"00000113232130120122445436212021233432510111012231030000000112001100000000100011000000010001100000134001121361446500511287287862372328546778248232744567823611253345574354335344458645321213223642323212234356672222123445768221211222364612111112115342200000100433110000000010000000000000000000000000000000000000002121695210002653478553477544229834435523324781221331002266354457733014525334985522593434275321279132335410347845664502123683547673453269233435022125802022300023469563678862227845135563121872412344133487364235452228607311655111850520035321278262226562237625546687111650332345422156255474761125413324255236743221337813854466456762284124566556239703334433322792224322754268545544765428836577877732862557796673375244679667245424346855623231212452232321121325434120010243543502000013233240000000101101000000000000000000000000000000000000000","14":"321121101367422049332213870026601000000000000000000011115625225640001751633654000000000000010016917572320000000000000001287056816722248344675500004814555455011000000000000100603013790000491403698000008286767700002510220000000000000000000029251488600000728997780110085497337133336466955822123334584560000010001100112000232353400000001114230000000000000","15":"32357466444233212828497858222273747866700000000010000000000000000000000000000020222200112212256232236324348846234523400000000000000000000011232112582856566500033010000000000000000000311023323238702119447316660111905010000111493512020200059070123141008804100000002951300000043585764435431138183642665233816373377622271426336762103234532666210002242244400000000001000010000100312011000010131400000001002030000000000000","16":"22112955710120000190931001000008078200300001903220001113876965344000374577624401003202000020000000000000000005604203200000290821350000001000000000002939576500000753974460000073397446212223345665700000001122010000000000000","17":"000000114443412235344789582234947465736223693735565623478184673343348859886244323732553402300000000000000024420022376003935764577512972687620242493413220000249322100000024972442103221397243101110248702000000032123210016852275355557675259264667202314925011000001682321011244138723100006503631200000323375355535443138133665624522720256663360131013324103010000011331401000012134250100000102213000000000100100000000000000000000000000332587875101411157197971360006603344006001830220000022981321100004584567867144377133354504200000000000002211333232686110762563456511085141004540107100000364000000000001100000000000110128537545134000000000000000000000000001234200000110118812221000024933310000303772321011220267133564554426600135673341360103466124122111344600300000000000000000000000000","18":"0011000223324223212244564723210113345462211011223535100000000120200000000000000000000000000000000000000000000000000000000000000111002670400145411246344346430014925335432110172321221033126345659783327615457757211860434553410275121232120115847876967001682765464501276477685370267457657446015833543521400467351234330005827654999101374654376600018274935571204835264244000382725288801148160247760103824523999011286295887721107617355553122543635748311133243363713112234346572111112433656120100032353510000001002020000360000000012297766351311269587676570024947546434101395565485700027824215240000660310422000015000011200007904205330000680320310000056010010000002500000001100097367868111029696976711112857688791221253648757122115455775822110235466571100011335535000000011321200000000000000000000000000","19":"33266333447534489465544765326734322254222561311002200000000000000210110001112200000000101112359476876757238826675564724971545334444795533211164358342112134236845458668772672324778677155222465855613411224463340000000124101000000000100000000000000000000000000000","20":"0220001301524322211243465613321114347563222112444645221101133353522200013243140100001223102000000000200100000000000000012856898425232472779956812487397762550000000000000000000000000021378242217890016803123898334334456786423226255987792238468889666346746232254301294031115870025200000000100252000031012148395789990006306778879001711242400302375010000001001102461000121022236311131149485710020106705350000111132225513422100233230111000000112311110001131454521000123235451200011333555110001132421200000000000004321334678688222271568878914587597567641226739777866113762633376311148350436971137826256886225865523634600182352742460018023247748010722834698900075083468780007603000465000650200000001147272346660002813122100544345233343232238566559972347846443664232476657401200037191673610002805026114111376816676522245330231223233668789577100151838978911057271465551224747143746000480404051311176042002682036268988999215604468845600174022200000006702010000331397646847700018173910350003705052000000270402006500066041001870006607100798112472965587622314547469981121142444996210001141265423121235348771220024433766000001010042200000000000000000000000000000000000000000000000000140000000001447001497453456611352120020130202854435343000182888745612137165785661016716446645010380102000011014100101001002853646443122162243734300000000010100000000000000000023000000011139778783550216524526443211711131565433271325673452226223675146123312256302401100000200000000000000000","21":"0000121114000213223334730412237355683352323725568426111752465832522273335582141226133547314212212233620212012100150000011100002000000000000000000000000000005333343654746353323368896933692545869772178165533676236915352067721392302200531249230220054122902112005701461000000000000000021222000000001011001035131004451115903034010101582767753742467272453242338739657456123723445100100000000000000000000000000335954444423322793424112123497244310334139614520045533950342004762366123210465121311221025400110000000101200000211543100000021153310000001003120000000000100000000000000000000000000001695210000000259284303543336624211550003597398438444337827755614423673655451322385156745665258525632355311000101123213386564214432248251221401013814231230110251010012000000000000000000000000020002332354456976259735421044535946132102442391513420444149302200000014620000037880000000002599000000001269911179251105640102531386202000293717502210038060103531007803000020111960200010022395273016241019204302411002410000000021101234336340107717875856334873854465532284167457650128401020000212911011005301580424325552277043214434000000000000000000000000000000000000014256423421167926704356453321671434554023146022456200221100034410010000000000000","22":"00000012232242112223445547131100123433500000000121020000000000000000000000000010000000021000000000024310110122123685422146151354570115805344104011380201100032248463315531104817322665122271634377614325244337770100000200322121001131264522110012125451100000111423000000000000000000000000000000000000000232762200000022492433352540056321220000010590525000300038040200002235633467422000270735501300000000000002343456332002121382742100000186072211100017802121343000070567656600007405300001120342552000102138274775400002300000000000183715936111007031154400000000004570000295263766111378123544110138152720110006815035024222384354377700019113205850015916122675010754965876500083142265541145743350000212496256614610000000001002210481324855110289164775400006718982650000080915013000009368945500000530422110000000000011000000000000000002962994550000291748443001067183545300003819871551100482954126002184498410711224345651051000002122001211111345631500000000000000000000000000","23":"1000000213213330110243543722110023243260100000113315110000000100200000000000000000000000000000001011540012013433568541217955656332234674648300300168195651260015802013000332361002300033252237785771127135798557237727767745522386163465521307827460022231563347413423222446584560010001203211131000143365612000013215350000000000202000000000010000000000000000000000000000000007000000044138969789771007619989778000751897898900028194549780116808357889002715574000200194263200030001000000000443459969756700000739395770000280725867000048075766510106617472430000000000000000000000000000017502130110016903033101102590401016433267696687571217317868446120651566965833345245796781111113458555020000000300000000000000000000000000000000000000000112100014447582211012435768111001342475811000012124240000000000201000000000000000000000000000000000000000344469563685510006708563460000570001000000012000000021025947389660000660625414000292123000001286253441240028223227440011862522523500137092795672135456226343106326798988811634663463341136638889679232572826788702148270246543257637436144221873975855522176188884452223627579777233323465976700000002112111100011213545010000022243410000000001010000000000000000000000000000000000000030000281404676000168046214301128915566961101690324875000066198868900166379996770057054655656012823101320010137636573440000731855978000070041056400038340123010003806143634001371202102011123222353441127156547455002854432664232211100010002211435777999000381976797500283473358982255843222465100077185968810105818474550000730655025112281354100022128839610230001808672043000470822544311075063016660107205300664111751744734512237364741352222634474235211012145511300000000000000000000000000","24":"33232322240016542421148444957542320443176521012012354222322114569956223336543297653442331108965455452320497123435214032100112400200000000000000000000000000000000000000008684310100000868679997255277755676734319685443225420968652220253264211112134562211110002787443231001597698887421265309575522014325410000000122810000000011376984745451437488043461002000000000000000000000000000","25":"1000000001323101111020254512100211116451100000000311000000000000031234333558631238744345975115733111233200000000000002213835233222000280501100033255342458231112705486656103761653361522471001001001100000000000212000131132410000001022130000000001000000000000000000000000000003348759994149224934565200311392030520205436866435454100180815614600038030100000001705000065000280701017510148170235540000000000000321562745645510067266762461113123445013111000332333421200112004330000000000010223752200005602193251001880134200000000212121002133122115838558681110682825867000000000024700000000003680000480400323011188167614311027536440011001483978366000495898204312484698852441127245557775000000000010200000000000000000000000110001077021000000129321210542126712000132311683866485610184166786681327416679879222323356885700000000000000000000000000","26":"000000020141221121123336351211111322525111111120242400100001013130000000000000000000000000000000000000001200000000310000000000000022012233436551326816476666112922243100000010000012101100360212222000276033223010028326524640000200000100001167275634100148255551031005803020200132332232264612021023326462200112222646120000010042302000000001001116964442300022862744667812068394685660000130000100000169164622221126512134322014851443876000190204279700038010000530116914122488000452958748900058372475660000970547776000049073976000002402000002233662443597001474155399902267552326550002708165778002485334388800004807396760000180916246001158283202400004906387870000860221373000000000000000002660362320000383168445000000000000000001623326650000076879788000006829644800000893942361211284698346111024355745500000032132211111016625766120001321354500000000000000000000000000","27":"0001000324313233322354764720333234364471322011335325111100022300401000000120010000000000000000185650000011388374100000016625200000000540300000022217469863561112627799447000661788823502155156776550104313536433110110231443411100033235451200001312543000000000031100000000001000000000000000110004100032201007536336552233672644432111269173686511106745346430103567978877000443775656511035659575660001493857654000039173845400005907694640000770758254000076095614401107428640341000532766235001042154523300002002230110000000001100000000000000011000000013210100010212533121268576876801027694887660001556366544000261504544311218714333560011671211123121155324774211001391558560000019043677000001904178810011495889880000268366765111126928988800000780896870000066067454000005908524400000881799890000076959878000007398867800000708973780000082684166121018276536611101625650440100057353021000003513100000000040000000000000000000","28":"101000132132212321224347463221112435746211100142462501000002125140000000000201000000000000000000000000000133011100100436825588787722781457673552245434320000123924467303522692401220000339234547245013910000200012892310300003284368667454228316743365323863731233313485654300000248585355000103210100000003321233232421222563577776711168176674451124201110000334873561000022191136200001128113340000213322245522201000001020002321002425647221101242565723110113346460100000212413000000000000000000000000000000000000000000000000000000000000000000010122123334000069041332400002200001250002971636465010000000000000000000000303237957244698111972744698612883646410131183164200000015401000000000000000000000112521112378000381504468700018242530000001827679658110184533351222228363327652122833422563000000000000000000000000000000000000123023553301255822284486478872228137766143333733579736632247356995783343525668457322332345734400000000000000000000000000","29":"322410000000001100000000000000000000000321000000000310000000000032111111011226784424556453478543421210154794767457625478261230020037936231034154983622201300496673122673389575332037457664100000200643444445733596766433664309484664575540958555445352094845423533309584310200300878431120010086867442464219776774347521875677434741087866753265224965564126411585324301530054200020031000000000000000100000000000021000000020006642110001000645111100100099674210155455973610003755698463223663638728864877535946597685544774678548652476657632634023320000000000000000000000000000000000005532000000000976664314431298576765866536967676477553641000000000000000000002663433221135675894854631000039659664103402780868742361238074856315235847374644722692835447643498372321150049659756533327846421310000586676435865479477875776414300000000000786766436453498378755775528664411131000967664451101094767356000109664434521110644112343113010000000000000000000000000","30":"110010001443132112212356532422221145552222221112543011100000122200100000001000100000000000000000000000007987856520230774433347645233201000047892210000003569587551000345789495431285518586732128652957541100440042000000000002010000001210210000000111000000000010000000000000000332324414110085755786865538586687468663958674331667596865223130009586753327660967667546756195855633413206875423123200552101212432130000000000000000000000000000010000111055421000011209594310002565857441000343778454421255468937765364430892766757432189374333412006430110012235993655536451399477754766309767454320300977785555220095878556533206442202000010968763353010077552000023689685532103334968531120010079755654624206854465356520685541102521065433345100006854423300000432002330000000000000000000000000000000","31":"566311000000068756776624415865567585542788654210421284856753386447553200002000686420120000068644675734206865555254300322121000101095766753744129685564464410948454120431093845633474308686664354232787430010000077521000000002000000000000000000000000000000000000006563100000000868630100144495866531166229375466455410957434212200078623430043106852243004310432002100310000000000000000000000000000000000000000086654310200008847894697755977796434874385988421375428587854354532796664324445969768642463232100000000248455321000466739726110003004984743310000896952113643078753000033472100000002247100000000224788678645423459575687731330765323330000000000000000000000000000000","32":"01000001003010200000212524111100132152411210013115231110000111413000000000030100000000002000000000000100000000000010011222201331000011100011110000000001111213742200005551353121133633248503421353213950120013002278022100000116612012663222452223479651363231237954015422122576522581523236750136030000343002501000013400000000000250000000000147115963210254501584401202220039333132676001852856757700065085995990003607477668000185536534621257441233661136848643676136563676465313645256664431384357788556126747677698900567545447770115682632898000158546599800001738588980000353635675000096176414700009437500260000872953039000068179413900005928862393236878677137202666665756611245355366650003213314332000000010211000000000000000000000000000","33":"2212021221312122323344464511112133324232311112323546142212233565721221012235351000000000000000000000000000000000002003335965254776111672532367600000100002200000000000000000000000000000000000000000000000000000000000000000000111110335113211342233876201195385378612239254402021112650011110111023224255412022973878691101281155324111149493895910108519696671121824744776112491724477612248184783662322644688357223333346633432310134465462332213545657221211233355511110012123230000000000100000000000000000000000000000000000000000312323224574130128915477542212952668583000073285834600007501020001110730000000322388375477612118436337862212353645998110111142266522011134456552211123457667111111133512400000000000000000000000000000000001000012100112410003212396592014101249287301521212544630042100000132000212233467611611211034540040000000010000000000000000000000000000000000000000000000000001000022111213610011100177471003000009479100500101302200000000000000000","34":"110000011120331110023245351110001334536111100122353501000001022020000000000000000000000000000000000000001210233430000122496588413401019140102010012921210300000154110021100039397877780004817388457221473757865833323356788682010001223301221111344575721100103235351000000000100000000000000000000000000003245420000065125924111129800320000000000000000000000211244354000010078265563560106703011547000000000045722200000015653200100000000221353577614512275367762562218116646465221805443646432282556771462337244776236323222346410400000000000000000000000000","35":"000000011243222200134458663231124557967232111353686612210133367452101012335524110000021420200100012141010000000002000000000000000000000000000000000000200000134964660000213770444100000000000000000022576766734501157185675461225825112110010381502143200028010000000000000010211000011101022210383465116640367243012440244945876866401391635550210178042330000118605320000001682522330110149433203120001690712545600118603000000010270000000000012000022510016905453511011863856553111380748856610376277465531007507735565100860530220200184000000001128616625444112823775723300010000000002238659878144114806377745400670553245541077055202443006705545402201480647720231028054660003015704244000200480303300011236022354002001110122500100000000000000000000000000","36":"67643464642106865457686644686455313521373533100133489697522016623777586344121059557766002206865564652420888753213764288864100065115544344410000768664540000085866354000008676645300000674321220000054300012000001100000000000000000000000000000000000007775200000110788774322674177868543487405410000000000765432113322096866433564209585642205543877530000020034322202362239786774257541948568668552095655675754109484567563310776423424120031100010100000000000000000000000000000000000000000006533444354434966667672044198777534623336210000000033431222103557595977455211109496757100130987874355122089373101002009755401121137874443212442587646753635009656676574510957542142120085855644412004865567486541597431001020068865642554127486676448654766541100410087757546622237876685563220686446624632076644575753227853346463432554002314201020000000000000000000000000","37":"22100000000436973611003444369281332775379655012213008784200000200543100000000020000000000000000000000000000000000000000000000000206985532004566497352111432059635102004008936432212400793758544874369464764387538774365226631321000000210000000000000000000000000000000000000000032110000003564697343015666016803122010024965522102002596674346521125709646984600060695486242375697658624876668733885365511420032000000000000000","38":"01100000012011110000113413110000010241411100000012010000000000000000000000000000000000000003321024677968225512357897802680567986661187044112000115805457200411281556570440134000001000100002101222112175256574461288344424023249714300004513941330000662282321200176233112110015400200000001420000000000000000000000000000000000000002138410210000125955385322211393243772550129735225234000480857734821266260140021017728546445111741553644400000000000000000000000000000000000000011288452243310159100210000128803420005435643322335453283356676766238131468755704501245785372131213468535111011223521100000000000000000000000000","39":"00000000000001100232323544128604576733534964444351254595454111434129503300021112940310000002494020000000359634100125434961320000530000000000000000000001011000000000102331004411011644001860300030001284010000003228736222543004612110055700000000003581276342000478255313000100032110146788772374245754866128051320055402200000003450000000000110235756774454311381728427641138164421463000000000000000000000000000024200000000125902023200012970422000002484432000021568666754354225703147675551360224667346115000356641500100000122010000000000000","40":"000000001202000000000020100000000000000000000000200000000000020000000000000000000000000000045535420310008936355252110893764335210097676423410009837400220100966630001010084521000100001000000000000100000000000000000000000000000000000010122121000157557733211136763595252133300159162031130049847544454016927387358744495569655975449737854487438956456237764854213411665300000000000000000000000000","41":"000000000000000100002230020100001334214222000143421411000013231020000000001000000000000000000000000000000111010203000111691625501211269010000003323300000000000000000011211258341103321014400000000423134444355613258266675482327826435106225944324400222970755300022496364100000000000000000032111100010003338358768255233815354643712791112000002498224300313119702420142522881030000001168000000000015500000000001000000000000000000000100111000021132400000000103140000000000201000000000000000000000000000000000000044000000000025810002322377860278263334020129706200122211881442130212279031110000126922222006400490313103752347132452010332122465502533266267675561135504300100222772874565611183042011131115704000131000000000045900000000015792136614000454214847444256413871731004523484444322321248041575565336714234343412355233446432218404552466200000000000000000000000000000000000001014981321010101393423010000159150100004344433444435421661113656653156001436745514600023663350031012245215001000000000000000000000000000000000000","42":"12000013351241221123569548232222355743812210012362141110001223001110000111300001000000010000000000000000000000000000000010024440032322223677436232122567743632322246773361222113546224212201343632412120123341121010001202000112000110200001000000000000000000000000223143446885423342322248553467020002421000000000000022474542325421138182433755018718545301222846645000004384665000000023000000000000000000000002457677565044115706365624422570544325530247071331574124807132258622272222002751210220010368211463310126711029030020001212803000000002480300010011178184216560139516411653125943421333322693343134240269220100000118704212100012850210010001296032000343239814310026423664331356661138115242000113633323300033387498684542228157777456128615556623623815155454353495322000000239702310003323783323105632377255424556117704554736522551245684561124113568235121101333400111100003252342210011335446212000021443611200012134340000000001101000000000000000000000000003226753124142112953444756601291002020001019600221000000491814301200018268842653223853634344102294020006621238230116652334825457466121460401101000000000000001326969666355100840542000100185020000003335443673211111822566312222360202141111221100011121000000000024711582646664442258154782024132824577203533342446841362321333685124112211135300100000000000000000000000000","43":"1100000202213121111132442612010013234260100000212314010000010110200000000000000000000000000000000000000033123333559762349625433654148946443533212580757777670238171334653015834113443022580603452350222000000000000000000023322771633116652587263200333000000002213500000000002581215743224654000481514753401267241452343324966366166101581402303310028020000005435634345445112861556303412551100000001134223111321122814566646601691214211121268222421100115812141144410580001000000104100000100010000000010100000000000002100010211545111100021154600000000003130000000000000000000000000000000000000001345983556979101182254756800008020002002102852435324121183388875923326235355450000000000000000000000000000000000000002216943343112113930021100001391002000544445353222332128607687846722861656673584387144579559343233436733612110101130000000000000000"};</script>
+<script type="text/x-dc" data-dc-script data-props='{"startCut":{"editor":"int","min":1,"max":19,"default":1},"startLine":{"editor":null,"default":0},"still":{"editor":null,"default":false},"board":{"editor":null,"default":false},"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    const ci = Math.max(0, Math.min(18, (Number(p.startCut) || 1) - 1));
+    const li = Number(p.startLine) || 0;
+    this.state = { ci, li, step: 0, shown: 0, typing: true, bells: p.still ? 3 : 0, pr: 30, likes: 0, bellLine: p.still ? '또요? ㅎㅎ' : '', sound: !p.still && !p.board, started: !!p.still || !!p.board };
+  }
+  cuts() {
+    const H = (m, x, b, w, rot) => ({ m, x, b, w, rot: rot || 0 });
+    return [
+      { set: 'stall', light: 1, hero: H('white', 30, 220, 190), oppa: H('sparkle', 205, 270, 180), lines: [
+        { s: 'me', t: '…내가 어쩌다 여기까지 왔냐면요.', ov: 'pause', hh: 'pray', pray: 1 },
+        { s: 'nar', t: '테이프를 되감아 봅시다. 3시간 전…', ov: 'rewind', fx: '뀨루루룩' } ] },
+      { set: 'pub', hero: H('love', -10, 200, 210), oppa: H('sparkle', 170, 200, 220), lines: [
+        { s: 'nar', t: '회사 근처 술집 알바생 오빠한테… 반해버렸어요.', fx: '두근두근', hh: 'pray' },
+        { s: 'nar', t: '그래서 매일. 출근. 도장을. 찍었죠.', set: 'cal', hero: H('love', 150, 110, 230), noOppa: 1, hh: 'fists', shake: 1, fxs: [['쾅!', 14, 470, 42, -10, 0.4, '#FFD23F'], ['쾅!!', 60, 520, 50, 8, 1.0, '#FF4F7B'], ['쾅!!!', 190, 4, 58, -6, 1.6, '#FFD23F']] } ] },
+      { set: 'tower', hero: H('love', -20, 150, 200), lines: [
+        { s: 'nar', t: '한 달 내내, 하루 두 병씩 마셨더니…', tw: 'build', fx: '탁! 탁! 탁!' },
+        { s: 'nar', t: '위장이 파업을 했어요.', fx: '흔들흔들', hm: 'pain', hh: 'tummy', tw: 'wobble' },
+        { s: 'nar', t: '그래도. 갔습니다.', fx: '쾅', hm: 'love', shake: 1 } ] },
+      { set: 'pub', hero: H('blush', -10, 200, 210), oppa: H('sparkle', 170, 200, 220), lines: [
+        { s: 'nar', t: '잘 보이려고 치마까지 입고요.', set: 'shoujo', tag: '치마 장착!', hero: H('blush', 40, 110, 300), noOppa: 1, fx: '샤랄라~', hh: 'pray' },
+        { s: 'nar', t: '오빠도 눈치챘는지, 우리 테이블만 맡더라고요.', hm: 'love', bell: 1 },
+        { s: 'nar', t: '벨만 누르면… 바로 달려오는 거예요!', hm: 'love', bell: 1, autoBell: 1 } ] },
+      { set: 'pub', hero: H('love', -20, 200, 200), oppa: H('sparkle', 170, 200, 210), lines: [
+        { s: 'nar', t: '너무 좋아서… 평소보다 훨씬 많이 시켰어요.', bell: 1 } ] },
+      { set: 'green', hero: H('pain', 40, 150, 290), lines: [
+        { s: 'nar', t: '그때부터… 참을 수 없는 복통이 시작됐어요.', fx: '꾸르르르륵', shake: 1, hh: 'tummy' },
+        { s: 'me', t: '아… 이건 금방 끝날 녀석이 아니다.', hm: 'panic', set: 'focus', fbg: '#C9F2B0', hero: H('panic', -40, -10, 446), fx: '(직감)' } ] },
+      { set: 'speed', hero: H('panic', 60, 180, 250, -14), lines: [
+        { s: 'nar', t: '빛의 속도로 뛰었죠!', fx: '슈우웅', hh: 'fists' } ] },
+      { set: 'arrive', hero: H('calm', 90, 120, 190), lines: [
+        { s: 'nar', t: '딱 도착했는데…', fx: '(희망)', hh: 'pray' } ] },
+      { set: 'toilet', hero: H('white', -30, 120, 200), lines: [
+        { s: 'nar', t: '오 맙소사!!!', fx: '띠로리~', shake: 1, hh: 'mouth' },
+        { s: 'nar', t: '하나밖에 없는 변기가… 꽉 막혀 있었습니다.', hero: H('white', -40, 120, 240), hh: 'mouth' } ] },
+      { set: 'spot', hero: H('panic', -40, 150, 200), lines: [
+        { s: 'me', t: '지금 당장… 안 내보내면… 나는… 진짜…', fx: '두둥', hh: 'fists' },
+        { s: 'me', t: '…끝장이다.', set: 'focus', fbg: '#FFFFFF', hero: H('white', -50, 70, 466), hh: 'mouth', fx: '두둥!!', shake: 1 } ] },
+      { set: 'stall', hero: H('panic', 30, 230, 190), lines: [
+        { s: 'nar', t: '앞뒤 가리지 않고, 바닥에 놓여 있는 대걸레 빠는 양동이에 주저앉았어요.', fx: '털썩', shake: 1, hh: 'tummy' },
+        { s: 'nar', t: '다행히 치마 덕분에… 누가 봐도 그냥 쉬고 있는 사람이었죠.', hm: 'calm', fx: '(빙긋)', hh: 'pray' } ] },
+      { set: 'stall', light: 1, hero: H('calm', 30, 230, 190), oppa: H('sparkle', 205, 270, 180), lines: [
+        { s: 'nar', t: '그런데… 누군가 공용 화장실 문을 열고 들어왔어요!', fx: '끼이익… 헉!', hm: 'panic', hh: 'mouth', noOppa: 1, shake: 1 },
+        { s: 'nar', t: '그건 바로… 나의 오빠였습니다. 깜짝 놀라 나가려다, 쭈그려 앉아 있는 절 발견한 거예요.', set: 'shoujo', tag: '두근♥', op: H('sparkle', -30, 100, 426), noHero: 1, fx: '샤라랑~♥', big: 1 } ] },
+      { set: 'stall', hero: H('calm', 30, 230, 190), oppa: H('kind', 205, 270, 180), lines: [
+        { s: 'oppa', t: '괜찮아? 많이 취했어?', set: 'shoujo', tag: '(심쿵)', op: H('kind', 90, 100, 320), hero: H('blush', -60, 100, 230), hh: 'pray', fx: '두근!' },
+        { s: 'nar', t: '그 순간. 엉덩이에서… 2차 신호가 왔습니다.', hm: 'pain', fx: '삐— 삐—', g: 85, shake: 1, hh: 'tummy' },
+        { s: 'nar', t: '장 속에선… 녀석들이 여유롭게 내려오고 있었죠!', set: 'parade', pp: 'march', noHero: 1, noOppa: 1 } ] },
+      { set: 'split', hero: H('panic', 0, 130, 220), lines: [
+        { s: 'me', t: '오빠 제발 나가줘요!! 나 지금 큰일 났다고요!!', fx: '활활', g: 80, shake: 1, hh: 'fists' },
+        { s: 'nar', t: '…라고는 말 못 하고, 수줍게 웃기만 했죠.', g: 78 } ] },
+      { set: 'stall', game: 'hold', hero: H('panic', 20, 230, 200), oppa: H('serious', 205, 270, 180), lines: [
+        { s: 'oppa', t: '사장님이 그러는데… 네가 나 좋아하는 것 같다고.', g: 70, fx: '퍽!', hh: 'fists' },
+        { s: 'oppa', t: '혹시 아니면… 이상한 사람으로 보진 말고.', g: 45, fx: '퍽!!', hh: 'fists', set: 'focus', fbg: '#FFE0E0', hero: H('panic', -10, 100, 330), noOppa: 1 },
+        { s: 'oppa', t: '만약 맞다면… 미안해. 나 여자친구 있어.', g: 20, ph: 'fire', set: 'focus', fbg: '#E6E0FF', op: H('serious', -20, 100, 406), noHero: 1, fx: '퍼억!!!', shake: 1 },
+        { s: 'me', t: '(지금 그게 중요한 게 아니라고!)', g: 15, hm: 'white', hh: 'fists', fx: '부들부들' } ] },
+      { set: 'burst', burst: ['#FFE9D6', '#FFC9A8'], game: 'hold', hero: H('white', 0, 120, 366), lines: [
+        { s: 'mev', t: '괘… 괜찮아요… 그런데… 호… 호…', g: 10, hh: 'pray' },
+        { s: 'mev', t: '혼자… 있고 싶어요…', g: 5, hm: 'panic', ph: 'fire' } ] },
+      { set: 'stall', game: 'hold', hero: H('white', 30, 230, 190), oppa: H('kind', 205, 270, 180), lines: [
+        { s: 'nar', t: '오빠는 제가… 우는 줄 알았나 봐요.', g: 5, fx: '토닥토닥', hh: 'pat' },
+        { s: 'oppa', t: '아직 어리고 예쁘니까, 더 좋은 사람 만날 거야.', g: 3, om: 'sparkle', hh: 'pat' },
+        { s: 'oppa', t: '힘… 힘내… 힘내!', g: 0, om: 'sparkle', fx: '힘내!', hh: 'pat', ph: 'berserk' } ] },
+      { set: 'burst', burst: ['#FFD23F', '#FF9F1C'], hero: H('soul', 10, 150, 340), lines: [
+        { s: 'nar', t: '방어선이… 무너졌습니다.', set: 'parade', pp: 'out', noHero: 1, shake: 1 },
+        { s: 'nar', t: '저는… 미친 듯이… 발사했습니다.', shakeLoop: 1, vib: 1, ono: 1, gut: 'burst', hh: 'pray' } ] },
+      { set: 'stall', dark: 1, hero: H('soul', 30, 230, 190), oppa: H('kind', 205, 270, 180), lines: [
+        { s: 'oppa', t: '음… 힘내.', fx: '토닥', hh: 'pat' },
+        { s: 'nar', t: '…흠칫한 오빠는, 조용히 화장실을 나갔습니다.', fx: '딸깍', noOppa: 1 },
+        { s: 'nar', t: '그때 오빠의 ‘힘내’는… 위로가 아니라, 응원이었던 거죠.', set: 'focus', fbg: '#FFF3C4', op: H('kind', -20, 100, 406), noHero: 1, fx: '(마저) 힘내!', fxc: 3.2 },
+        { s: 'nar', t: '그날로 제 출근 도장은… 끝났습니다.', set: 'cal', quit: 1, hero: H('soul', -30, 110, 220), noOppa: 1, shakeQuit: 1, fxs: [['쾅!!!', 200, 470, 62, 8, 2.7, '#E8322E']] },
+        { s: 'sys', t: '', set: 'cal', quit: 1, hero: H('soul', -30, 110, 220), noOppa: 1, cm: 1, noBox: 1 },
+        { s: 'sys', t: '띠로리~', ov: 'end', noOppa: 1 } ] }
+    ];
+  }
+  componentDidMount() {
+    const t = this.cuts()[this.state.ci].lines[this.state.li].t;
+    if (this.props.still) this.setState({ shown: t.length, typing: false }); else { if (!this.state.sound) this.typeOut(t); this.iv = setInterval(() => this.tick(), 100); this.lvI = setInterval(() => this.lvTick(), 50); }
+  }
+  componentWillUnmount() { if (this.lvI) clearInterval(this.lvI); this.stopAll(); if (this.tt) clearTimeout(this.tt); if (this.iv) clearInterval(this.iv); if (this.rt) clearTimeout(this.rt); if (this.bt) clearTimeout(this.bt); }
+  share() {
+    const SHARE_URL = 'https://toon.cocoranggames.com/';
+    const text = '📻 라디오 레전드 사연툰\n[화장실에서 받은 고백(?)]\n\n짝사랑 오빠한테 고백받는 그 순간…\n하필 장에서 2차 신호가 왔다 💩\n\n결말 듣고 3초간 말을 잃음ㅋㅋㅋ\n너도 들어봐 (소리 켜고!)' + (SHARE_URL ? '\n' + SHARE_URL : '');
+    const done = (m) => this.setState({ shareMsg: m });
+    const copy = () => {
+      try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); document.body.removeChild(t); if (ok) { done('복사 완료!'); return; } } catch (e) {}
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done('복사 완료!'), () => done('')); else done('');
+    };
+    if (navigator.share) navigator.share({ title: '라디오 레전드 사연툰', text }).then(() => done(''), (e) => { if (!e || e.name !== 'AbortError') copy(); });
+    else copy();
+  }
+  lvTick() {
+    const a = this.au, L = window.__STORY_LV || {};
+    if (this.state.sound && a && !a.paused && L[this.curN]) {
+      const s = L[this.curN], f = Math.floor((a.currentTime || 0) * 20);
+      const lf = s.substr(f * 13, 13) || '0000000000000';
+      if (lf !== this.state.lf) this.setState({ lf });
+    } else if (this.state.lf && this.state.lf !== '0000000000000') this.setState({ lf: '0000000000000' });
+  }
+  tick() {
+    const st = this.state;
+    if (st.boom) return;
+    const c = this.cuts()[st.ci];
+    if (c.game !== 'hold') return;
+    const l = c.lines[st.li];
+    const g = l.g ?? 40, ph = l.ph || '';
+    let rate = 0.7 + (70 - Math.min(70, g)) * 0.012, floor = 3, cap = 97, surge = false;
+    if (ph === 'fire') rate *= 1.7;
+    if (ph === 'berserk') { rate = 3.4; floor = 55; cap = (st.sound && !this.voiceDone) ? 99 : 100; }
+    else if (Math.random() < 0.015) { rate += 9; surge = true; }
+    const pr = Math.max(floor, Math.min(cap, st.pr + rate));
+    const ns = { pr };
+    if (surge) ns.surgeAt = Date.now();
+    if (ph === 'berserk' && pr >= 100) {
+      ns.boom = true;
+      if (navigator.vibrate) { try { navigator.vibrate([400, 60, 700]); } catch (e) {} }
+      if (this.bt) clearTimeout(this.bt);
+      if (st.sound) this.sfx('pow', 1);
+      this.bt = setTimeout(() => { if (this.state.ci === st.ci) this.setLine(st.ci + 1, 0); }, 1500);
+    }
+    this.setState(ns);
+  }
+  push() {
+    const st = this.state;
+    if (st.boom) return;
+    const l = this.cuts()[st.ci].lines[st.li];
+    const ph = l.ph || '';
+    const push = ph === 'berserk' ? 1.5 : (ph === 'fire' ? 3 : 5);
+    this.setState({ pr: Math.max(ph === 'berserk' ? 55 : 0, st.pr - push), taps: (st.taps || 0) + 1, tapAt: Date.now() });
+    if (navigator.vibrate) { try { navigator.vibrate(25); } catch (e) {} }
+  }
+  ring() {
+    const st = this.state;
+    const L = ['네~!', '네네~!', '또요? ㅎㅎ', '뭐 더 드려요?', '소주 한 병 추가요~', '(헉헉) 네…!', '저 방금 왔는데요…?', '사장님 저 테이블 또요ㅠ', '(숨 고르는 중)', '…네 고객님 (해탈)'];
+    this.setState({ bells: st.bells + 1, bellLine: L[Math.min(st.bells, L.length - 1)] });
+    if (st.sound) this.sfx('bell', .35);
+    if (navigator.vibrate) { try { navigator.vibrate(30); } catch (e) {} }
+  }
+  lineNo(ci, li) { const cs = this.cuts(); let n = 0; for (let k = 0; k < ci; k++) n += cs[k].lines.length; return n + li + 1; }
+  aud(n) {
+    const A = {
+      1: { sfx: [['scratch', 0, .8]], vd: .35, gap: 450 }, 2: { sfx: [['rewind', 0, .7]], vd: .5, gap: 650 },
+      3: { sfx: [['heart', .1, .9]], bgm: 'shoujo', gap: 250 }, 4: { sfx: [['stamp', .4], ['stamp', 1.0], ['stamp', 1.6]], gap: 350 },
+      5: { sfx: [['clink', .3, .8]], gap: 60 }, 6: { sfx: [['growl', .1, .45]], gap: 380 }, 7: { sfx: [['slam', 0, .9]], vd: .25, gap: 500 },
+      8: { sfx: [['sparkle', 0, .8]], bgm: 'shoujo', gap: 150 }, 9: { bgm: 'shoujo', gap: 80 }, 10: { gap: 700 },
+      11: { gap: 600 }, 12: { sfx: [['growl', 0, 1]], gap: 200 }, 13: { sfx: [['heart1', 0, 1]], gap: 250 }, 14: { sfx: [['whoosh', 0, .9]], gap: 80 },
+      15: { sfx: [['hope', 0, .6]], gap: 450, bgmStop: 1 }, 16: { sfx: [['ttiro', .35, .45]], gap: 700 }, 17: { gap: 500 },
+      18: { sfx: [['dundun', 0, .8]], gap: 120 }, 19: { sfx: [['dundun', 0, 1]], gap: 750 },
+      20: { sfx: [['thud', 0, 1]], vd: .35, gap: 350 }, 21: { sfx: [['ding', .3, .6]], gap: 650 },
+      22: { sfx: [['creak', 0, 1]], vd: .7, gap: 350 }, 23: { sfx: [['sparkle', 0, .8]], gap: 550 }, 24: { sfx: [['heart1', 0, .8]], gap: 450 },
+      25: { sfx: [['beep', 0, .55]], gap: 150 }, 26: { sfx: [['growl', .2, .4]], gap: 250 }, 27: { sfx: [['fire', 0, .7]], gap: 120 }, 28: { gap: 650 },
+      29: { sfx: [['punch', .15, .9]], gap: 450 }, 30: { sfx: [['punch', .15, .9]], gap: 450 }, 31: { sfx: [['punch', .15, 1]], gap: 800 }, 32: { gap: 300 },
+      33: { gap: 350 }, 34: { gap: 400 }, 35: { sfx: [['pat', .2, .9]], gap: 300 }, 36: { gap: 300 },
+      38: { sfx: [['growl', 0, .8]], vd: .4, gap: 1000 }, 39: { combo: 1, after: 800 },
+      40: { sfx: [['pat', 1.2, .9]], vd: 1.2, silent: 1, gap: 600 }, 41: { sfx: [['click', 3.9, 1]], vd: .2, gap: 700 },
+      42: { gap: 1300 }, 43: { sfx: [['stamp', 2.7, 1]], gap: 900 },
+      44: { sfx: [0,1,2,3,4,5].map(k => ['blip', 0.5 + k * 1.1, .5]), hold: 9600, bgm: 'comic' },
+      45: { sfx: [['sting', .15, .85]], bgm: 'finale' }
+    };
+    return A[n] || {};
+  }
+  bgmFor(ci, li) {
+    const l = this.cuts()[ci].lines[li], a = this.aud(this.lineNo(ci, li));
+    if (a.bgm) return a.bgm;
+    if (l.set === 'shoujo') return 'shoujo';
+    return ['comic','comic','comic','comic','comic','tense','tense','tense','tense','tense','comic','tense','tense','tense','tense','tense','tense','tense','finale'][ci];
+  }
+  setBgm(name) {
+    const cur = this.bg;
+    if (cur && cur.name === name) { if (cur.a.paused) { cur.a.play().catch(() => {}); this.fade(cur.a, .3); } return; }
+    if (cur) { const o = cur.a; this.fade(o, 0, () => { try { o.pause(); } catch (e) {} }); }
+    this.bg = null;
+    if (!name) return;
+    const a = new Audio('bgm/' + name + '.mp3'); a.loop = true; a.volume = 0;
+    a.play().catch(() => {}); this.fade(a, .3);
+    this.bg = { name, a };
+  }
+  fade(a, to, done) {
+    if (a._fi) clearInterval(a._fi);
+    const from = a.volume, t0 = Date.now(), d = 500;
+    a._fi = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / d); try { a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) {} if (k >= 1) { clearInterval(a._fi); a._fi = null; if (done) done(); } }, 40);
+  }
+  sfx(name, vol) { const a = new Audio('sfx/' + name + '.mp3'); a.volume = vol == null ? .85 : vol; a.play().catch(() => {}); this.fxs = (this.fxs || []).filter(x => !x.ended); this.fxs.push(a); return a; }
+  clearTimers() { (this.tq || []).forEach(clearTimeout); this.tq = []; if (this.at) clearTimeout(this.at); }
+  later(fn, ms) { const t = setTimeout(fn, ms); (this.tq = this.tq || []).push(t); return t; }
+  stopAll() { this.stopVoice(); this.clearTimers(); (this.fxs || []).forEach(a => { try { a.pause(); } catch (e) {} }); this.fxs = []; if (this.bg) { try { this.bg.a.pause(); } catch (e) {} this.bg = null; } }
+  voiceSrc(n) { return 'v/' + String(n).padStart(2, '0') + '.mp3'; }
+  preload(n) { this.pre = this.pre || {}; for (const k of [n + 1, n + 2]) if (k <= 43 && !this.pre[k]) { const a = new Audio(); a.preload = 'auto'; a.src = this.voiceSrc(k); this.pre[k] = a; } }
+  stopVoice() { if (this.au) { this.au.onended = null; this.au.onloadedmetadata = null; this.au.onerror = null; try { this.au.pause(); } catch (e) {} this.au = null; } }
+  playVoice(ci, li, force) {
+    this.stopVoice(); this.clearTimers();
+    const l = this.cuts()[ci].lines[li];
+    const n = this.lineNo(ci, li), A = this.aud(n);
+    if (!(force || this.state.sound)) return false;
+    this.voiceDone = false;
+    if (A.bgmEnd || A.silent) { if (this.bg) { const o = this.bg.a; this.fade(o, 0, () => { try { o.pause(); } catch (e) {} }); this.bg = null; } }
+    else if (!A.bgmStop) this.setBgm(this.bgmFor(ci, li));
+    (A.sfx || []).forEach(([nm, d, v]) => this.later(() => { if (this.state.ci === ci && this.state.li === li) this.sfx(nm, v); }, (d || 0) * 1000));
+    if (l.s === 'sys' || n > 43) { this.voiceDone = true; this.typeOut(l.t); if (A.hold) this.later(() => { if (this.state.ci === ci && this.state.li === li && this.state.sound) this.advance(); }, A.hold); return 'sys'; }
+    this.curN = n;
+    const a = (this.pre && this.pre[n]) || new Audio(this.voiceSrc(n));
+    if (this.pre) delete this.pre[n];
+    this.au = a;
+    const here = () => this.au === a && this.state.ci === ci && this.state.li === li;
+    const startType = () => { if (here()) this.typeOut(l.t, (isFinite(a.duration) ? a.duration : 2) * 1000); };
+    a.onerror = () => { if (this.au === a) { this.au = null; this.voiceDone = true; this.typeOut(l.t); } };
+    a.onended = () => {
+      if (!here()) return;
+      this.au = null; this.voiceDone = true;
+      if (A.bgmStop && this.bg) { const o = this.bg.a; this.fade(o, 0, () => { try { o.pause(); } catch (e) {} }); }
+      if (l.ph === 'berserk') return;
+      if (A.combo) {
+        const c = this.sfx('combo', 1);
+        if (navigator.vibrate) { try { navigator.vibrate([200, 600, 150, 100, 150, 700, 500, 300, 900]); } catch (e) {} }
+        c.onended = () => this.later(() => { if (this.state.ci === ci && this.state.li === li && this.state.sound) this.advance(); }, A.after || 1100);
+        return;
+      }
+      this.at = setTimeout(() => { if (this.state.ci === ci && this.state.li === li && this.state.sound) this.advance(); }, A.gap != null ? A.gap : 180);
+    };
+    this.later(() => {
+      if (this.au !== a) return;
+      if (a.readyState >= 1) startType(); else a.onloadedmetadata = startType;
+      a.play().catch(() => {});
+    }, (A.vd || 0) * 1000);
+    this.preload(n);
+    return true;
+  }
+  advance() {
+    const st = this.state, cuts = this.cuts(), c = cuts[st.ci];
+    if (st.li < c.lines.length - 1) { this.setLine(st.ci, st.li + 1); return; }
+    if (st.ci < cuts.length - 1) this.setLine(st.ci + 1, 0);
+  }
+  typeOut(text, dur) {
+    if (this.tt) clearTimeout(this.tt);
+    const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduced) { this.setState({ shown: text.length, typing: false }); return; }
+    this.setState({ shown: 0, typing: true });
+    const step = () => {
+      const n = this.state.shown + 1;
+      if (n > text.length) { this.setState({ typing: false }); return; }
+      this.setState({ shown: n });
+      const ch = text[n - 1];
+      const d = (ch === '…' ? 480 : '.,?!'.includes(ch) ? 320 : ch === ' ' ? 40 : 72) * k;
+      this.tt = setTimeout(step, d);
+    };
+    let k = 1;
+    if (dur) { let w = 0; for (const ch of text) w += ch === '…' ? 480 : '.,?!'.includes(ch) ? 320 : ch === ' ' ? 40 : 72; k = Math.max(0.3, Math.min(2.5, dur * 0.9 / w)); }
+    this.tt = setTimeout(step, dur ? 60 : 200);
+  }
+  setLine(ci, li) {
+    const l = this.cuts()[ci].lines[li];
+    const prevHold = this.cuts()[this.state.ci].game === 'hold';
+    const nowHold = this.cuts()[ci].game === 'hold';
+    this.lineAt = Date.now();
+    this.setState({ ci, li, step: this.state.step + 1, boom: false, pr: nowHold && prevHold ? this.state.pr : 30, taps: nowHold && prevHold ? this.state.taps : 0 });
+    if (l.vib && navigator.vibrate) { try { navigator.vibrate([300, 80, 300, 80, 700]); } catch (e) {} }
+    if (l.autoBell) { if (this.rt) clearTimeout(this.rt); this.rt = setTimeout(() => this.ring(), 350); }
+    const pv = this.playVoice(ci, li);
+    if (!pv) { this.stopVoice(); this.clearTimers(); this.typeOut(l.t); } else if (pv === true) this.setState({ shown: 0, typing: true });
+  }
+  renderVals() {
+    const cuts = this.cuts();
+    const st = this.state;
+    const c = cuts[st.ci];
+    const l = c.lines[st.li];
+    const set = l.set || c.set;
+    const hero = l.hero || c.hero;
+    const rays = []; for (let k = 0; k < 36; k++) { const a = k / 36 * Math.PI * 2, b = a + 0.05; rays.push({ d: `M${183 + Math.cos(a) * 140} ${330 + Math.sin(a) * 200} L${183 + Math.cos(a) * 600} ${330 + Math.sin(a) * 600} L${183 + Math.cos(b) * 600} ${330 + Math.sin(b) * 600} Z` }); }
+    const bubbles = [[40,120,30,.5],[310,90,44,.45],[280,260,22,.6],[60,330,18,.6],[330,420,34,.4],[120,40,14,.7],[200,160,10,.8]].map(([x,y,r,o]) => ({ x, y, r, o }));
+    const flowers = [[50,200,1],[320,200,.8],[30,460,.9],[336,520,1.1],[180,90,.7]].map(([x,y,k]) => ({ x, y, k }));
+    const isBell = false;
+    const bellMode = !!l.bell;
+    const still = !!this.props.still;
+    const reducedM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    const isHold = c.game === 'hold';
+    const SPK = {
+      nar: ['나레이터', '#FFD23F', '#1b1b1b'], oppa: ['오빠', '#9B7BFF', '#fff'],
+      me: ['나 (속마음)', '#FF4F7B', '#fff'], mev: ['나', '#FF8FAB', '#1b1b1b'], sys: ['', '#888', '#fff']
+    };
+    const sp = SPK[l.s];
+    const g = l.g;
+    const gv = g === undefined ? 0 : g;
+    const ph = isHold ? (l.ph || '') : '';
+    const pr = isHold ? (still ? (ph === 'berserk' ? 97 : Math.min(95, 100 - (g ?? 40) * 0.8)) : st.pr) : 0;
+    const now = Date.now();
+    const fx = l.fx || '';
+    const bottleN = bellMode ? Math.min(12, st.bells) : 0;
+    const oppa = l.op || c.oppa;
+    const showOppa = !!oppa && !l.noOppa;
+    const oppaRun = bellMode && !still ? (st.bells === 0 ? 'away' : (st.bells % 2 ? 'runA' : 'runB')) : '';
+    const showHero = !l.noHero;
+    const cells = [];
+    for (let k = 0; k < 20; k++) if (k < 18) cells.push({ x: 70 + (k % 5) * 56, y: 135 + Math.floor(k / 5) * 72, ty: 140 + Math.floor(k / 5) * 72, d: (0.15 + k * 0.11).toFixed(2), r: (k * 37) % 21 - 10 });
+    const tower = [];
+    const tw = l.tw || ''; for (let k = 0; k < 11; k++) { const x = 250 + (k % 2 ? 10 : -10) + (k % 3) * 4, y = 556 - k * 48; tower.push({ d: `M${x + 12} ${y - 50} h12 v12 q12 8 12 18 v26 q0 2 -2 2 h-32 q-2 0 -2 -2 v-26 q0 -10 12 -18 z`, lx: x + 7, ly: y - 22, cls: tw === 'build' ? 'drop' : '', d0: (0.2 + k * 0.2).toFixed(2) }); }
+    const hs = [12,20,16,28,10,22,30,14,26,11,19,29,13,24,17,27,9,15,28,12,21,16,25,10,18,14];
+    const pop = st.step % 2 ? 'popA' : 'popB';
+    return {
+      cutNum: st.ci + 1, progress: Math.round(((st.ci + 1) / cuts.length) * 100),
+      bg: '#FFF8E7',
+      sPub: set === 'pub', sCal: set === 'cal', sTower: set === 'tower', sGreen: set === 'green', sSpeed: set === 'speed',
+      sTiles: ['stall', 'arrive', 'toilet'].includes(set), sUrinal: set === 'stall', sBucket: set === 'stall',
+      sArrive: set === 'arrive', sToilet: set === 'toilet', sSpot: set === 'spot', sSplit: set === 'split', sFocus: set === 'focus', sParade: set === 'parade', paradeStage: l.pp || 'march', sShoujo: set === 'shoujo', focusBg: l.fbg || '#fff', rays, bubbles, flowers, shoujoTag: l.tag || '', showHero, noBell: !bellMode,
+      sBurst: set === 'burst', burstBg: (c.burst || ['#fff', '#fff'])[0], burstFg: (c.burst || ['#fff', '#fff'])[1],
+      sLight: !!c.light, sDark: !!c.dark && !l.set, calQuit: !!l.quit, calNote: l.quit ? '19일차: 퇴사' : '18일 연속 출근 중',
+      calCells: cells, tower, towerWob: tw === 'wobble' ? 'wob' : '',
+      fxs: (l.fxs || []).map(([t2, x, y, sz, r, d, col]) => ({ t2, l: x, t: y, s: sz, r, d, c: col })),
+      heroMood: l.hm || hero.m, heroHands: l.hh && l.hh !== 'pat' ? l.hh : 'none', showPat: l.hh === 'pat' && showOppa, showWall: set === 'stall', wallBright: c.dark ? 0.55 : 1, heroL: hero.x, heroB: hero.b, heroW: hero.w, heroH: Math.round(hero.w * 1.4), heroRot: hero.rot,
+      heroJit: isHold && pr > 75 ? 'jit' : '',
+      showOppa, oppaRun, runBubble: bellMode && st.bells > 0, bellMode, bellHint: st.bells === 0 ? '눌러봐도 돼요' : '호출 ' + st.bells + '번',
+      oppaMood: l.om || (oppa ? oppa.m : 'sparkle'),
+      oppaL: oppa ? oppa.x : 0, oppaB: oppa ? oppa.b : 0, oppaW: oppa ? oppa.w : 0, oppaH: oppa ? Math.round(oppa.w * 1.4) : 0,
+      bottles: Array.from({ length: bottleN }, (_, k) => ({ k, x: 150 + (k % 6) * 22 - Math.floor(k / 6) * 8 })),
+      hasFx: !!fx && !l.fxc, hasFxC: !!fx && !!l.fxc, fxcDelay: still ? 0 : (l.fxc || 0), nextBg: st.boom ? '#999' : '#FFD23F', nextOp: st.boom ? .5 : 1, fx, popCls: pop, fxTop: l.big ? 40 : (isHold ? 140 : 18), fxSize: l.big ? 88 : (fx.length > 6 ? 30 : 40),
+      fxColor: l.big ? '#fff' : (l.s === 'me' ? '#FF4F7B' : '#FFD23F'),
+      shakeCls: l.shakeLoop ? 'shL' : (l.shake ? (st.step % 2 ? 'shA' : 'shB') : ''), burstSpin: l.ono ? 'spin' : '',
+      showGut: !isHold && (g !== undefined || !!l.gut), gutStage: l.gut || (gv > 30 ? 'hold' : 'crit'), showOno: !!l.ono, showPray: !!l.pray, patBegin: (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'indefinite' : '0s',
+      isBell, isHold,
+      bellLine: st.bellLine,
+      ringBell: () => this.ring(),
+      hold: () => this.push(),
+      fireO: ph === 'fire' || ph === 'berserk' ? 1 : 0, poJit: ph === 'berserk' ? 'jit' : '', boom: !!st.boom,
+      raceTitle: ph === 'berserk' ? '폭주!! 막을 수 없다!!' : (ph === 'fire' ? '불타는 똥 출현!!' : '실시간 장 상황'), raceBg: ph === 'berserk' ? '#7A0F0F' : (ph === 'fire' ? '#FF6B1A' : '#E8322E'),
+      surgeOn: !still && now - (st.surgeAt || 0) < 800, tapFx: !still && now - (st.tapAt || 0) < 200, taps: st.taps || 0,
+      defPct: Math.max(0, Math.round(100 - pr)), raceAlarm: pr > 80 ? 'alarm' : '', guardTxt: ph === 'berserk' ? '살려줘!!' : (pr > 80 ? '으아악!!' : (pr > 55 ? '버텨…!' : '통행금지')),
+      racePoos: [0, 1, 2].map(k => ({ x: Math.max(14, Math.round(14 + pr * 1.5 - k * 26)) })),
+      holdTxt: st.boom ? '펑…' : (ph === 'berserk' ? '안 돼!!!' : (pr > 75 ? '연타!!!' : '꾹! 참아!')), holdBob: pr > 75 ? 'bobf' : 'bob',
+      debris: [[-160,-300],[150,-320],[-220,-150],[220,-170],[-120,-380],[110,-400],[-60,-260],[70,-280],[-250,-60],[250,-80],[-20,-420],[30,-200]].map(([x, y], k) => ({ x, y, d: (2.9 + (k % 6) * 0.17).toFixed(2) })),
+      onos: [['뽀오옹~!!', 6, 130, 46, -8, -300, -200, -40, '#FF4F7B', 2.1], ['펑! 펑!', 170, 196, 46, 6, 300, -100, 30, '#FFD23F', 2.9], ['두타타타타!!', 10, 258, 38, -4, -300, 60, -20, '#fff', 3.75], ['두다타타타!!', 120, 312, 36, 8, 300, 120, 40, '#FF5C2E', 4.55], ['펑~!!!', 60, 372, 70, -12, -200, 200, -60, '#FFD23F', 5.4], ['(해방)', 220, 74, 26, 10, 200, -300, 20, '#1b1b1b', 6.3]].map(([t2, x, y, sz, r, fx, fy, fr, col, dd]) => ({ t2, l: x, t: y, s: sz, r, fx, fy, fr, c: col, d: dd.toFixed(2) })),
+      showCm: !!l.cm, cmCount: '1,204', boxDisp: l.noBox ? 'none' : 'block', cms: (l.cm ? [['장트러블러','💩','#FFD23F','4.1천',1,'‘위로가 아니라 응원이었던 거죠’ 여기서 커피 뿜음ㅋㅋㅋㅋ'],['익명의대걸레','🧹','#C9F2B0','2.8천',0,'오빠: 힘내 (위로)\n사연자: 힘냄 (물리)'],['퇴근하고싶다','🏃','#9BD3FF','2.2천',0,'출근 도장 18회, 퇴장 도장 1회 (영구)'],['사장님나빠요','😡','#FFC9A8','1.9천',0,'근데 사장님은 그걸 왜 말해요ㅋㅋㅋ 이 구역 최종 빌런'],['치마는과학','👗','#FF9EB5','1.2천',0,'치마 아니었으면 이거 사연이 아니라 뉴스임'],['오빠여친','👀','#DDD','742',0,'……어쩐지 그날 손을 세 번 씻더라']] : []).map(([n, e, c, lk, best, t], k) => ({ n, e, c, l: lk, best: !!best, t, d: still ? 0 : (0.5 + k * 1.1).toFixed(2) })),
+      ovPause: l.ov === 'pause', ovRewind: l.ov === 'rewind', ovEnd: l.ov === 'end',
+      shareMsg: st.shareMsg || '',
+      share: () => this.share(),
+      likes: st.likes || '', like: () => this.setState({ likes: st.likes + 1 }),
+      spkName: sp[0], spkColor: sp[1], spkText: sp[2],
+      shownText: l.t.slice(0, st.shown), restText: l.t.slice(st.shown), caret: st.typing ? '▍' : '',
+      eqCls: st.typing && !st.sound ? 'eq' : '', bars: hs.map((h, i) => ({ h: st.sound && !still ? 3 + Number((st.lf || '0000000000000')[i < 13 ? 12 - i : i - 13]) * 3.4 : h, d: (i % 7) * 0.07 })),
+      next: () => {
+        if (st.boom || Date.now() - (this.lineAt || 0) < 350) return;
+        if (st.typing && !st.sound) { if (this.tt) clearTimeout(this.tt); this.setState({ shown: l.t.length, typing: false }); return; }
+        this.advance();
+      },
+      showStart: !st.started,
+      start: () => { this.setState({ started: true, sound: true }); this.state.sound = true; this.setLine(st.ci, st.li); },
+      restart: () => { this.setState({ bells: 0, bellLine: '', pr: 30 }); this.setLine(0, 0); }
+    };
+  }
+}
+</script>
+</body>
+</html>
