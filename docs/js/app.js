@@ -64,15 +64,17 @@
     var k = Math.min(w / 390, h / 844);
     scaler.style.transform = 'translate(' + ((w - 390 * k) / 2) + 'px,' + ((h - 844 * k) / 2) + 'px) scale(' + k + ')';
   }
+  var STORIES = { '1': ['Story', '화장실에서 받은 고백(?)'], '2': ['Story2', '층간소음 맘충을 이긴 아저씨의 말빨'] }, curId = null;
   function route() {
-    var m = /^#watch\/(\d+)/.exec(location.hash);
-    if (m && m[1] === '1') {
-      home.hidden = true; watch.hidden = false; document.title = '화장실에서 받은 고백(?) | 라디오 레전드 사연툰';
-      if (!inst) { host.innerHTML = ''; inst = DC.mount('Story', host, {}); }
+    var m = /^#watch\/(\d+)/.exec(location.hash), sid = m && STORIES[m[1]] ? m[1] : null;
+    if (inst && curId !== sid) { inst.destroy(); inst = null; host.innerHTML = ''; }
+    if (sid) {
+      home.hidden = true; watch.hidden = false; document.title = STORIES[sid][1] + ' | 라디오 레전드 사연툰';
+      if (!inst) { host.innerHTML = ''; inst = DC.mount(STORIES[sid][0], host, {}); curId = sid; }
       requestAnimationFrame(fit); setupAds(watch);
-      if (window.gtag) gtag('event', 'story_open', { story: 1 });
+      if (window.gtag) gtag('event', 'story_open', { story: Number(sid) });
     } else {
-      if (inst) { inst.destroy(); inst = null; host.innerHTML = ''; }
+      curId = null;
       watch.hidden = true; home.hidden = false; document.title = '라디오 레전드 사연툰 - 화장실에서 받은 고백(?)';
     }
   }
@@ -80,7 +82,7 @@
   window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
   // 본편 끝 화면 광고: 끝 화면이 그려질 때 채움
-  new MutationObserver(function () { if (host.querySelector('.dc-end-ad')) { setupAds(host); if (inst && !inst.__ended) { inst.__ended = 1; if (window.gtag) gtag('event', 'story_end', { story: 1 }); } } }).observe(host, { childList: true, subtree: true });
+  new MutationObserver(function () { if (host.querySelector('.dc-end-ad')) { setupAds(host); if (inst && !inst.__ended) { inst.__ended = 1; if (window.gtag) gtag('event', 'story_end', { story: Number(curId) || 1 }); } } }).observe(host, { childList: true, subtree: true });
   // 검색·분류 칩
   var cat = '', q = document.getElementById('q');
   function filt() {

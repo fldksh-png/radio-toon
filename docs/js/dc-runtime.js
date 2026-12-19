@@ -118,6 +118,15 @@
           if (at.value.indexOf('{{') >= 0) el.setAttribute(nm, sub(at.value, scope));
         }
         dst.appendChild(el);
+        if (el.hasAttribute('dc-html')) {
+          // 문자열 마크업 넣기 (svg 안이면 svg 네임스페이스로)
+          var hv = el.getAttribute('dc-html'); el.removeAttribute('dc-html');
+          var svgNs = el.namespaceURI === 'http://www.w3.org/2000/svg';
+          var tp = document.createElement('template'); tp.innerHTML = svgNs ? '<svg xmlns="http://www.w3.org/2000/svg">' + hv + '</svg>' : hv;
+          var srcN = svgNs ? tp.content.firstChild : tp.content;
+          while (srcN && srcN.firstChild) el.appendChild(srcN.firstChild);
+          continue;
+        }
         walk(n.content || n, el, scope, k);
       }
     }
