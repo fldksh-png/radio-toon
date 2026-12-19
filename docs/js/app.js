@@ -80,7 +80,7 @@
   window.addEventListener('resize', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(frame);
   // 본편 끝 화면 광고: 끝 화면이 그려질 때 채움
-  new MutationObserver(function () { if (host.querySelector('.dc-end-ad')) setupAds(host); }).observe(host, { childList: true, subtree: true });
+  new MutationObserver(function () { if (host.querySelector('.dc-end-ad')) { setupAds(host); if (inst && !inst.__ended) { inst.__ended = 1; if (window.gtag) gtag('event', 'story_end', { story: 1 }); } } }).observe(host, { childList: true, subtree: true });
   // 검색·분류 칩
   var cat = '', q = document.getElementById('q');
   function filt() {

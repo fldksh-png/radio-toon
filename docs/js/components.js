@@ -361,9 +361,9 @@ class Component extends DCLogic {
         this.advance();
       },
       showStart: !st.started,
-      start: () => { this.setState({ started: true, sound: true }); this.state.sound = true; this.setLine(st.ci, st.li); },
+      start: () => { if (window.gtag) window.gtag('event', 'story_start', { story: 1 }); this.setState({ started: true, sound: true }); this.state.sound = true; this.setLine(st.ci, st.li); },
       goHome: () => { this.stopAll(); if (location.hash && location.hash !== '#') location.hash = '#'; },
-      restart: () => { this.setState({ bells: 0, bellLine: '', pr: 30 }); this.setLine(0, 0); }
+      restart: () => { if (window.gtag) window.gtag('event', 'story_replay', { story: 1 }); this.setState({ bells: 0, bellLine: '', pr: 30 }); this.setLine(0, 0); }
     };
   }
 }
