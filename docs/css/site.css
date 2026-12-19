@@ -125,3 +125,9 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .rail .h-logo{width:96px;height:96px;border-radius:22px}.rail .h-logo svg{width:70px;height:70px}
 .h-txt small,.btxt span{word-break:keep-all}
 @media (max-width:420px){.house .h-go{padding:8px 10px;font-size:12.5px}.house{gap:10px;padding:12px}}
+/* 홈 빌런 홍보 = 사연 보내기 배너와 버튼·정렬 맞춤 */
+.ad-in-grid .house{border-width:3px;border-radius:16px;padding:16px;gap:12px;flex-wrap:wrap}
+.ad-in-grid .h-go,.bbtn{min-height:48px;min-width:180px;padding:0 22px;font-size:15px;font-weight:700;border-radius:999px;display:flex;align-items:center;justify-content:center}
+.ad-in-grid .h-go{flex:1 1 100%}
+@media (min-width:640px){.ad-in-grid .house{flex-wrap:nowrap;padding:20px 24px}.ad-in-grid .h-go{flex:0 0 auto}}
+.ad-in-grid .house{border-color:#111;box-shadow:0 5px 0 #111}
