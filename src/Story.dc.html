@@ -478,6 +478,16 @@ class Component extends DCLogic {
       try { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); document.body.removeChild(t); if (ok) { done('복사 완료!'); return; } } catch (e) {}
       if (navigator.clipboard) navigator.clipboard.writeText(text).then(() => done('복사 완료!'), () => done('')); else done('');
     };
+    try {
+      if (window.Kakao && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
+        window.Kakao.Share.sendDefault({ objectType: 'feed',
+          content: { title: '화장실에서 받은 고백(?) | 라디오 레전드 사연툰', description: '짝사랑 오빠한테 고백받는 그 순간… 하필 장에서 2차 신호가 왔다 💩',
+            imageUrl: SHARE_URL + 'img/kakao.png', imageWidth: 800, imageHeight: 400, link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
+          buttons: [{ title: '사연 보러가기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }] });
+        if (window.gtag) window.gtag('event', 'share', { method: 'kakao' });
+        return;
+      }
+    } catch (e) {}
     if (navigator.share) navigator.share({ title: '라디오 레전드 사연툰', text }).then(() => done(''), (e) => { if (!e || e.name !== 'AbortError') copy(); });
     else copy();
   }

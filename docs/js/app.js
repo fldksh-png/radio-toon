@@ -26,6 +26,9 @@
     });
   }
 
+  // 카카오 공유: JavaScript 키(웹 공개용). 등록한 도메인에서만 작동
+  try { if (window.Kakao && !Kakao.isInitialized()) Kakao.init('bb1a1a3d8ee8cede7702ae68f72f31b6'); } catch (e) {}
+
   var home = document.getElementById('home'), watch = document.getElementById('watch');
   var host = document.getElementById('story'), frame = watch.querySelector('.frame'), scaler = watch.querySelector('.scaler');
   var inst = null;
