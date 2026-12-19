@@ -49,5 +49,19 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .rail{display:none;width:300px;flex-direction:column;gap:4px;color:#888}
 .rail.on{display:none}
 @media (min-width:1000px){.rail.on{display:flex}}
-.back{position:fixed;left:12px;top:12px;z-index:12;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:none;align-items:center;justify-content:center;text-decoration:none;font-size:22px;font-weight:700}
+.back{position:fixed;left:12px;top:62px;z-index:12;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.92);color:#111;display:none;align-items:center;justify-content:center;text-decoration:none;font-size:22px;font-weight:700}
 @media (min-width:700px){.back{display:flex}}
+
+/* 하우스 광고 */
+.house{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:2px solid #111;text-decoration:none;min-height:72px}
+.h-emo{font-size:30px;flex:none}
+.h-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.h-txt b{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:18px}
+.h-txt small{font-size:12.5px;opacity:.85}
+.h-go{flex:none;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.ad-top .house{border:0;border-radius:0;min-height:50px;height:50px;width:100%;padding:0 12px;gap:10px}
+.ad-top .h-emo{font-size:22px}.ad-top .h-txt small{display:none}.ad-top .h-txt b{font-size:15px}
+.ad-top .ad-box{width:100%}
+.rail .house{flex-direction:column;text-align:center;padding:28px 18px;gap:14px;min-height:250px;justify-content:center}
+.rail .h-emo{font-size:56px}.rail .h-txt b{font-size:22px}
+.house-end{font-family:'Noto Sans KR',sans-serif}

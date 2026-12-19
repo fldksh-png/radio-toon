@@ -15,11 +15,30 @@
     try { (window.adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
     return true;
   }
+  // 애드센스 승인 전에는 자사 게임 홍보(하우스 광고)로 자리를 채움
+  var HOUSE = [
+    { url: 'https://office-villain.cocoranggames.com/', emoji: '😤', title: '직장 빌런 퇴치소', desc: '오늘도 빡친 그분, 연타로 참교육!', bg: '#2B2D42', fg: '#fff', ac: '#FFD23F' },
+    { url: 'https://power.cocoranggames.com/', emoji: '🏫', title: '우리학교 전투력 측정기', desc: '우리 학교 전투력은 전국 몇 등?', bg: '#1D4ED8', fg: '#fff', ac: '#FFD23F' },
+    { url: 'https://mallang.cocoranggames.com/', emoji: '🐾', title: '말랑마을 심리테스트', desc: '나랑 닮은 말랑이는 누구?', bg: '#FFE4EC', fg: '#111', ac: '#FF4F7B' }
+  ];
+  var hi = Math.floor(Math.random() * HOUSE.length);
+  function house(w, box, key) {
+    if (box.__house) return; box.__house = 1;
+    var h = HOUSE[hi++ % HOUSE.length], a = document.createElement('a');
+    a.href = h.url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'house house-' + key;
+    a.style.background = h.bg; a.style.color = h.fg;
+    a.innerHTML = '<span class="h-emo">' + h.emoji + '</span><span class="h-txt"><b>' + h.title + '</b><small>' + h.desc + '</small></span><span class="h-go" style="background:' + h.ac + ';color:#111">하러 가기</span>';
+    a.addEventListener('click', function () { if (window.gtag) gtag('event', 'house_ad_click', { slot: key, game: h.title }); });
+    box.appendChild(a);
+    var lab = w.querySelector('.ad-label'); if (lab) lab.textContent = '코코랑게임즈의 다른 게임';
+    w.classList.add('on');
+    if (w.classList.contains('dc-end-ad')) { w.style.display = 'flex'; var l2 = w.querySelector('span'); if (l2) l2.textContent = '코코랑게임즈의 다른 게임'; }
+  }
   function setupAds(root) {
     (root || document).querySelectorAll('[data-ad]').forEach(function (w) {
       var key = w.getAttribute('data-ad'), slot = AD_CFG.slots[key];
-      if (!slot) return;
       var box = w.querySelector('.ad-box') || w;
+      if (!slot) { house(w, box, key); return; }
       fillAd(box, slot, key === 'top' ? 'horizontal' : '');
       w.classList.add('on');
       if (w.classList.contains('dc-end-ad')) w.style.display = 'flex';
