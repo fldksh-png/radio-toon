@@ -17,7 +17,7 @@
   }
   // 애드센스 승인 전에는 자사 게임 홍보(하우스 광고)로 자리를 채움
   var HOUSE = [
-    { url: 'https://office-villain.cocoranggames.com/', emoji: '😤', title: '직장 빌런 퇴치소', desc: '오늘도 빡친 그분, 연타로 참교육!', bg: '#2B2D42', fg: '#fff', ac: '#FFD23F' },
+    { url: 'https://office-villain.cocoranggames.com/', logo: '<svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><path d="M24 18v-5a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v5" fill="none" stroke="#1b1b1b" stroke-width="3.5"/><rect x="7" y="18" width="50" height="37" rx="7" fill="#8b5a3c" stroke="#1b1b1b" stroke-width="3.5"/><path d="M7 32h50" stroke="#1b1b1b" stroke-width="3"/><rect x="27" y="29" width="10" height="7" rx="2" fill="#ffd23f" stroke="#1b1b1b" stroke-width="2.5"/><path d="M12 23h8" stroke="#b07a55" stroke-width="2.5" stroke-linecap="round"/><path d="M39 6L25 35h10l-6 24L48 27H38l6-21z" fill="#ffd23f" stroke="#1b1b1b" stroke-width="3.5" stroke-linejoin="round"/><path d="M38 12l-6 13" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path d="M50 8l4-3M54 14h5M8 10L4 7" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/></svg>', go: '참교육 하러 가기', title: '직장 빌런 퇴치소', desc: '오늘도 날 빡치게 한 그분, 연타로 참교육', bg: '#2B2D42', fg: '#fff', ac: '#FFD23F' },
     { url: 'https://power.cocoranggames.com/', emoji: '🏫', title: '우리학교 전투력 측정기', desc: '우리 학교 전투력은 전국 몇 등?', bg: '#1D4ED8', fg: '#fff', ac: '#FFD23F' },
     { url: 'https://mallang.cocoranggames.com/', emoji: '🐾', title: '말랑마을 심리테스트', desc: '나랑 닮은 말랑이는 누구?', bg: '#FFE4EC', fg: '#111', ac: '#FF4F7B' }
   ];
@@ -27,7 +27,7 @@
     var h = key === 'home' ? HOUSE[0] : HOUSE[hi++ % HOUSE.length], a = document.createElement('a');
     a.href = h.url; a.target = '_blank'; a.rel = 'noopener'; a.className = 'house house-' + key;
     a.style.background = h.bg; a.style.color = h.fg;
-    a.innerHTML = '<span class="h-emo">' + h.emoji + '</span><span class="h-txt"><b>' + h.title + '</b><small>' + h.desc + '</small></span><span class="h-go" style="background:' + h.ac + ';color:#111">하러 가기</span>';
+    a.innerHTML = (h.logo ? '<span class="h-emo h-logo">' + h.logo + '</span>' : '<span class="h-emo">' + h.emoji + '</span>') + '<span class="h-txt"><b>' + h.title + '</b><small>' + h.desc + '</small></span><span class="h-go" style="background:' + h.ac + ';color:#111">' + (h.go || '하러 가기') + '</span>';
     a.addEventListener('click', function () { if (window.gtag) gtag('event', 'house_ad_click', { slot: key, game: h.title }); });
     box.appendChild(a);
     var lab = w.querySelector('.ad-label'); if (lab) lab.textContent = '코코랑게임즈의 다른 게임';

@@ -120,3 +120,8 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .rail.ad-empty .ad-box{height:600px;max-height:calc(100vh - 140px);border-radius:12px;background:#1b1b1b;display:flex;align-items:center;justify-content:center}
 
 .dc-end-ad.ad-empty .ad-box{background:rgba(255,255,255,.08);border-radius:10px}
+.h-logo{width:52px;height:52px;border-radius:14px;background:#FFF3C4;border:2px solid #111;display:flex;align-items:center;justify-content:center}
+.ad-top .h-logo{width:38px;height:38px;border-radius:10px}.ad-top .h-logo svg{width:28px;height:28px}
+.rail .h-logo{width:96px;height:96px;border-radius:22px}.rail .h-logo svg{width:70px;height:70px}
+.h-txt small,.btxt span{word-break:keep-all}
+@media (max-width:420px){.house .h-go{padding:8px 10px;font-size:12.5px}.house{gap:10px;padding:12px}}
