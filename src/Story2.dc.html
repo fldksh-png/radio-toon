@@ -204,7 +204,7 @@
 </sc-for>
 <sc-for list="{{hits}}" as="h" hint-placeholder-count="1">
 <span class="imp" style="position: absolute; left: {{h.x}}px; top: {{h.y}}px; z-index: 6; width: 86px; height: 86px; pointer-events: none"><svg viewBox="0 0 100 100" width="86" height="86"><path d="M50 2 L60 34 L96 22 L70 50 L98 72 L62 68 L54 98 L42 68 L6 80 L30 52 L2 26 L38 34 Z" fill="#FFD23F" stroke="#1b1b1b" stroke-width="4"></path><text x="50" y="60" text-anchor="middle" font-family="Black Han Sans" font-size="26" fill="#E23B3B">퍽!</text></svg></span>
-<span class="dmg" style="position: absolute; left: {{h.dx}}px; top: {{h.dy}}px; z-index: 7; padding: 4px 10px; background: #fff; border: 3px solid #1b1b1b; border-radius: 12px; box-shadow: 3px 3px 0 #1b1b1b; font-family: 'Black Han Sans', sans-serif; font-size: 22px; color: #E23B3B; white-space: nowrap; pointer-events: none">{{h.t}}</span>
+<span class="dmg" style="position: absolute; left: {{h.dx}}px; top: {{h.dy}}px; z-index: 7; padding: 4px 10px; background: #fff; border: 3px solid {{h.bd}}; border-radius: 12px; box-shadow: 3px 3px 0 #1b1b1b; font-family: 'Black Han Sans', sans-serif; font-size: {{h.fs}}px; color: #E23B3B; white-space: pre; line-height: 1.2; text-align: center; pointer-events: none">{{h.t}}</span>
 </sc-for>
 <sc-if value="{{comboOn}}" hint-placeholder-val="{{ false }}"><span class="sfx throb" style="position: absolute; left: 14px; top: 92px; z-index: 5; font-size: 30px; color: #FFD23F; rotate: -6deg; pointer-events: none">{{combo}} COMBO!</span></sc-if>
 <sc-if value="{{cntOn}}" hint-placeholder-val="{{ false }}">
@@ -267,7 +267,7 @@
 <span style="color: #fff; font-size: 16px">- 끝 -</span>
 <button onClick="{{share}}" style="width: 100%; min-height: 60px; border: 4px solid #1b1b1b; border-radius: 14px; background: #FEE500; color: #191919; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 20px; box-shadow: 0 5px 0 #1b1b1b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26" style="flex: none"><path d="M15 2 C7.3 2 2 6.6 2 12 c0 3.4 2.1 6.3 5.4 8.1 L6 25 l6 -3.6 c1 .2 2 .3 3 .3 c7.7 0 13 -4.6 13 -9.7 S22.7 2 15 2z" fill="#3A1D1D" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"></path><circle cx="9.5" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="15" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="20.5" cy="12" r="1.8" fill="#FEE500"></circle></svg><span>카톡 단톡방에 투척하기</span></button>
 <sc-if value="{{shareMsg}}" hint-placeholder-val="{{ false }}"><span role="status" style="color: #FEE500; font-size: 15px; text-align: center">{{shareMsg}}</span></sc-if>
-<button onClick="{{goOther}}" aria-label="1화 보러 가기" style="position: relative; width: 100%; aspect-ratio: 16 / 9; max-height: 168px; padding: 0; border: 3px solid #1b1b1b; border-radius: 14px; overflow: hidden; background: #1b1b1b; cursor: pointer; box-shadow: 0 4px 0 #1b1b1b"><img src="img/thumb.png?v=2" alt="" style="display: block; width: 100%; height: 100%; object-fit: cover"><span style="position: absolute; left: 8px; top: 8px; padding: 2px 9px; background: rgba(27,27,27,.85); color: #FFD23F; border-radius: 999px; font-size: 12px">다음 사연툰</span><span style="position: absolute; right: 8px; bottom: 8px; padding: 4px 12px; background: #FFD23F; color: #1b1b1b; border: 2.5px solid #1b1b1b; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 15px">1화 보러 가기 ▶</span></button>
+<button onClick="{{goOther}}" aria-label="다음 사연툰 보러 가기" style="width: 100%; padding: 0; border: 3px solid #1b1b1b; border-radius: 14px; overflow: hidden; background: #FFD23F; cursor: pointer; box-shadow: 0 4px 0 #1b1b1b; display: block"><img src="img/thumb.png?v=2" alt="다음 사연툰 썸네일" style="display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 150px; object-fit: cover; border-bottom: 3px solid #1b1b1b"><span style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #1b1b1b"><span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 14px">다음 사연툰</span><span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 16px">보러 가기 ▶</span></span></button>
 <button onClick="{{restart}}" style="width: 100%; min-height: 52px; border: 3px solid #fff; border-radius: 14px; background: transparent; color: #fff; font: inherit; font-size: 18px; cursor: pointer">처음부터 다시 보기</button>
 <div class="dc-end-ad" data-ad="end" style="width: 100%; display: none; flex-direction: column; gap: 4px"><span style="font-size: 11px; color: #aaa">광고</span><div class="ad-box" style="width: 100%; min-height: 100px"></div></div>
 </div>
@@ -856,9 +856,9 @@ class Component extends DCLogic {
     const ns = { combo: now - st.comboAt < 1400 ? st.combo + 1 : 1, comboAt: now, lastShot: now, lastHit: now + 360, fTaps: st.fTaps + 1,
       hp: Math.max(floor, Math.round((st.hp - 2.5) * 10) / 10),
       projs: st.projs.filter(p => now - p.t < 520).concat([{ id: now, t: now, w, x: P.ax - 30, y: P.ay - 20, dx: P.tx - P.ax, dy: P.ty - P.ay, s: crit ? 28 : 20, c: crit ? '#1b1b1b' : '#E23B3B', bg: crit ? '#FFD23F' : PB[st.fTaps % 4], cls: 'shot' }]).slice(-5),
-      hits: st.hits.filter(h => now - h.t < 1250).concat([{ id: now, t: now, x: P.tx - 104, y: P.ty - 10, dx: Math.max(8, P.tx - 250), dy: Math.max(270, P.ty - 30), txt: '💥 ' + w + (crit ? ' 멘탈 -10' : ' 멘탈 -3') }]).slice(-1) };
+      hits: st.hits.filter(h => now - h.t < 1250).concat([{ id: now, t: now, x: P.tx - 104, y: P.ty - 10, dx: Math.max(8, P.tx - 250), dy: Math.max(270, P.ty - 30), txt: '💥 ' + w + (crit ? ' 멘탈 -10' : ' 멘탈 -3'), fs: 22, bd: '#1b1b1b' }]).slice(-1) };
     const MILES = { 5: '아줌마 멘탈에 금 갔다!', 10: '아줌마 머리 폭탄 됨!! 💣', 15: '귀걸이 날아감~ 💫', 20: '(아줌마: 할 말을 잃음…)', 30: '👑 팩폭 장인 등극!!', 50: '그만해… 아줌마 운다 😭' };
-    if (MILES[st.fTaps + 1]) { ns.mile = { t: now, txt: MILES[st.fTaps + 1], n: st.fTaps + 1 }; this.later(() => this.sfx('stamp', .5), 300); }
+    if (MILES[st.fTaps + 1]) { const hh = ns.hits[ns.hits.length - 1]; hh.txt = '💥 팩폭 ×' + (st.fTaps + 1) + '!\n' + MILES[st.fTaps + 1]; hh.fs = 22; hh.bd = '#E23B3B'; hh.dx = 10; ns.mile = { t: now, txt: MILES[st.fTaps + 1], n: st.fTaps + 1 }; this.later(() => this.sfx('stamp', .5), 300); }
     if (st.cnt) {
       ns.cnt = null; ns.cntRes = 'block'; ns.cntResAt = now; ns.combo += 2;
       ns.projs = ns.projs.concat([{ id: now + 1, t: now, w: '반사!!', x: P.ax - 10, y: P.ay - 60, dx: P.tx - P.ax, dy: P.ty - P.ay + 40, s: 22, c: '#1b1b1b', bg: '#FFD23F', cls: 'shot' }]);
@@ -936,7 +936,6 @@ class Component extends DCLogic {
     if (noiseOn) fxHtml += this.noiseFx(bgKey, pIdx, pulse);
     if (l.deco) fxHtml += l.deco.map(d => this.deco(d, still, el)).join('');
     const P0 = battle ? this.pos() : null;
-    if (battle && !st.ko && st.mile && now - st.mile.t < 1700) fxHtml += `<div class="popB" style="position:absolute;left:12px;right:112px;top:478px;padding:6px 10px 8px;background:#1b1b1b;border:4px solid #FFD23F;border-radius:14px;text-align:center;font-family:'Black Han Sans',sans-serif;color:#FFD23F;z-index:7;line-height:1.2"><div style="font-size:16px;color:#fff">팩폭 ×${st.mile.n} 달성!</div><div style="font-size:19px;word-break:keep-all">${st.mile.txt}</div></div>`;
     if (l.stars) { const [sx, sy] = l.stars; fxHtml += `<div style="position:absolute;left:${sx - 70}px;top:${sy - 24}px;width:140px;height:48px;animation:s2orbit 1.1s linear infinite;transform-origin:70px 24px">${[0, 1, 2, 3].map(i => `<span style="position:absolute;left:${[0, 56, 116, 56][i]}px;top:${[12, -10, 12, 30][i]}px;font-size:24px">⭐</span>`).join('')}</div>`; }
     const tutOn = (battle && !!l.fight && !st.fTaps && st.fightAt && now - st.fightAt > 1150 && now - st.fightAt < 5200) || (charge && l.chargeLine === 1 && !st.cTaps && el < 3.2);
     const introF = battle && !!l.fight && !still && st.fightAt && now - st.fightAt < 1150;
@@ -975,7 +974,7 @@ class Component extends DCLogic {
       gains: charge ? st.gains : [], stageOn: charge && st.stageAt && now - st.stageAt < 1000 && st.charge < 100, stageTxt: ['', '', '② 머리 솟음!!', '③ 초사이언 직전!!'][st.stage] || '',
       ssjFlash: charge && st.ssjAt && now - st.ssjAt < 1100, ssjTxt: '분노 MAX!\n초사이언 각성!!',
       gBattle: battle && (st.started || still), hudVis: introF ? 'hidden' : 'visible', hp: Math.max(0, Math.round(st.hp)), hpCol: st.hp > 50 ? '#5CC47A' : (st.hp > 20 ? '#FFD23F' : '#E23B3B'), koTxt: st.ko ? 'K.O.' : 'R1', powBlink: st.combo >= 5 ? 'blink' : '', hudCls: hurt ? 'jit' : '',
-      projs: battle ? st.projs : [], hits: battle ? st.hits.map(h => ({ x: h.x, y: h.y, dx: h.dx, dy: h.dy, t: h.txt })) : [],
+      projs: battle ? st.projs : [], hits: battle ? st.hits.map(h => ({ x: h.x, y: h.y, dx: h.dx, dy: h.dy, t: h.txt, fs: h.fs || 22, bd: h.bd || '#1b1b1b' })) : [],
       comboOn: battle && st.combo >= 3, combo: st.combo,
       cntOn: battle && !!st.cnt, cnt: st.cnt || { x: 0, y: 0, dx: 0, dy: 0, w: '' },
       cntMsg: battle && st.cntRes && now - st.cntResAt < 1100 ? (st.cntRes === 'block' ? '팅! 반사!!' : '(아저씨: 안 들림~)\n아줌마 멘탈 +5') : '', cntCol: st.cntRes === 'block' ? '#FFD23F' : '#5CE0BE',
