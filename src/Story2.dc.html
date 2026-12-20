@@ -153,11 +153,11 @@
 </sc-if>
 
 <sc-if value="{{gKnock}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; right: 10px; bottom: {{knockBottom}}px; z-index: 5; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; max-width: 250px">
-<span class="{{knockPop}}" style="display: {{knockCapDisp}}; padding: 4px 10px; background: rgba(27,27,27,.88); color: {{knockCapCol}}; border-radius: 10px; font-size: 14px; line-height: 1.3; text-align: right; white-space: pre-line; pointer-events: none">{{knockCap}}</span>
-<button onClick="{{knock}}" aria-label="옆집 애들 더 뛰게 하기 (선택)" class="{{knockBob}}" style="display: flex; align-items: center; gap: 6px; min-height: 46px; padding: 0 14px 0 10px; border-radius: 999px; border: 4px solid #1b1b1b; background: #FF8A3D; box-shadow: 0 4px 0 #1b1b1b; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 19px; cursor: pointer; -webkit-text-stroke: 1px #1b1b1b"><span style="font-size: 20px; -webkit-text-stroke: 0">🦶</span>쿵쾅!<sc-if value="{{knockCnt}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 7px; border-radius: 999px; background: #1b1b1b; color: #FFD23F; font-size: 14px; -webkit-text-stroke: 0">×{{knockCnt}}</span></sc-if></button>
+<div style="position: absolute; right: 10px; top: 10px; z-index: 5; display: flex; flex-direction: row; align-items: center; gap: 6px; max-width: 340px">
+<span class="{{knockPop}}" style="display: {{knockCapDisp}}; padding: 5px 11px; background: #fff; color: #1b1b1b; border: 2.5px solid #1b1b1b; font-weight: 700; box-shadow: 0 2px 0 #1b1b1b; border-radius: 12px; font-size: 14px; line-height: 1.3; white-space: nowrap; pointer-events: none">{{knockCap}}</span>
+<button onClick="{{knock}}" aria-label="옆집 애들 더 뛰게 하기 (선택)" class="{{knockBob}}" style="display: flex; flex-shrink: 0; white-space: nowrap; align-items: center; gap: 6px; min-height: 46px; padding: 0 14px 0 10px; border-radius: 999px; border: 4px solid #1b1b1b; background: #FF8A3D; box-shadow: 0 4px 0 #1b1b1b; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 19px; cursor: pointer; -webkit-text-stroke: 1px #1b1b1b"><span style="font-size: 20px; -webkit-text-stroke: 0">🦶</span>쿵쾅!<sc-if value="{{knockCnt}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 7px; border-radius: 999px; background: #1b1b1b; color: #FFD23F; font-size: 14px; -webkit-text-stroke: 0">×{{knockCnt}}</span></sc-if></button>
 </div>
-<sc-if value="{{knockTut}}" hint-placeholder-val="{{ false }}"><span class="tapHand" style="position: absolute; right: 118px; bottom: {{knockHandB}}px; z-index: 6; font-size: 30px; pointer-events: none">👉</span></sc-if>
+<sc-if value="{{knockTut}}" hint-placeholder-val="{{ false }}"><span class="tapHand" style="position: absolute; right: 300px; top: 14px; z-index: 6; font-size: 30px; pointer-events: none">👉</span></sc-if>
 </sc-if>
 
 <sc-if value="{{gCharge}}" hint-placeholder-val="{{ false }}">
@@ -172,7 +172,7 @@
 </sc-for>
 <sc-if value="{{stageOn}}" hint-placeholder-val="{{ false }}"><span class="sfxw popA" style="position: absolute; left: 0; right: 0; top: 104px; z-index: 5; font-size: 34px; color: #FF4F1A; pointer-events: none">{{stageTxt}}</span></sc-if>
 <button onClick="{{charge1}}" aria-label="기 모으기 연타 (선택)" class="{{chargeBob}}" style="position: absolute; right: 10px; bottom: 148px; z-index: 5; width: 96px; height: 96px; border-radius: 50%; border: 5px solid #1b1b1b; background: #FF9F1C; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 20px; line-height: 1.1; box-shadow: 0 6px 0 #1b1b1b; cursor: pointer; -webkit-text-stroke: 1px #1b1b1b">🔥<br>기 모아!</button>
-<sc-if value="{{chargeHint}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 8px; bottom: 252px; z-index: 5; padding: 3px 9px; background: #1b1b1b; color: #FFD23F; border-radius: 8px; font-size: 13px; white-space: nowrap; pointer-events: none">눌러서 기 팍팍! (선택)</span></sc-if>
+<sc-if value="{{chargeHint}}" hint-placeholder-val="{{ false }}"><span style="position: absolute; right: 8px; bottom: 252px; z-index: 5; padding: 5px 11px; background: #fff; color: #1b1b1b; border: 2.5px solid #1b1b1b; font-weight: 700; box-shadow: 0 2px 0 #1b1b1b; border-radius: 12px; font-size: 14px; white-space: nowrap; pointer-events: none">눌러서 기 팍팍! (선택)</span></sc-if>
 <sc-if value="{{chargeTut}}" hint-placeholder-val="{{ false }}">
 <div class="popA" style="position: absolute; left: 14px; right: 14px; top: 104px; z-index: 6; padding: 12px 14px; background: #fff; border: 4px solid #1b1b1b; border-radius: 14px; box-shadow: 4px 4px 0 #1b1b1b; font-size: 17px; line-height: 1.4; text-align: center; pointer-events: none"><b style="font-family: 'Black Han Sans', sans-serif; font-size: 20px; color: #FF4F1A">🔥 기 모아! 버튼을 연타!</b><br>누를수록 아저씨 머리가 솟아요<br><span style="font-size: 14px; color: #777">(안 눌러도 알아서 변신해요)</span></div>
 <span class="tapHand" style="position: absolute; right: 52px; bottom: 210px; z-index: 6; font-size: 40px; pointer-events: none">👇</span>
@@ -212,7 +212,7 @@
 </sc-if>
 <sc-if value="{{showFight}}" hint-placeholder-val="{{ false }}">
 <button onClick="{{fact}}" aria-label="팩폭 연타 (선택)" class="{{factBob}}" style="position: absolute; right: 10px; bottom: 148px; z-index: 5; width: 92px; height: 92px; border-radius: 50%; border: 5px solid #1b1b1b; background: {{factBg}}; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 19px; line-height: 1.1; box-shadow: 0 6px 0 #1b1b1b; cursor: pointer; -webkit-text-stroke: 1px #1b1b1b">{{factIcon}}<br>{{factLabel}}</button>
-<span style="position: absolute; right: 6px; bottom: 246px; z-index: 5; padding: 2px 8px; background: #1b1b1b; color: #FFD23F; border-radius: 8px; font-size: 12px; white-space: nowrap; pointer-events: none">{{factHint}}</span>
+<span style="position: absolute; right: 6px; bottom: 246px; z-index: 5; padding: 5px 11px; background: #fff; color: #1b1b1b; border: 2.5px solid #1b1b1b; font-weight: 700; box-shadow: 0 2px 0 #1b1b1b; border-radius: 12px; font-size: 14px; white-space: nowrap; pointer-events: none">{{factHint}}</span>
 </sc-if>
 </sc-if>
 
@@ -296,7 +296,7 @@ class Component extends DCLogic {
   rays(c1, c2, cx, cy, n) { let s = `<rect width="366" height="700" fill="${c1}"/><g fill="${c2}">`; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = a + Math.PI / n * 0.55; s += `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * 900).toFixed(0)} ${(cy + Math.sin(a) * 900).toFixed(0)}L${(cx + Math.cos(b) * 900).toFixed(0)} ${(cy + Math.sin(b) * 900).toFixed(0)}Z"/>`; } return s + '</g>'; }
   doors(mode) {
     const K = '#1b1b1b', D = [[2, '1501', '#7C8A99', 0], [120, '1503', '#8D6E55', 1], [236, '1504', '#6E8F7A', 0]];
-    let s = `<rect width="366" height="700" fill="#DDE3EA"/><rect y="520" width="366" height="180" fill="#B9A58C"/><path d="M0 520H366M0 590H366M120 520V700M240 520V700" stroke="#9C8870" stroke-width="3"/><rect x="30" y="0" width="306" height="26" fill="#fff" stroke="${K}" stroke-width="4"/>`;
+    let s = `<rect width="366" height="700" fill="#DDE3EA"/><rect y="520" width="366" height="180" fill="#B9A58C"/><path d="M0 520H366M0 590H366M120 520V700M240 520V700" stroke="#9C8870" stroke-width="3"/><ellipse cx="183" cy="30" rx="120" ry="22" fill="#FFF7C2" opacity=".55"/><path d="M120 0v10M246 0v10" stroke="${K}" stroke-width="3"/><rect x="104" y="9" width="158" height="14" rx="7" fill="#FFFBE6" stroke="${K}" stroke-width="3.5"/>`;
     D.forEach(([x, n, col, am], i) => {
       s += `<rect x="${x}" y="196" width="${mode === 'closed' ? 104 : 80}" height="326" fill="${mode === 'closed' ? col : '#111'}" stroke="${K}" stroke-width="4"/>`;
       if (mode !== 'closed') {
@@ -319,7 +319,7 @@ class Component extends DCLogic {
   }
   bgSvg(k, spin) {
     const K = '#1b1b1b';
-    const hall = `<rect width="366" height="700" fill="#DDE3EA"/><rect y="520" width="366" height="180" fill="#B9A58C"/><path d="M0 520H366M0 580H366M0 640H366M120 520V700M240 520V700" stroke="#9C8870" stroke-width="3"/><rect x="40" y="0" width="286" height="26" fill="#fff" stroke="${K}" stroke-width="4"/><g stroke="${K}" stroke-width="4"><rect x="30" y="150" width="140" height="372" fill="#7C8A99"/><rect x="200" y="150" width="140" height="372" fill="#8D6E55"/><rect x="62" y="180" width="76" height="34" rx="6" fill="#fff"/><rect x="232" y="180" width="76" height="34" rx="6" fill="#fff"/><rect x="146" y="330" width="14" height="40" rx="4" fill="#ccc"/><rect x="314" y="330" width="14" height="40" rx="4" fill="#ccc"/></g><text x="100" y="204" text-anchor="middle" font-family="Black Han Sans" font-size="20">1502</text><text x="270" y="204" text-anchor="middle" font-family="Black Han Sans" font-size="20">1503</text>`;
+    const hall = `<rect width="366" height="700" fill="#DDE3EA"/><rect y="520" width="366" height="180" fill="#B9A58C"/><path d="M0 520H366M0 580H366M0 640H366M120 520V700M240 520V700" stroke="#9C8870" stroke-width="3"/><ellipse cx="183" cy="30" rx="120" ry="22" fill="#FFF7C2" opacity=".55"/><path d="M120 0v10M246 0v10" stroke="${K}" stroke-width="3"/><rect x="104" y="9" width="158" height="14" rx="7" fill="#FFFBE6" stroke="${K}" stroke-width="3.5"/><g stroke="${K}" stroke-width="4"><rect x="30" y="150" width="140" height="372" fill="#7C8A99"/><rect x="200" y="150" width="140" height="372" fill="#8D6E55"/><rect x="62" y="180" width="76" height="34" rx="6" fill="#fff"/><rect x="232" y="180" width="76" height="34" rx="6" fill="#fff"/><rect x="146" y="330" width="14" height="40" rx="4" fill="#ccc"/><rect x="314" y="330" width="14" height="40" rx="4" fill="#ccc"/></g><text x="100" y="204" text-anchor="middle" font-family="Black Han Sans" font-size="20">1502</text><text x="270" y="204" text-anchor="middle" font-family="Black Han Sans" font-size="20">1503</text>`;
     const room = `<rect width="366" height="700" fill="#2B2F55"/><rect x="40" y="90" width="286" height="320" fill="#0F1433" stroke="${K}" stroke-width="6"/><circle cx="270" cy="150" r="26" fill="#FFF3A0"/><g fill="#fff"><circle cx="90" cy="140" r="3"/><circle cx="150" cy="200" r="2"/><circle cx="210" cy="120" r="2.5"/><circle cx="300" cy="230" r="2"/></g><path d="M183 90V410M40 250H183" stroke="#E8E0D0" stroke-width="10"/><path d="M40 90q30 160 0 320M326 90q-40 150 -10 320" fill="#FF8FAB" stroke="${K}" stroke-width="4"/><rect y="560" width="366" height="140" fill="#C98A4B"/><rect x="250" y="470" width="90" height="70" rx="6" fill="#7FB3E8" stroke="${K}" stroke-width="4"/><path d="M262 470v-20h66v20" fill="none" stroke="${K}" stroke-width="4"/>`;
     const stair = `<rect width="366" height="700" fill="#E8E2D6"/><g stroke="${K}" stroke-width="4" fill="#CFC6B4"><path d="M0 700V600H90V540H180V480H270V420H366V700Z"/></g><path d="M0 560L366 380" stroke="${K}" stroke-width="5"/><path d="M40 540V600M110 505V560M180 470V520M250 435V490M320 400V455" stroke="${K}" stroke-width="4"/>`;
     const vs = `<path d="M0 0H230L136 700H0Z" fill="#FF8FAB"/><path d="M230 0H366V700H136Z" fill="#6FA8FF"/><g fill="#fff" opacity=".25">${[60, 140, 220, 300, 380].map(y => `<path d="M0 ${y}l200 -40v10l-200 40z"/>`).join('')}</g><path d="M230 0L136 700" stroke="${K}" stroke-width="10"/><path d="M200 250l-34 70h30l-24 66 56-86h-32l26-50z" fill="#FFD23F" stroke="${K}" stroke-width="4"/>`;
@@ -455,14 +455,14 @@ class Component extends DCLogic {
     // 캐릭터: C(종류, 표정, x, 발 y, 폭, {p:변신단계, f:좌우반전, a:움직임})
     const C = (k, m, x, fy, w, o) => Object.assign({ k, m, x, fy, w }, o || {});
     return [
-      { bg: 'roomQ', knock: 1, ch: [C('na', 'zombie', 70, 560, 230)], lines: [
+      { bg: 'roomQ', ch: [C('na', 'zombie', 70, 560, 230)], lines: [
         { s: 'me', t: '층간소음 때문에 잠 못 자는 분들…\n제 얘기 좀 들어보세요.', fx: [['쿵! 쿵!', 40, 120, 36, '#FF5A36', -10, 0.2], ['쿵쾅!', 220, 250, 28, '#FFD23F', 8, 1.2]] },
         { s: 'nar', t: '석 달 전, 옆집에 새 가족이 이사 왔어요.\n부부랑… 초딩 아들 둘.', bg: 'hallMove', ch: [C('am', 'smug', 170, 560, 180), C('kd', 'wild', -6, 560, 220, { a: 'jump' })], fx: [['이사 왔어요~', 150, 236, 22, '#fff', -4, 0.3]] } ] },
       { bg: 'hall', knock: 1, ch: [C('kd', 'wild', 6, 560, 354, { f: 1, a: 'jump' })], lines: [
         { s: 'nar', t: '와… 옆집 소음이란 걸, 그때 처음 겪어봤어요.', fx: [['쿵쾅쿵쾅!!', 60, 236, 42, '#FFD23F', -8, 0.1]], shake: 1, vib: [60, 40, 60, 40, 60] },
         { s: 'kd', t: '으아아아악!! 내 꺼야!! 저리 가!!', v: 57, fx: [['으아아악!!', 180, 250, 30, '#fff', 10, 0], ['내 꺼야!!', 30, 300, 26, '#FF5A36', -6, 0.6]], shake: 1, vib: [80, 50, 80] },
         { s: 'nar', t: '맨날 빽빽 소리 지르고, 툭하면 울고, 욕하고, 달리고…', fx: [['빽빽!', 40, 240, 30, '#fff', -8, 0.3], ['엉엉~', 260, 250, 28, '#8FD3FF', 6, 1.1], ['@#$%!', 60, 300, 30, '#FF5A36', -4, 1.9], ['다다다다', 200, 300, 28, '#FFD23F', 8, 2.6]] } ] },
-      { bg: 'pink', spin: 'spin', knock: 1, ch: [C('na', 'noise', 33, 560, 300)], lines: [
+      { bg: 'pink', spin: 'spin', ch: [C('na', 'noise', 33, 560, 300)], lines: [
         { s: 'mev', t: '여기가 아파트야, 아수라장이야…', inset: 'asura', fx: [['빽빽', 20, 220, 34, '#fff', -14, 0], ['쾅쾅', 24, 300, 34, '#fff', 10, 0.5]] } ] },
       { bg: 'hallN', ch: [C('na', 'awkward', -14, 560, 190), C('am', 'smug', 160, 560, 215)], lines: [
         { s: 'nar', t: '한번은 밤 열 시에 찾아가서, 애들이 너무 시끄럽다고 했더니…\n말 끝나기가 무섭게,', mo: { am: 'sneer' }, fx: [['똑똑…', 40, 120, 26, '#fff', -6, 0.2]] },
@@ -495,8 +495,8 @@ class Component extends DCLogic {
         { s: 'nar', t: '…아줌마 말은, 그대로 묻혀버렸어요.', hp: 48, mo: { am: 'fluster', aj: 'huff' }, fx: [['(묻힘)', 140, 210, 28, '#aaa', 6, 0.3]] },
         { s: 'am', t: '너네 들어가! 빨리 들어가!!', hp: 46, mo: { am: 'yell', aj: 'huff' }, kdA: 'runoff', fx: [['후다닥!', 20, 420, 30, '#FFD23F', -8, 0.9]], sfxs: [['whoosh', .9]] } ] },
       { bg: 'blue', spin: 'spin', battle: 1, ch: [C('aj', 'sneer', -10, 600, 262, { p: 3 }), C('am', 'fluster', 232, 396, 136)], lines: [
-        { s: 'aj', t: '애들이 씩씩해서 그렇다고?\n씩씩한 건 운동장에서나 씩씩한 거고, 집에선 그냥 민폐야, 민폐!', v: 45, hp: 43, inset: 'field', mo: { am: 'gasp' }, beats: [[2.4, { aj: 'roar' }]], shake: 1, words: ['민폐!', '운동장!', '씩씩?!'] },
-        { s: 'aj', t: '아래층 천장이 무슨 트램펄린이야? 맨날 방방 뛰게!', v: 56, hp: 40, inset: 'tramp', mo: { aj: 'point', am: 'fluster' }, beats: [[1.6, { aj: 'shout' }]], words: ['트램펄린?!', '방방!', '뛰게!'], sfxs: [['knock', .9], ['knock', 1.2]] } ] },
+        { s: 'aj', t: '애들이 씩씩해서 그렇다고?\n씩씩한 건 운동장에서나 씩씩한 거고, 집에선 그냥 민폐야, 민폐!', v:45, add:1, hp: 43, inset: 'field', mo: { am: 'gasp' }, beats: [[2.4, { aj: 'roar' }]], shake: 1, words: ['민폐!', '운동장!', '씩씩?!'] },
+        { s: 'aj', t: '아래층 천장이 무슨 트램펄린이야? 맨날 방방 뛰게!', v:56, add:1, hp: 40, inset: 'tramp', mo: { aj: 'point', am: 'fluster' }, beats: [[1.6, { aj: 'shout' }]], words: ['트램펄린?!', '방방!', '뛰게!'], sfxs: [['knock', .9], ['knock', 1.2]] } ] },
       { bg: 'vs', battle: 1, ch: [C('aj', 'shout', -30, 600, 250, { p: 3 }), C('am', 'fluster', 222, 400, 148)], lines: [
         { s: 'aj', t: '층간소음 몰라? 뉴스도 안 봐?\n층간소음 때문에 이웃끼리 싸우고 경찰 오고 난리 나는 거!', v: 52, hp: 38, inset: 'news', beats: [[1.6, { aj: 'point' }]], shake: 1, words: ['뉴스!', '경찰 출동!', '몰라?!'], sfxs: [['news', .3]] },
         { s: 'aj', t: '시방 우리도 뉴스 한번 나와 볼까?\n아줌마 남편 새리는 어딨어! 어디 숨어 있는 거야?', v: 53, hp: 30, mo: { aj: 'laugh', am: 'gasp' }, beats: [[2.0, { aj: 'roar' }]], inset: 'wanted', words: ['남편 어딨어!', '뉴스 나와?', '시방!'] } ] },
@@ -631,7 +631,7 @@ class Component extends DCLogic {
     };
     if (l.wait) this.later(go, l.wait); else go();
   }
-  vList() { if (this._vl) return this._vl; const out = []; let n = 0; this.cuts().forEach((c, i) => c.lines.forEach((l, j) => { if (l.s === 'sys') return; let v = l.v; if (!v) { n++; v = n; } out.push([i, j, v]); })); return (this._vl = out); }
+  vList() { if (this._vl) return this._vl; const out = []; let n = 0; this.cuts().forEach((c, i) => c.lines.forEach((l, j) => { if (l.s === 'sys') return; if (l.add) { out.push([i, j, l.v]); return; } n++; out.push([i, j, l.v || n]); })); return (this._vl = out); }
   lineNo(ci, li) { const e = this.vList().find(x => x[0] === ci && x[1] === li); return e ? e[2] : 0; }
   voiceSrc(n) { return 'v2/' + String(n).padStart(2, '0') + '.mp3'; }
   preload(n) { this.pre = this.pre || {}; const L = this.vList().map(x => x[2]), i = L.indexOf(n); for (const k of L.slice(i + 1, i + 3)) if (!this.pre[k]) { const a = new Audio(); a.preload = 'auto'; a.src = this.voiceSrc(k); this.pre[k] = a; } }
@@ -852,8 +852,8 @@ class Component extends DCLogic {
       shakeCls, sceneSvg: this.bgSvg(bgKey, spin), wallSvg: this.wallSvg(wall, lv), frontSvg: c.knock ? this.dustSvg(lv, st.knocks, still) : '', fxHtml, popCls: pop,
       chAj: pack('aj'), chAm: pack('am'), chNa: pack('na'), chKd: pack('kd'),
       hasInset: !!ins, insetSvg: ins ? ins[1] : '', insetTag: ins ? ins[0] : '', insetTop: battle ? 92 : 14,
-      gKnock: !!c.knock && st.started, knock: () => this.knock(), knockBob: lv >= 5 ? 'bobf' : 'bob', knockTut: !!c.knock && st.kTut && st.started && !still,
-      knockCap: (st.knockAt && now - st.knockAt < 2200) ? st.knockLine : (st.knocks ? '' : '눌러서 층간소음 체험! (선택)'), knockCapDisp: (st.knockAt && now - st.knockAt < 2200) || !st.knocks ? 'block' : 'none', knockCapCol: st.knockAt && now - st.knockAt < 2200 ? '#FFD23F' : '#fff', knockCnt: st.knocks || '', knockBottom: 152, knockHandB: 154, knockPop: st.knocks % 2 ? 'popA' : 'popB',
+      gKnock: !!c.knock && st.started, knock: () => this.knock(), knockBob: lv >= 5 ? 'bobf' : 'bob', knockTut: false,
+      knockCap: '눌러서 층간소음 체험! 👉', knockCapDisp: !st.knocks && !still ? 'block' : 'none', knockCapCol: st.knockAt && now - st.knockAt < 2200 ? '#FFD23F' : '#fff', knockCnt: st.knocks || '', knockBottom: 152, knockHandB: 154, knockPop: st.knocks % 2 ? 'popA' : 'popB',
       gCharge: charge && !!l.chargeLine && (st.started || still), charge: Math.round(st.charge), charge1: () => this.charge1(), chargeBob: st.charge > 66 ? 'bobf' : 'bob',
       chargeTxt: st.charge >= 100 ? '초사이언 완성!!' : ['', '① 부들부들…', '② 머리 솟는 중!', '③ 터지기 직전!!'][this.stageOf(st.charge)],
       chargeTut: false, chargeHint: charge && !!l.chargeLine && !st.cTaps && !still,
