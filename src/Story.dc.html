@@ -374,6 +374,7 @@ body{margin:0}
 <span style="color: #fff; font-size: 16px">- 끝 -</span>
 <button onClick="{{share}}" style="width: 100%; min-height: 60px; border: 4px solid #1b1b1b; border-radius: 14px; background: #FEE500; color: #191919; font-family: 'Black Han Sans', sans-serif; font-size: 20px; box-shadow: 0 5px 0 #1b1b1b; cursor: pointer">💬 카톡 단톡방에 투척하기</button>
 <sc-if value="{{shareMsg}}" hint-placeholder-val="{{ false }}"><span role="status" style="color: #FEE500; font-size: 15px; text-align: center">{{shareMsg}}</span></sc-if>
+<button onClick="{{goOther}}" aria-label="2화 보러 가기: 층간소음 맘충을 이긴 아저씨의 말빨" style="width: 100%; min-height: 64px; border: 3px solid #1b1b1b; border-radius: 14px; background: #FFD23F; color: #1b1b1b; font: inherit; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 8px 12px; text-align: left; box-shadow: 0 4px 0 #1b1b1b"><span style="font-size: 30px">🏢</span><span style="flex: 1; line-height: 1.25"><span style="display: block; font-size: 12px">다음 사연툰 · 2화</span><span style="display: block; font-family: 'Black Han Sans', sans-serif; font-size: 18px">층간소음 맘충을 이긴 아저씨의 말빨</span></span><span style="font-family: 'Black Han Sans', sans-serif; font-size: 16px">보러 가기 ▶</span></button>
 <button onClick="{{restart}}" style="width: 100%; min-height: 52px; border: 3px solid #fff; border-radius: 14px; background: transparent; color: #fff; font: inherit; font-size: 18px; cursor: pointer">처음부터 다시 보기</button>
 <div class="dc-end-ad" data-ad="end" style="width: 100%; display: none; flex-direction: column; gap: 4px"><span style="font-size: 11px; color: #aaa">광고</span><div class="ad-box" style="width: 100%; min-height: 100px"></div></div>
 </div>
@@ -381,7 +382,7 @@ body{margin:0}
 
 <div style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 3; min-height: 128px; display: {{boxDisp}}; box-sizing: border-box; padding: 12px 14px; background: #fff; border: 4px solid #1b1b1b; border-radius: 12px; pointer-events: none">
 <span style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: {{spkColor}}; color: {{spkText}}; font-size: 13px; margin-bottom: 6px">{{spkName}}</span>
-<p style="margin: 0; font-size: 21px; line-height: 1.4">{{shownText}}<span class="caret" style="color: #FF4F7B">{{caret}}</span><span style="color: transparent">{{restText}}</span></p>
+<p style="margin: 0; font-size: 21px; line-height: 1.4">{{shownText}}<span class="caret" style="color: #FF4F7B; position: absolute">{{caret}}</span><span style="color: transparent">{{restText}}</span></p>
 </div>
 </div>
 
@@ -760,6 +761,7 @@ class Component extends DCLogic {
       showStart: !st.started,
       start: () => { if (window.gtag) window.gtag('event', 'story_start', { story: 1 }); this.setState({ started: true, sound: true }); this.state.sound = true; this.setLine(st.ci, st.li); },
       goHome: () => { this.stopAll(); if (location.hash && location.hash !== '#') location.hash = '#'; },
+      goOther: () => { if (window.gtag) window.gtag('event', 'story_next', { from: 1, to: 2 }); this.stopAll(); location.hash = '#watch/2'; },
       restart: () => { if (window.gtag) window.gtag('event', 'story_replay', { story: 1 }); this.setState({ bells: 0, bellLine: '', pr: 30 }); this.setLine(0, 0); }
     };
   }

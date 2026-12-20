@@ -136,3 +136,9 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .chips{margin:0 -16px 4px;padding:4px 16px 12px}
 .ad-feed.ad-empty .av,.ad-feed.ad-empty .ad-ttl{display:none}
 .ad-feed.ad-empty .meta{padding-left:0}
+/* PC 마우스 커서: 평소 노란 마이크, 누를 수 있는 곳은 손가락 (폰은 영향 없음) */
+@media (hover:hover) and (pointer:fine){
+html,body{cursor:url(../img/cur.svg) 3 3,auto}
+a,button,[role=button],[onclick],.chip,.card,label{cursor:url(../img/cur-hand.svg) 12 1,pointer!important}
+input,textarea{cursor:text}
+}
