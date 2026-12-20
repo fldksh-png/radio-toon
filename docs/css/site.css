@@ -27,7 +27,7 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .wide-only{display:none}
 .banner{margin-top:24px;background:#FFD23F;border:3px solid #111;border-radius:16px;box-shadow:0 5px 0 #111;padding:16px;display:flex;flex-wrap:wrap;align-items:center;gap:12px}
 .btxt{flex:1;min-width:200px;display:flex;flex-direction:column;gap:6px}
-.btxt strong{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:20px;line-height:1.25}
+.btxt strong{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:19px;line-height:1.25}
 .btxt span{font-size:12.5px;color:#4a3d00}
 .bbtn{flex:1 1 100%;display:flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;background:#111;color:#FFD23F;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap}
 .foot{max-width:1180px;margin:0 auto;padding:18px 16px 40px;border-top:1px solid #eee;font-size:12px;line-height:1.7;color:#888}
@@ -44,7 +44,7 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .ad-top.on{display:flex}
 .stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center;gap:24px}
 .frame{position:relative;height:100%;aspect-ratio:390/844;max-width:100%;overflow:hidden}
-.scaler{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0}
+.scaler{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:0 0;-webkit-font-smoothing:antialiased}
 #story{width:390px;height:844px}
 .rail{display:none;width:300px;flex-direction:column;gap:4px;color:#888}
 .rail.on{display:none}
@@ -56,7 +56,7 @@ a.card:hover .thumb img{filter:brightness(1.06)}
 .house{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:14px;border:2px solid #111;text-decoration:none;min-height:72px}
 .h-emo{font-size:30px;flex:none}
 .h-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
-.h-txt b{font-family:'Black Han Sans',sans-serif;font-weight:400;font-size:18px}
+.h-txt b{font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:17px}
 .h-txt small{font-size:12.5px;opacity:.85}
 .h-go{flex:none;padding:8px 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
 .ad-top .house{border:0;border-radius:0;min-height:50px;height:50px;width:100%;padding:0 12px;gap:10px}

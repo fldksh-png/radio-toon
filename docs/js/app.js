@@ -62,7 +62,9 @@
     var w = frame.clientWidth, h = frame.clientHeight;
     if (!w || !h) return;
     var k = Math.min(w / 390, h / 844);
-    scaler.style.transform = 'translate(' + ((w - 390 * k) / 2) + 'px,' + ((h - 844 * k) / 2) + 'px) scale(' + k + ')';
+    // zoom은 글씨를 실제 크기로 다시 그려서 transform scale보다 선명함 (지원 안 하면 기존 방식)
+    if ('zoom' in scaler.style) { scaler.style.transform = ''; scaler.style.zoom = k; scaler.style.left = ((w - 390 * k) / 2 / k) + 'px'; scaler.style.top = ((h - 844 * k) / 2 / k) + 'px'; }
+    else scaler.style.transform = 'translate(' + ((w - 390 * k) / 2) + 'px,' + ((h - 844 * k) / 2) + 'px) scale(' + k + ')';
   }
   var STORIES = { '1': ['Story', '화장실에서 받은 고백(?)'], '2': ['Story2', '층간소음 맘충을 이긴 아저씨의 말빨'] }, curId = null;
   function route() {
