@@ -101,6 +101,7 @@ body{margin:0}
 
 <g opacity="{{eSquint}}" fill="none" stroke-width="5"><path d="M52 114 l34 6 M148 114 l-34 6"></path><path d="M62 119 h16 M122 119 h16" stroke-width="3"></path></g>
 <g opacity="{{eWhite}}"><circle cx="70" cy="118" r="16" fill="#fff"></circle><circle cx="130" cy="118" r="16" fill="#fff"></circle><circle cx="70" cy="119" r="2.6" fill="#1b1b1b" stroke="none"></circle><circle cx="130" cy="119" r="2.6" fill="#1b1b1b" stroke="none"></circle></g>
+<g opacity="{{eRoll}}"><circle cx="70" cy="118" r="16" fill="#fff"></circle><circle cx="130" cy="118" r="16" fill="#fff"></circle><path d="M61 106 q9 -6 18 0 q-9 4 -18 0 z M121 106 q9 -6 18 0 q-9 4 -18 0 z" fill="#1b1b1b" stroke="none"></path><path d="M60 126 q10 4 20 0 M120 126 q10 4 20 0" fill="none" stroke="#E8322E" stroke-width="2"></path></g>
 <g opacity="{{eLaugh}}" fill="none" stroke-width="5"><path d="M56 122 q14 -14 28 0 M116 122 q14 -14 28 0"></path><path d="M50 132 l-8 4 M150 132 l8 4" stroke-width="3"></path></g>
 <g opacity="{{shade}}" fill="none" stroke="#3A5BA0" stroke-width="3"><path d="M64 66 v22 M76 62 v26 M88 60 v24 M100 60 v26 M112 60 v24 M124 62 v26 M136 66 v22"></path></g>
 <path d="M100 118 q-11 22 -5 29 q7 4 13 0" fill="{{skin}}" stroke-width="3.5"></path>
@@ -145,12 +146,12 @@ body{margin:0}
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["calm","annoyed","angry","powerup","ssj","shout","point","smirk","meow","sneer","roar","glare","laugh","huff","cool"],"default":"calm"},"look":{"editor":"enum","options":["a","b","c"],"default":"a"},"power":{"editor":"int","min":-1,"max":3,"default":-1},"$preview":{"width":240,"height":288}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["calm","annoyed","angry","powerup","ssj","shout","point","smirk","meow","mad","sneer","roar","glare","laugh","huff","cool"],"default":"calm"},"look":{"editor":"enum","options":["a","b","c"],"default":"a"},"power":{"editor":"int","min":-1,"max":3,"default":-1},"$preview":{"width":240,"height":288}}'>
 class Component extends DCLogic {
   renderVals() {
     const L = this.props.look ?? 'a';
     const base = { skin: '#F2C49B', aura: 0, bolts: 0, steam: 0, rs: 0, hs: 0, hair: 1, stub: L === 'c' ? 1 : 0.5, wr: 0.6,
-      eHalf: 0, eOpen: 0, eGlow: 0, eClosed: 0, eSmirk: 0, eSquint: 0, eWhite: 0, eLaugh: 0, shade: 0, snort: 0, pr: 4.5, teeth: 0, tongue: 0, vein: 0, red: 0, spit: 0, sweat: 0,
+      eHalf: 0, eOpen: 0, eGlow: 0, eClosed: 0, eSmirk: 0, eSquint: 0, eWhite: 0, eRoll: 0, eLaugh: 0, shade: 0, snort: 0, pr: 4.5, teeth: 0, tongue: 0, vein: 0, red: 0, spit: 0, sweat: 0,
       hPoint: 0, hFists: 0, hWave: 0, hChin: 0, hPaw: 0, mf: 'none',
       brow: 'M52 102 q16 -5 32 0 M116 102 q16 -5 32 0', mouth: 'M86 170 h28' };
     const SS = { wr: 0, hair: 0, hs: 1, aura: 1, eGlow: 1, vein: 1, skin: '#FFD9A8', brow: 'M48 94 l40 16 M152 94 l-40 16' };
@@ -164,7 +165,8 @@ class Component extends DCLogic {
       shout: { ...SS, spit: 1, mouth: BIG, mf: '#5a1a1a', tongue: 1, label: '말빨 폭격' },
       point: { ...SS, spit: 1, hPoint: 1, mouth: 'M72 158 q28 -12 56 0 q0 26 -28 30 q-28 -4 -28 -30 z', mf: '#5a1a1a', tongue: 1, label: '삿대질 호통' },
       smirk: { ...SS, aura: 0.5, eGlow: 0, eSmirk: 1, brow: 'M52 104 l32 2 M116 92 q16 -8 32 2', mouth: 'M80 170 q24 6 40 -10 q-4 12 -18 14', mf: 'none', label: '비웃음' },
-      meow: { eGlow: 0, eSmirk: 1, hPaw: 1, brow: 'M52 104 l32 2 M116 92 q16 -8 32 2', mouth: 'M84 168 q8 8 16 0 q8 8 16 0', label: '야옹 흉내 (조롱)' },
+      meow: { ...SS, eGlow: 0, eWhite: 1, hPaw: 1, steam: 1, red: 1, brow: 'M46 92 l42 18 M154 92 l-42 18', mouth: 'M74 160 q26 -10 52 0 v18 q-26 8 -52 0 z', mf: '#fff', teeth: 1, label: '야옹?! 어이가 없어 폭발' },
+      mad: { ...SS, eGlow: 0, eRoll: 1, steam: 1, red: 1, spit: 1, brow: 'M46 90 l42 18 M154 90 l-42 18', mouth: 'M72 160 q28 -10 56 0 v18 q-28 8 -56 0 z', mf: '#fff', teeth: 1, label: '눈 뒤집힌 아저씨' },
       sneer: { eGlow: 0, eSquint: 1, snort: 1, brow: 'M50 100 l34 10 M150 96 l-34 6', mouth: 'M82 172 q18 -2 36 -14 q-6 14 -22 18', label: '코웃음' },
       roar: { eGlow: 0, eWhite: 1, spit: 1, red: 1, mouth: 'M64 150 q36 -18 72 0 q4 40 -36 46 q-40 -6 -36 -46 z', mf: '#5a1a1a', tongue: 1, brow: 'M46 90 l42 18 M154 90 l-42 18', label: '포효' },
       glare: { eGlow: 0, eSquint: 1, shade: 1, aura: 0.4, brow: 'M48 98 l40 14 M152 98 l-40 14', mouth: 'M80 172 q20 -6 40 0', label: '살벌한 째림' },
@@ -179,7 +181,7 @@ class Component extends DCLogic {
       const keep = { eGlow: v.eGlow, brow: v.brow };
       Object.assign(v, { hair: P >= 2 ? 0 : 1, rs: P === 2 ? 1 : 0, hs: P === 3 ? 1 : 0, aura: P === 3 ? Math.max(v.aura, 0.9) : 0, bolts: P >= 2 ? 1 : 0, steam: P === 1 ? 1 : v.steam, wr: P >= 2 ? 0 : v.wr, skin: P === 3 ? '#FFD9A8' : '#F2C49B', vein: P >= 1 ? 1 : v.vein }, keep);
       if (P < 3 && m !== 'powerup' && m !== 'ssj') v.eGlow = 0;
-      if (!(v.eHalf || v.eOpen || v.eGlow || v.eClosed || v.eSmirk || v.eSquint || v.eWhite || v.eLaugh)) v.eOpen = 1;
+      if (!(v.eHalf || v.eOpen || v.eGlow || v.eClosed || v.eSmirk || v.eSquint || v.eWhite || v.eRoll || v.eLaugh)) v.eOpen = 1;
     }
     v.hA = L === 'a' ? v.hair : 0; v.hB = L === 'b' ? v.hair : 0; v.hC = L === 'c' ? v.hair : 0;
     v.cA = L === 'a' ? 1 : 0; v.cB = L === 'b' ? 1 : 0; v.cC = L === 'c' ? 1 : 0;
@@ -187,7 +189,7 @@ class Component extends DCLogic {
     v.arm = L === 'b' ? '#C8423A' : (L === 'c' ? '#3A6EA5' : v.skin);
     const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     v.begin = reduced ? 'indefinite' : '0s';
-    const hot = ['angry', 'powerup', 'ssj', 'shout', 'point', 'roar'].includes(m) || (this.props.power ?? -1) === 2;
+    const hot = ['angry', 'powerup', 'ssj', 'shout', 'point', 'roar', 'mad', 'meow'].includes(m) || (this.props.power ?? -1) === 2;
     v.idleVals = hot ? '0 0;-1.8 1;1.8 -1;0 0' : '0 0;0 -2;0 0';
     v.idleDur = hot ? '0.24s' : '2.8s';
     return v;

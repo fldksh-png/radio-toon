@@ -103,6 +103,18 @@
   q.addEventListener('input', filt);
   home.querySelector('.sopen').addEventListener('click', function () { home.classList.add('searching'); q.focus(); });
   q.addEventListener('blur', function () { if (!q.value) home.classList.remove('searching'); });
+  home.querySelector('.sbtn').addEventListener('click', function () { filt(); q.blur(); });
+  home.querySelector('.sbox').addEventListener('submit', function (e) { e.preventDefault(); filt(); q.blur(); });
+  // 로고·홈 탭: 시청 중이면 홈으로, 홈이면 검색·분류 초기화 후 맨 위로
+  document.querySelectorAll('a.logo, nav a[href="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (location.hash && location.hash !== '#') { history.pushState('', document.title, location.pathname + location.search); route(); }
+      q.value = ''; cat = ''; home.classList.remove('searching');
+      home.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', !x.dataset.cat); });
+      filt(); window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  });
   setupAds(home);
   route();
 })();
