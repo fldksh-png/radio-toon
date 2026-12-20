@@ -107,16 +107,28 @@
   q.addEventListener('blur', function () { if (!q.value) home.classList.remove('searching'); });
   home.querySelector('.sbtn').addEventListener('click', function () { filt(); q.blur(); });
   home.querySelector('.sbox').addEventListener('submit', function (e) { e.preventDefault(); filt(); q.blur(); });
-  // 로고·홈 탭: 시청 중이면 홈으로, 홈이면 검색·분류 초기화 후 맨 위로
+  // 로고·홈 탭: 시청 중이면 홈으로, 홈이면 새로고침해서 맨 위부터
   document.querySelectorAll('a.logo, nav a[href="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
       e.preventDefault();
-      if (location.hash && location.hash !== '#') { history.pushState('', document.title, location.pathname + location.search); route(); }
-      q.value = ''; cat = ''; home.classList.remove('searching');
-      home.querySelectorAll('.chip').forEach(function (x) { x.classList.toggle('on', !x.dataset.cat); });
-      filt(); window.scrollTo({ top: 0, behavior: 'smooth' });
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      window.scrollTo(0, 0);
+      location.href = location.pathname;
+      if (!location.hash || location.hash === '#') location.reload();
     });
   });
+  // 사연 제보: 메일 앱 대신 사이트 안 제보 창
+  var tip = document.getElementById('tipModal'), tipMsg = tip.querySelector('.tipmsg');
+  var FORM = '[사연툰 제보]\n제목(한 줄):\n분류(연애/화장실/학교/직장/이웃/가족/기타):\n사연 내용:\n\n닉네임(비우면 익명):\n※ 보낸 사연은 각색되어 사연툰으로 공개될 수 있어요.';
+  function copy(t, ok) { var done = function () { tipMsg.textContent = ok; }; if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(done, function () { prompt('복사해서 쓰세요', t); }); else { prompt('복사해서 쓰세요', t); } }
+  document.querySelectorAll('#home a[href^="mailto:"]').forEach(function (a) {
+    if (/subject=/.test(a.getAttribute('href')) === false) return;
+    a.addEventListener('click', function (e) { e.preventDefault(); tipMsg.textContent = ''; tip.hidden = false; if (window.gtag) gtag('event', 'tip_open'); });
+  });
+  tip.addEventListener('click', function (e) { if (e.target === tip || e.target.closest('.tipx')) tip.hidden = true; });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tip.hidden = true; });
+  tip.querySelector('[data-copy="mail"]').addEventListener('click', function () { copy('cocoranggames@gmail.com', '메일 주소 복사했어요!'); });
+  tip.querySelector('[data-copy="form"]').addEventListener('click', function () { copy(FORM, '양식 복사 완료! 메일 본문에 붙여넣어 주세요 ✍️'); });
   setupAds(home);
   route();
 })();
