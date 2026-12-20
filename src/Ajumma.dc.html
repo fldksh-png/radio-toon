@@ -10,6 +10,17 @@
 <helmet>
 <style>
 body{margin:0}
+.am-hd{transform-box:view-box;transform-origin:100px 188px}
+.am-bun{transform-box:view-box;transform-origin:100px 46px}
+@keyframes amSR{0%{transform:none}12%{transform:translate(20px,3px) rotate(28deg)}32%{transform:translate(14px,1px) rotate(20deg)}62%{transform:translate(-4px,0) rotate(-6deg)}82%{transform:translate(2px,0) rotate(2deg)}100%{transform:none}}
+@keyframes amSL{0%{transform:none}12%{transform:translate(-20px,3px) rotate(-28deg)}32%{transform:translate(-14px,1px) rotate(-20deg)}62%{transform:translate(4px,0) rotate(6deg)}82%{transform:translate(-2px,0) rotate(-2deg)}100%{transform:none}}
+@keyframes amBR{0%{transform:none}14%{transform:rotate(-34deg)}40%{transform:rotate(22deg)}70%{transform:rotate(-8deg)}100%{transform:none}}
+@keyframes amBL{0%{transform:none}14%{transform:rotate(34deg)}40%{transform:rotate(-22deg)}70%{transform:rotate(8deg)}100%{transform:none}}
+.am-sR{animation:amSR .55s cubic-bezier(.2,.9,.3,1)}
+.am-sL{animation:amSL .55s cubic-bezier(.2,.9,.3,1)}
+.am-sR .am-bun{animation:amBR .7s ease-out}
+.am-sL .am-bun{animation:amBL .7s ease-out}
+@media (prefers-reduced-motion: reduce){.am-sR,.am-sL,.am-sR .am-bun,.am-sL .am-bun{animation:none}}
 </style>
 </helmet>
 <div style="width: 100%; height: 100%; min-height: 60px">
@@ -20,10 +31,14 @@ body{margin:0}
 <path d="M100 186 V240" fill="none" stroke-width="3"></path>
 <path d="M96 196 h8 v8 h-8 z" fill="#ddd" stroke-width="2"></path>
 <path d="M76 186 Q88 200 100 190 Q112 200 124 186" fill="#fff" stroke-width="3"></path>
+<g class="am-hd {{sl}}">
+<g class="am-bun">
 <circle cx="100" cy="20" r="25" fill="#4A2E1E"></circle>
 <path d="M84 12 q16 -12 32 0 M88 24 q12 -8 24 0" fill="none" stroke="#7A5038" stroke-width="3"></path>
+</g>
 <path d="M34 112 Q30 44 100 40 Q170 44 166 112 Q168 128 160 140 L40 140 Q32 128 34 112 Z" fill="#4A2E1E"></path>
 <path d="M76 44 q24 -10 48 0 v8 q-24 -8 -48 0 z" fill="#FF4F7B" stroke-width="3.5"></path>
+<g dc-html="{{bumpSvg}}"></g>
 <path d="M40 108 Q40 52 100 50 Q160 52 160 108 Q162 150 144 170 Q124 190 100 190 Q76 190 56 170 Q38 150 40 108 Z" fill="#FFE1C4"></path>
 <g opacity="{{green}}" stroke="none"><path d="M40 108 Q40 52 100 50 Q160 52 160 108 Q162 150 144 170 Q124 190 100 190 Q76 190 56 170 Q38 150 40 108 Z" fill="#8FCB7A" opacity=".6"></path></g>
 <path d="M44 96 Q56 52 100 50 Q140 52 156 90 Q132 70 104 72 Q90 62 74 74 Q58 76 44 96 Z" fill="#4A2E1E"></path>
@@ -63,6 +78,9 @@ body{margin:0}
 <g opacity="{{snot}}"><path d="M94 138 q-4 16 2 22 q6 -4 4 -22 z" fill="#B8E986" stroke-width="2.5"></path><circle cx="110" cy="142" r="8" fill="#E6F7FF" stroke-width="2"><animate attributeName="r" values="4;10;4" dur="1.3s" begin="{{begin}}" repeatCount="indefinite"></animate></circle></g>
 <g opacity="{{crack}}" fill="none" stroke-width="3"><path d="M134 54 l-8 16 l12 8 l-10 16 l8 10 M60 160 l-8 8 l6 6"></path></g>
 <g opacity="{{tongueA}}"><path d="M92 168 q8 22 18 0 z" fill="#FF7A9C" stroke-width="3"></path></g>
+<g opacity="{{eSlap}}"><path d="M56 108 l24 10 l-24 10 M144 108 l-24 10 l24 10" fill="none" stroke-width="5"></path><path d="M50 98 l-8 -6 M150 98 l8 -6 M46 128 l-10 2 M154 128 l10 2" fill="none" stroke-width="3"></path></g>
+<g dc-html="{{stampSvg}}"></g>
+</g>
 <g opacity="{{shush}}">
 <path d="M150 240 L182 240 Q176 206 150 178 Q136 166 122 170 L118 186 Q138 196 150 240 Z" fill="#5CC4A8"></path>
 <path d="M104 182 q-6 -2 -6 -12 q0 -10 10 -12 h14 q10 2 10 14 q0 10 -10 12 z" fill="#FFE1C4"></path>
@@ -87,10 +105,10 @@ body{margin:0}
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["smug","sneer","angry","yell","shock","gasp","fluster","teary","stunned","meek","whisper","wreck1","wreck2","wreck3","wreck4"],"default":"smug"},"$preview":{"width":240,"height":288}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["smug","sneer","angry","yell","shock","gasp","fluster","teary","stunned","meek","whisper","wreck1","wreck2","wreck3","wreck4","slap"],"default":"smug"},"$preview":{"width":240,"height":288}}'>
 class Component extends DCLogic {
   renderVals() {
-    const base = { eh: 0, eo: 0, eHuge: 0, eSquint: 0, eTear: 0, eDots: 0, eSpiral: 0, lash: 1, lip: 0, bl: 0, vein: 0, sweat: 0, lines: 0, wave: 0, hip: 0, cover: 0, shush: 0, cross: 0, soul: 0, pale: 0, green: 0, eX: 0, eRot: 0, stink: 0, tfall: 0, snot: 0, crack: 0, tongueA: 0, mf: 'none', pxL: 70, pxR: 130, pr: 5,
+    const base = { eh: 0, eo: 0, eHuge: 0, eSquint: 0, eTear: 0, eDots: 0, eSpiral: 0, lash: 1, lip: 0, bl: 0, vein: 0, sweat: 0, lines: 0, wave: 0, hip: 0, cover: 0, shush: 0, cross: 0, soul: 0, pale: 0, green: 0, eX: 0, eRot: 0, stink: 0, tfall: 0, snot: 0, crack: 0, tongueA: 0, eSlap: 0, mf: 'none', pxL: 70, pxR: 130, pr: 5,
       brow: 'M56 100 q14 -6 28 0 M116 100 q14 -6 28 0', mouth: 'M86 160 q14 8 28 0' };
     const M = {
       smug: { eh: 1, lip: 1, wave: 1, brow: 'M56 102 q14 -4 28 0 M116 96 q14 -10 28 -2', mouth: 'M84 158 q18 12 34 -6', label: '뻔뻔한 옆집 아줌마' },
@@ -106,11 +124,28 @@ class Component extends DCLogic {
       wreck2: { green: 1, eRot: 1, stink: 1, lash: 0, sweat: 0.6, brow: 'M56 106 q14 -4 28 0 M116 106 q14 -4 28 0', mouth: 'M80 162 q5 -6 10 0 q5 6 10 0 q5 -6 10 0 q5 6 10 0', label: '표정 썩은 아줌마' },
       wreck3: { eTear: 1, tfall: 1, snot: 1, bl: 0.8, lash: 0, brow: 'M56 104 q14 -12 28 -6 M144 104 q-14 -12 -28 -6', mouth: 'M76 154 q24 -16 48 0 q-2 30 -24 30 q-22 0 -24 -30 z', mf: '#5a1a1a', label: '오열하는 아줌마' },
       wreck4: { pale: 1, eHuge: 1, lines: 1, crack: 1, sweat: 1, lash: 0, brow: 'M52 88 q16 -12 32 -2 M116 86 q16 -10 32 2', mouth: 'M90 150 q10 -6 20 0 q4 26 -10 32 q-14 -6 -10 -32 z', mf: '#5a1a1a', label: '하얗게 질린 아줌마' },
+      slap: { eSlap: 1, lash: 0, sweat: 1, lines: 1, brow: 'M52 94 l32 10 M148 94 l-32 10', mouth: 'M78 162 q10 -12 22 -4 q12 8 22 -6 q-2 16 -22 16 q-20 0 -22 -6 z', mf: '#5a1a1a', label: '말따귀 맞은 아줌마' },
       meek: { eo: 1, pr: 3, pxL: 66, pxR: 126, sweat: 1, bl: 0.5, brow: 'M56 104 q14 -12 28 -6 M144 104 q-14 -12 -28 -6', mouth: 'M88 164 q12 -6 24 0', label: '조용해진 옆집 아줌마' },
       whisper: { eSquint: 1, shush: 0, sweat: 0.6, lip: 0, brow: 'M54 98 l30 8 M146 98 l-30 8', mouth: 'M93 160 q7 -6 14 0 q-7 8 -14 0 z', mf: '#5a1a1a', label: '소곤소곤 아줌마' }
     };
     const m = this.props.mood ?? 'smug';
     const v = { ...base, ...(M[m] || M.smug) };
+    v.sl = this.props.sl || '';
+    const sp = String(this.props.stm || '').split('|').filter(Boolean).map(x => ({ s: x[0], w: x.slice(2) }));
+    const esc = (t) => t.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+    const POS = [[56, 146, -12], [64, 170, 8], [36, 194, -6]];
+    let bump = '', stamp = '';
+    ['L', 'R'].forEach(sd => {
+      const list = sp.filter(x => x.s === sd).slice(-3), n = list.length, mx = (x) => sd === 'L' ? x : 200 - x;
+      if (!n) return;
+      bump += `<ellipse cx="${mx(42 - n * 2)}" cy="152" rx="${6 + n * 4}" ry="${12 + n * 5}" fill="#FFD0B0"></ellipse>`;
+      stamp += `<ellipse cx="${mx(58)}" cy="150" rx="${13 + n * 4}" ry="${9 + n * 3}" fill="#FF4A4A" stroke="none" opacity="${(0.22 + n * 0.1).toFixed(2)}"></ellipse>`;
+      list.forEach((x, i) => {
+        const [px, py, r] = POS[i], fs = x.w.length > 3 ? 13 : 15, wd = Math.round(x.w.length * fs + 10);
+        stamp += `<g transform="translate(${mx(px)} ${py}) rotate(${sd === 'L' ? r : -r})"><rect x="${-wd / 2}" y="-11" width="${wd}" height="22" rx="5" fill="#fff" fill-opacity=".72" stroke="#D8232A" stroke-width="2.5"></rect><text x="0" y="5.5" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="${fs}" fill="#D8232A" stroke="none">${esc(x.w)}</text></g>`;
+      });
+    });
+    v.bumpSvg = bump; v.stampSvg = stamp;
     const reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     v.begin = reduced ? 'indefinite' : '0s';
     const hot = ['angry', 'yell'].includes(m), jump = ['shock', 'gasp', 'fluster', 'wreck1', 'wreck4'].includes(m), shiver = ['teary', 'meek', 'whisper', 'wreck2', 'wreck3'].includes(m);
