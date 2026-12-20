@@ -125,6 +125,7 @@
     if (/subject=/.test(a.getAttribute('href')) === false) return;
     a.addEventListener('click', function (e) { e.preventDefault(); tipMsg.textContent = ''; tip.hidden = false; if (window.gtag) gtag('event', 'tip_open'); });
   });
+  document.querySelectorAll('a[href*="forms.gle"]').forEach(function (a) { a.addEventListener('click', function () { if (window.gtag) gtag('event', 'tip_open'); }); });
   tip.addEventListener('click', function (e) { if (e.target === tip || e.target.closest('.tipx')) tip.hidden = true; });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') tip.hidden = true; });
   tip.querySelector('[data-copy="mail"]').addEventListener('click', function () { copy('cocoranggames@gmail.com', '메일 주소 복사했어요!'); });
