@@ -312,7 +312,7 @@ class Component extends DCLogic {
   // ---------- 배경 ----------
   rays(c1, c2, cx, cy, n) { let s = `<rect x="-700" y="-700" width="1766" height="2100" fill="${c1}"/><g fill="${c2}">`; for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2, b = a + Math.PI / n * 0.55; s += `<path d="M${cx} ${cy}L${(cx + Math.cos(a) * 900).toFixed(0)} ${(cy + Math.sin(a) * 900).toFixed(0)}L${(cx + Math.cos(b) * 900).toFixed(0)} ${(cy + Math.sin(b) * 900).toFixed(0)}Z"/>`; } return s + '</g>'; }
   doors(mode) {
-    const K = '#1b1b1b', D = [[2, '1501', '#7C8A99', 0], [120, '1503', '#8D6E55', 1], [236, '1504', '#6E8F7A', 0]];
+    const K = '#1b1b1b', D = [[2, '1501', '#7C8A99', 0], [120, '1504', '#8D6E55', 1], [236, '1505', '#6E8F7A', 0]];
     let s = `<rect width="366" height="700" fill="#DDE3EA"/><rect y="520" width="366" height="180" fill="#B9A58C"/><path d="M0 520H366M0 590H366M120 520V700M240 520V700" stroke="#9C8870" stroke-width="3"/><ellipse cx="183" cy="30" rx="120" ry="22" fill="#FFF7C2" opacity=".55"/><path d="M120 0v10M246 0v10" stroke="${K}" stroke-width="3"/><rect x="104" y="9" width="158" height="14" rx="7" fill="#FFFBE6" stroke="${K}" stroke-width="3.5"/>`;
     D.forEach(([x, n, col, am], i) => {
       s += `<rect x="${x}" y="196" width="${mode === 'closed' ? 104 : 80}" height="326" fill="${mode === 'closed' ? col : '#111'}" stroke="${K}" stroke-width="4"/>`;
@@ -330,7 +330,6 @@ class Component extends DCLogic {
       if (am && mode === 'shut') s += [0, 1, 2, 3].map(k => lock(x + 40 + (k % 2) * 28, 300 + Math.floor(k / 2) * 30, 1.1 + k * 0.2)).join('') + sign(1.95);
       if (am && mode === 'closed') s += [0, 1, 2, 3].map(k => lock(x + 40 + (k % 2) * 28, 300 + Math.floor(k / 2) * 30)).join('') + sign();
       if (i === 2 && mode === 'closed') s += `<rect x="${x + 70}" y="300" width="22" height="34" rx="4" fill="#333" stroke="${K}" stroke-width="2.5"/><rect x="${x + 74}" y="306" width="14" height="6" fill="#5CE0BE" class="blink"/>`;
-      if (am) s += `<text x="${x + 52}" y="186" text-anchor="middle" font-family="Jua" font-size="15" fill="#555">(옆집)</text>`;
     });
     return s;
   }
@@ -439,6 +438,11 @@ class Component extends DCLogic {
     }
     return h;
   }
+  // 8번: 우리 집(1502) 문이 살짝 열리고 체인 사이로 좀비 같은 나 (캐릭터 뒤 레이어)
+  peekSvg() {
+    const K = '#1b1b1b';
+    return `<rect x="128" y="152" width="40" height="368" fill="#141414"/><g transform="translate(-14 -2)"><g stroke="${K}" stroke-width="2.5"><path d="M138 300 q0 -34 26 -34 q26 0 26 34 v26 h-52z" fill="#2A1E14"/><path d="M142 306 q0 -26 22 -26 q22 0 22 26 q0 24 -22 26 q-22 -2 -22 -26z" fill="#E8E6D8"/><circle cx="155" cy="304" r="7" fill="#fff"/><circle cx="173" cy="304" r="7" fill="#fff"/><path d="M162 304 h4" fill="none"/></g><circle cx="155" cy="305" r="2" fill="${K}"/><circle cx="173" cy="305" r="2" fill="${K}"/><path d="M148 314 q7 4 14 0 M166 314 q7 4 14 0" stroke="#9B5DE5" stroke-width="3" fill="none"/><path d="M158 324 q6 -4 12 0" stroke="${K}" stroke-width="2.5" fill="none"/></g><g stroke="${K}" stroke-width="4"><rect x="30" y="150" width="98" height="372" fill="#7C8A99"/><path d="M128 150 l8 6 v360 l-8 6z" fill="#5E6B78"/><rect x="40" y="180" width="76" height="34" rx="6" fill="#fff"/><rect x="108" y="330" width="12" height="40" rx="4" fill="#ccc"/></g><text x="78" y="204" text-anchor="middle" font-family="Black Han Sans" font-size="20">1502</text><g fill="none" stroke="#C9A227" stroke-width="3"><ellipse cx="142" cy="338" rx="6" ry="3.5"/><ellipse cx="152" cy="340" rx="6" ry="3.5"/><ellipse cx="162" cy="338" rx="6" ry="3.5"/></g><rect x="164" y="332" width="6" height="12" fill="#C9A227" stroke="${K}" stroke-width="1.5"/>`;
+  }
   knockStageSvg(k, now, knockAt) {
     const K = '#1b1b1b';
     let s = '';
@@ -455,7 +459,7 @@ class Component extends DCLogic {
       s += k >= 7 ? `<g transform="rotate(80 240 184)">${plate}</g>` : `<g transform="rotate(16 240 184)">${plate}</g>`;
     }
     // 8번: 1502(우리 집) 문 틈으로 좀비 같은 나
-    if (k >= 8) s += `<path d="M136 232 h44 v200 h-44z" fill="#141414"/><g stroke="${K}" stroke-width="2.5"><path d="M138 300 q0 -34 26 -34 q26 0 26 34 v26 h-52z" fill="#2A1E14"/><path d="M142 306 q0 -26 22 -26 q22 0 22 26 q0 24 -22 26 q-22 -2 -22 -26z" fill="#E8E6D8"/><circle cx="155" cy="304" r="7" fill="#fff"/><circle cx="173" cy="304" r="7" fill="#fff"/><path d="M162 304 h4" fill="none"/></g><circle cx="155" cy="305" r="2" fill="${K}"/><circle cx="173" cy="305" r="2" fill="${K}"/><path d="M148 314 q7 4 14 0 M166 314 q7 4 14 0" stroke="#9B5DE5" stroke-width="3" fill="none"/><path d="M158 324 q6 -4 12 0" stroke="${K}" stroke-width="2.5" fill="none"/><path d="M180 232 v200" stroke="${K}" stroke-width="3"/><text x="40" y="270" font-family="Black Han Sans" font-size="17" fill="#fff" stroke="${K}" stroke-width="4" paint-order="stroke">(나: 제발 좀…)</text><text x="56" y="346" font-family="Black Han Sans" font-size="15" fill="#C9B6FF" stroke="${K}" stroke-width="4" paint-order="stroke">잠 못 잔 좀비</text>`;
+    if (k >= 8) s += `<text x="138" y="244" font-family="Black Han Sans" font-size="16" fill="#fff" stroke="${K}" stroke-width="4" paint-order="stroke">끼익…</text><text x="40" y="270" font-family="Black Han Sans" font-size="17" fill="#fff" stroke="${K}" stroke-width="4" paint-order="stroke">(나: 제발 좀…)</text><text x="56" y="346" font-family="Black Han Sans" font-size="15" fill="#C9B6FF" stroke="${K}" stroke-width="4" paint-order="stroke">잠 못 잔 좀비</text>`;
     // 10번: 1503 문에 아래층 경고장
     if (k >= 10) s += `<g transform="translate(0 64) rotate(-8 270 270)"><rect x="236" y="236" width="70" height="62" fill="#FFFBEA" stroke="${K}" stroke-width="3"/><rect x="236" y="236" width="70" height="16" fill="#E23B3B"/><text x="271" y="249" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="11" fill="#fff">경고장</text><text x="271" y="268" text-anchor="middle" font-family="Jua" font-size="10">조용히 좀!!</text><text x="271" y="286" text-anchor="middle" font-family="Jua" font-size="9" fill="#888">- 아래층 -</text><circle cx="271" cy="240" r="3" fill="#E23B3B"/></g>`;
     // 15번: 디스코볼 파티 모드
@@ -987,7 +991,7 @@ class Component extends DCLogic {
     ];
     return {
       cutNum: st.ci + 1, cutTotal: cuts.length, progress: Math.round(((st.ci + 1) / cuts.length) * 100),
-      shakeCls, sceneSvg: this.bgSvg(bgKey, spin), wallSvg: this.wallSvg(wall, wallLv), frontSvg: (c.knock ? this.knockStageSvg(st.knocks, now, st.knockAt) : '') + ((c.knock || noiseOn) ? this.dustSvg(Math.max(lv, noiseOn ? 2 : 0), Math.max(st.knocks, noiseOn ? (pIdx % 2) + 1 : 0), still) : ''), fxHtml, popCls: pop,
+      shakeCls, sceneSvg: this.bgSvg(bgKey, spin), wallSvg: this.wallSvg(wall, wallLv) + (c.knock && st.knocks >= 8 ? this.peekSvg() : ''), frontSvg: (c.knock ? this.knockStageSvg(st.knocks, now, st.knockAt) : '') + ((c.knock || noiseOn) ? this.dustSvg(Math.max(lv, noiseOn ? 2 : 0), Math.max(st.knocks, noiseOn ? (pIdx % 2) + 1 : 0), still) : ''), fxHtml, popCls: pop,
       chAj: pack('aj'), chAm: pack('am'), chNa: pack('na'), chKd: pack('kd'),
       hasInset: !!ins, insetSvg: ins ? ins[1] : '', insetTag: ins ? ins[0] : '', insetTop: battle ? 92 : 14, insetW: battle ? 160 : 200, insetH: battle ? 136 : 170,
       gKnock: !!c.knock && st.started, knock: () => this.knock(), knockBob: lv >= 5 ? 'bobf' : 'bob', knockTut: false,
