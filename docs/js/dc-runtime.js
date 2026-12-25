@@ -1,7 +1,7 @@
 /* 작은 컴포넌트 런타임 (코코랑 게임즈) — 템플릿: sc-if / sc-for / {{hole}} / dc-import / onClick */
 (function () {
   'use strict';
-  var defs = {}, headDone = {};
+  var defs = {}, headDone = {}, htmlCache = new Map();
   function DCLogic(props) { this.props = props || {}; this.state = {}; }
   DCLogic.prototype.setState = function (p) {
     var next = typeof p === 'function' ? p(this.state, this.props) : p;
@@ -122,9 +122,15 @@
           // 문자열 마크업 넣기 (svg 안이면 svg 네임스페이스로)
           var hv = el.getAttribute('dc-html'); el.removeAttribute('dc-html');
           var svgNs = el.namespaceURI === 'http://www.w3.org/2000/svg';
-          var tp = document.createElement('template'); tp.innerHTML = svgNs ? '<svg xmlns="http://www.w3.org/2000/svg">' + hv + '</svg>' : hv;
-          var srcN = svgNs ? tp.content.firstChild : tp.content;
-          while (srcN && srcN.firstChild) el.appendChild(srcN.firstChild);
+          // 같은 마크업은 한 번만 해석하고 복제(매 렌더마다 innerHTML 파싱 → 느려짐 방지)
+          var ck = (svgNs ? 's|' : 'h|') + hv, frag = htmlCache.get(ck);
+          if (!frag) {
+            var tp = document.createElement('template'); tp.innerHTML = svgNs ? '<svg xmlns="http://www.w3.org/2000/svg">' + hv + '</svg>' : hv;
+            var srcN = svgNs ? tp.content.firstChild : tp.content;
+            frag = document.createDocumentFragment(); while (srcN && srcN.firstChild) frag.appendChild(srcN.firstChild);
+            htmlCache.set(ck, frag); if (htmlCache.size > 80) htmlCache.delete(htmlCache.keys().next().value);
+          }
+          el.appendChild(frag.cloneNode(true)); el.__hv = ck;
           continue;
         }
         walk(n.content || n, el, scope, k);
@@ -134,7 +140,12 @@
     morphdom(this.host, out, {
       childrenOnly: true,
       getNodeKey: function (n) { return n.getAttribute ? n.getAttribute('data-dc-child') || undefined : undefined; },
-      onBeforeElUpdated: function (from) { return !(from.hasAttribute && (from.hasAttribute('data-dc-child') || from.hasAttribute('data-ad'))); }
+      onBeforeElUpdated: function (from, to) {
+        if (from.hasAttribute && (from.hasAttribute('data-dc-child') || from.hasAttribute('data-ad'))) return false;
+        // 문자열 마크업이 그대로면 속은 비교하지 않음(겉 속성만 맞춤)
+        if (to.__hv !== undefined) { if (from.__hv === to.__hv) { for (var i = 0; i < to.attributes.length; i++) { var at = to.attributes[i]; if (from.getAttribute(at.name) !== at.value) from.setAttribute(at.name, at.value); } return false; } from.__hv = to.__hv; }
+        return true;
+      }
     });
     for (var c in this.children) if (!used[c]) { this.children[c].destroy(); delete this.children[c]; }
     kids.forEach(function (kd) {
