@@ -177,6 +177,8 @@
 
 <div class="{{shakeCls}}" style="position: relative; flex: 1; margin: 0 8px; border: 4px solid #1b1b1b; outline: 3px solid #fff; border-radius: 10px; overflow: hidden; background: #FFF8E7; min-height: 0">
 
+<div style="position: absolute; inset: 0; background: {{aptSky}}"></div>
+<div style="position: absolute; inset: 0; transform: {{aptT}}; transform-origin: 50% 1%">
 <svg aria-hidden="true" viewBox="0 0 366 700" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%"><g dc-html="{{sceneSvg}}"></g></svg>
 
 <sc-for list="{{chBro}}" as="c" hint-placeholder-count="1">
@@ -197,6 +199,7 @@
 
 <svg aria-hidden="true" viewBox="0 0 366 700" preserveAspectRatio="xMidYMid slice" style="position: absolute; inset: 0; width: 100%; height: 100%; z-index: 3; pointer-events: none"><g dc-html="{{frontSvg}}"></g></svg>
 <div style="position: absolute; inset: 0; z-index: 3; pointer-events: none" dc-html="{{fxHtml}}"></div>
+</div>
 
 <sc-if value="{{hasInset}}" hint-placeholder-val="{{ false }}">
 <div class="{{popCls}}" style="position: absolute; left: {{insetL}}; right: {{insetR}}; top: {{insetTop}}px; width: 160px; height: 135px; z-index: 3; border: 4px solid #1b1b1b; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 4px 4px 0 #1b1b1b; pointer-events: none; rotate: 2deg">
@@ -471,7 +474,7 @@ class Component extends DCLogic {
   // ---------- 컷 ----------
   cuts() {
     const C = (k, m, x, fy, w, o) => Object.assign({ k, m, x, fy, w }, o || {});
-    const LIV = [C('dad', 'frozen', -10, 514, 165), C('aj', 'crazy', 90, 500, 175, { a: 'hop' }), C('mom', 'watch', 248, 514, 140)];
+    const LIV = [C('dad', 'frozen', 2, 514, 165), C('aj', 'crazy', 90, 500, 175, { a: 'hop' }), C('mom', 'watch', 226, 514, 140)];
     const APT = [C('dad', 'calm', 40, 176, 74), C('mom', 'clean', 128, 182, 74), C('na', 'calm', 196, 182, 74), C('bro', 'wild', 96, 346, 168), C('aj', 'polite', 250, 520, 84)];
     return [
       { bg: 'apt', bgm: 'comic', ch: APT, lines: [
@@ -481,38 +484,38 @@ class Component extends DCLogic {
       { bg: 'night', bgm: 'comic', ch: [C('na', 'calm', 40, 520, 200)], lines: [
         { s: 'nar', t: '그러던 어느 날 밤 11시—', sfxs: [['bell', 1.2, .9]], beats: [[1.2, { na: 'shock' }]], fx: [['(꿀잠 3초 전)', 20, 250, 17, '#fff', -4, 0.2], ['띵동~', 226, 214, 34, '#FFD23F', 8, 1.2]] },
         { s: 'mev', t: '띵동…? 이 시간에 올 사람이 없는데.', mo: { na: 'shock' }, inset: 'guest', insetLeft: 1, fx: [['?', 216, 330, 44, '#fff', 10, 0.3]] },
-        { s: 'me', t: '누구세요?', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 246, 520, 124)], fx: [['(조심조심)', 150, 546, 15, '#fff', -3, 0.2]] },
-        { s: 'aj', t: '안녕하세요~ 아래층 502호예요.\n저희 윗집, 602호 애들이 쿵쿵거려서요…\n딸 공부에 방해가 돼서요.', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 246, 520, 124)], inset: 'daughter', insetTop: 412, insetLeft: 1, beats: [[3.6, { aj: 'bow' }]], fx: [['(교양 100%)', 160, 96, 16, '#fff', 4, 1.0]] } ] },
-      { bg: 'intercom', bgm: 'comic', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'shock', 246, 520, 124, { a: 'jit' })], lines: [
+        { s: 'me', t: '누구세요?', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], fx: [['(조심조심)', 150, 546, 15, '#fff', -3, 0.2]] },
+        { s: 'aj', t: '안녕하세요~ 아래층 502호예요.\n저희 윗집, 602호 애들이 쿵쿵거려서요…\n딸 공부에 방해가 돼서요.', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], inset: 'daughter', insetTop: 412, insetLeft: 1, beats: [[3.6, { aj: 'bow' }]], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 1.0]] } ] },
+      { bg: 'intercom', bgm: 'comic', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'shock', 232, 520, 124, { a: 'jit' })], lines: [
         { s: 'me', t: '저기… 저희는 602호가 아니라, 702호인데요?', beats: [[1.3, { bg: 'aptFlash' }], [2.3, { bg: '' }]], sfxs: [['whoosh', 1.3, .7]] },
         { s: 'aj', t: '네~ 알아요.\n그래서 말인데… 실례지만, 제가 여기서 좀 뛰어도 될까요?', beats: [[2.2, { aj: 'sparkle' }]], fx: [['두둥!!', 236, 120, 44, '#FF4F4F', -8, 2.4], ['(눈만 반짝)', 40, 290, 16, '#fff', -4, 2.6], ['(동공 지진)', 150, 500, 16, '#fff', -3, 2.8]], sfxs: [['dundun', 2.3, .9]], shakeAt: 2.4 } ] },
       { bg: 'door', bgm: 'comic', ch: [C('mom', 'welcome', 6, 520, 180), C('aj', 'polite', 206, 520, 146)], lines: [
         { s: 'mom', t: '아이고~ 들어오세요, 들어오세요!', fx: [['망설임 0초', 20, 120, 30, '#FF4F7B', -6, 0.4], ['철컥!', 250, 200, 28, '#fff', 6, 0.1], ['(고민한 시간: 0.0초)', 24, 168, 15, '#fff', -4, 1.1]], sfxs: [['latch', 0.05, .7], ['creak', 0.3, .6]] },
         { s: 'aj', t: '그럼… 실례 좀 하겠습니다.', mo: { mom: 'nod', aj: 'bow' }, beats: [[1.0, { aj: 'polite' }], [1.8, { aj: 'breath' }]], fx: [['① (꾸벅)', 160, 140, 16, '#fff', -3, 0.2], ['② (슬리퍼 가지런히 ✓)', 150, 180, 15, '#fff', 3, 0.6], ['③ (원피스 매무새 착착)', 150, 220, 15, '#fff', -3, 1.1], ['후읍—', 236, 268, 30, '#fff', 6, 1.8]], sfxs: [['tiptoe', 0.5, .5]] } ] },
-      { bg: 'living', bgm: 'shoujo', ch: [C('dad', 'calm', -10, 514, 165), C('aj', 'polite', 84, 514, 175, { a: 'walkin' }), C('mom', 'watch', 248, 514, 140)], lines: [
-        { s: 'nar', t: '그 점잖던 아주머니가… 천천히 걸어오셨어요.', fx: [['(아빠: …누구세요?)', 6, 300, 16, '#fff', -3, 0.4], ['사뿐', 210, 540, 22, '#fff', 6, 0.6], ['사뿐', 150, 548, 22, '#fff', -4, 1.6], ['?', 120, 240, 34, '#fff', 8, 1.2], ['?', 330, 280, 30, '#fff', -6, 1.6]], sfxs: [['tiptoe', 0.3, .5], ['tiptoe', 1.4, .5]] },
+      { bg: 'living', bgm: 'shoujo', ch: [C('dad', 'calm', 2, 514, 165), C('aj', 'polite', 84, 514, 175, { a: 'walkin' }), C('mom', 'watch', 226, 514, 140)], lines: [
+        { s: 'nar', t: '그 점잖던 아주머니가… 천천히 걸어오셨어요.', fx: [['(아빠: …누구세요?)', 16, 300, 16, '#fff', -3, 0.4], ['사뿐', 210, 540, 22, '#fff', 6, 0.6], ['사뿐', 150, 548, 22, '#fff', -4, 1.6], ['?', 120, 240, 34, '#fff', 8, 1.2], ['?', 330, 280, 30, '#fff', -6, 1.6]], sfxs: [['tiptoe', 0.3, .5], ['tiptoe', 1.4, .5]] },
         { s: 'nar', t: '그리고… 아빠랑 엄마 앞에서,\n신들린 것처럼 미친 듯이 뛰기 시작했어요!!!', jump: 1, jStart: 1, jumpAt: 1.0, bgm: 'tense', bgmAt: 1.0, ch: LIV, beats: [[0, { aj: 'polite' }], [1.0, { aj: 'crazy' }]], flashAt: 1.0, fx: [['쿠웅!!', 150, 150, 46, '#FF5A36', -8, 1.0]] },
-        { s: 'mev', t: '방금… 공중에서 반 바퀴 도신 거 맞지?', jump: 1, ch: [C('dad', 'frozen', -10, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'flip' }), C('mom', 'watch', 248, 514, 140)], bro: 'look', broMark: '?!' } ] },
+        { s: 'mev', t: '방금… 공중에서 반 바퀴 도신 거 맞지?', jump: 1, ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'flip' }), C('mom', 'watch', 226, 514, 140)], bro: 'look', broMark: '?!' } ] },
       { bg: 'living', bgm: 'tense', ch: LIV, lines: [
         { s: 'mev', t: '아빠는 리모컨 쥔 채로… 숨을 안 쉬고 계시고.', jump: 1, bg: 'dadZ', ch: [C('aj', 'scream', 236, 330, 110, { a: 'hop', z: 0 }), C('dad', 'hold', 20, 520, 300)], fx: [['(숨 참기 12초째…)', 20, 120, 17, '#fff', -4, 0.8]] },
         { s: 'mev', t: '가족사진 속 할아버지 표정이 바뀐 건… 기분 탓이겠지?', jump: 1, bg: 'photoZ', ch: [], beats: [[1.4, { eye: 1 }]], fx: [['(움찔)', 40, 470, 26, '#fff', -6, 1.4], ['(할아버지: 이게 뭔 일이여…)', 120, 112, 15, '#fff', 3, 2.0]] },
         { s: 'mev', t: '근데… 왜 내 속이 다 시원하냐.', jump: 1, max: 1, ch: LIV, bro: 'scared', broMark: '!!' } ] },
-      { bg: 'living', bgm: 'tense', ch: [C('dad', 'relief', -10, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'freeze' }), C('mom', 'call', 248, 514, 140)], lines: [
-        { s: 'mom', t: '저기… 아주머니!', bgm: '', drops: 1, fx: [['뚝.', 40, 130, 44, '#fff', 0, 0.2], ['(땀방울까지 일시정지)', 150, 190, 15, '#fff', 3, 0.6]], sfxs: [['scratch', 0, .8]] },
-        { s: 'mev', t: '그래, 엄마… 이제 말려야지.', bgm: '', drops: 1, ch: [C('dad', 'relief', -10, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'freeze' }), C('mom', 'watch', 248, 514, 140, { a: 'approach' })], fx: [['째깍…', 160, 170, 22, '#fff', -4, 0.4], ['째깍…', 170, 206, 22, '#fff', 4, 1.4], ['(아빠: 드디어…!)', 6, 300, 16, '#fff', -3, 0.8]], sfxs: [['tick', 0.3, .5], ['tick', 1.3, .5]] },
+      { bg: 'living', bgm: 'tense', ch: [C('dad', 'relief', 2, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'freeze' }), C('mom', 'call', 226, 514, 140)], lines: [
+        { s: 'mom', t: '저기… 아주머니!', bgm: '', drops: 1, gap: 1100, fx: [['뚝.', 40, 130, 44, '#fff', 0, 0.2], ['(땀방울까지 일시정지)', 150, 190, 15, '#fff', 3, 0.6]], sfxs: [['scratch', 0, .8]] },
+        { s: 'mev', t: '그래, 엄마… 이제 말려야지.', bgm: '', drops: 1, ch: [C('dad', 'relief', 2, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'freeze' }), C('mom', 'watch', 226, 514, 140, { a: 'approach' })], fx: [['째깍…', 160, 170, 22, '#fff', -4, 0.4], ['째깍…', 170, 206, 22, '#fff', 4, 1.4], ['(아빠: 드디어…!)', 16, 300, 16, '#fff', -3, 0.8]], sfxs: [['tick', 0.3, .5], ['tick', 1.3, .5]] },
         { s: 'mom', t: '이것도 좀… 써 보세요.', bg: 'rays', ch: [C('aj', 'sparkle', 4, 520, 175), C('mom', 'offer', 196, 520, 170, { f: 1 })], flashAt: 0.1, flashCol: '#FFF7C2', fx: [['✨ 전설의 마대자루 ✨', 34, 120, 30, '#FF4F7B', -4, 0.6], ['(두 손으로 공손히)', 120, 172, 16, '#fff', 3, 1.2]], sfxs: [['sparkle', 0.1, .8], ['pow', 0.15, .7]] },
         { s: 'mev', t: '엄마?!?!', bg: 'pinkZ', ch: [C('na', 'shock', 20, 520, 250, { a: 'jit' }), C('dad', 'turn', 240, 520, 130)], fx: [['!!!', 270, 140, 56, '#FF4F4F', 10, 0], ['(아빠 고개 홱)', 236, 330, 15, '#fff', 4, 0.3]], shakeAt: 0 } ] },
-      { bg: 'living', bgm: 'tense', ch: [C('dad', 'frozen', -10, 514, 165), C('aj', 'mopUp', 100, 514, 180), C('mom', 'proud', 248, 514, 140)], lines: [
+      { bg: 'living', bgm: 'tense', ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'mopUp', 100, 514, 180), C('mom', 'proud', 226, 514, 140)], lines: [
         { s: 'nar', t: '바닥을 부숴 버릴 듯한 기세로…\n5분 동안, 아랫집에 메시지를 전하셨어요.', mop: 1, mStart: 1 },
         { s: 'mev', t: '쾅! 할 때마다… 우리 집 바닥이 울고 있어.', mop: 1, bro: 'scared', broMark: '덜덜' } ] },
       { bg: 'living', bgm: 'tense', ch: [C('aj', 'mopUp', 0, 480, 140, { z: 0 }), C('mom', 'manic', 130, 520, 230, { a: 'bobf' })], lines: [
         { s: 'mom', t: '하나! 둘! 더 세게요!', mop: 1, beats: [[0.6, { mom: 'groove' }], [1.3, { mom: 'manic' }]], fx: [['하나!', 160, 130, 34, '#FF4F7B', -6, 0.1], ['둘!!', 260, 170, 38, '#FF4F7B', 6, 0.7], ['(엄마 텐션 MAX)', 20, 200, 16, '#fff', -4, 1.2]], sfxs: [['clap', 0.1, .6], ['clap', 0.7, .6]] },
         { s: 'mev', t: '엄마까지… 눈이 돌았어.', mop: 1, ch: [C('aj', 'zen', 48, 520, 270)], bg: 'zenZ', fx: [['(해탈)', 30, 140, 26, '#C99A00', -4, 0.6], ['(5분 명상 코스)', 220, 150, 16, '#fff', 4, 1.2]] },
-        { s: 'mev', t: '602호 애들아… 오늘은 일찍 자자.', mop: 1, mEnd: 1, ch: [C('dad', 'frozen', -10, 514, 165), C('aj', 'mopUp', 100, 514, 180), C('mom', 'groove', 248, 514, 140, { a: 'bobf' })], bro: 'blanket', broMark: '' } ] },
-      { bg: 'living', bgm: 'comic', ch: [C('dad', 'frozen', -10, 514, 165), C('aj', 'after', 110, 514, 165), C('mom', 'proud', 248, 514, 140)], lines: [
-        { s: 'aj', t: '고맙습니다~ 안녕히 계세요.', beats: [[1.4, { aj: 'bow' }]], fx: [['(산발 머리 쓱쓱)', 130, 236, 15, '#fff', -4, 0.1], ['(마대자루 두 손 반납)', 196, 300, 15, '#fff', 3, 0.7], ['(90도 인사)', 130, 548, 16, '#fff', -3, 1.4]] },
+        { s: 'mev', t: '602호 애들아… 오늘은 일찍 자자.', mop: 1, mEnd: 1, ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'mopUp', 100, 514, 180), C('mom', 'groove', 226, 514, 140, { a: 'bobf' })], bro: 'blanket', broMark: '' } ] },
+      { bg: 'living', bgm: 'comic', ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'after', 110, 514, 165), C('mom', 'proud', 226, 514, 140)], lines: [
+        { s: 'aj', t: '아이고, 고맙습니다~\n그럼 안녕히 계세요.', beats: [[1.4, { aj: 'bow' }]], fx: [['(산발 머리 쓱쓱)', 130, 236, 15, '#fff', -4, 0.1], ['(마대자루 두 손 반납)', 196, 300, 15, '#fff', 3, 0.7], ['(90도 인사)', 130, 548, 16, '#fff', -3, 1.4]] },
         { s: 'mev', t: '숨을 몰아쉬며… 아빠가 한마디 하셨다.', wait: 700, bgm: '', ch: [C('dad', 'exhale', 20, 520, 300)], bg: 'dadZ', fx: [['탁!', 270, 120, 46, '#fff', 8, -0.7]], sfxs: [['slam', -0.7, .9], ['tick', 0.4, .4], ['tick', 1.4, .4]] },
-        { s: 'dad', t: '…저 여자는, 미친 여자야.', bgm: '', ch: [C('dad', 'turn', 20, 520, 300)], beats: [[0.9, { dad: 'deadpan' }]], bg: 'dadZ', gap: 1500 } ] },
+        { s: 'dad', t: '…저 여자는, 미친 여자야.', bgm: '', ch: [C('dad', 'turn', 20, 520, 300)], beats: [[0.9, { dad: 'deadpan' }]], bg: 'dadZ', gap: 1500, fx: [['(우리 집 가훈 등극)', 24, 130, 18, '#fff', -4, 2.2], ['— 702호 아빠, 2026', 170, 172, 15, '#fff', 3, 2.6]] } ] },
       { bg: 'aptNight', bgm: 'finale', ch: [C('bro', 'blanket', 96, 346, 168)], lines: [
         { s: 'nar', t: '그날 밤, 602호는… 쥐 죽은 듯 조용했대요.', fx: [['조용…', 260, 250, 26, '#fff', 6, 0.8], ['덜덜', 60, 300, 22, '#8FD3FF', -6, 1.2], ['(고3 딸: 집중 100%)', 150, 500, 15, '#fff', -3, 1.8]] },
         { s: 'sys', t: '', cm: 1, noBox: 1, hold: 8500 },
@@ -763,7 +766,7 @@ class Component extends DCLogic {
       const fs = last.big ? 44 : 34;
       if (bgKey === 'living' || bgKey === 'dadZ' || bgKey === 'photoZ' || bgKey === 'zenZ') {
         const zoomBg = bgKey !== 'living';
-        fxHtml += `<span class="sfx ${A}" style="position:absolute;left:${Math.round(bgKey === 'dadZ' ? 6 + R() * 60 : 10 + R() * 240)}px;top:${Math.round(bgKey === 'dadZ' ? 214 + R() * 30 : bgKey === 'photoZ' ? 420 + R() * 40 : bgKey === 'zenZ' ? 496 + R() * 20 : 470 + R() * 40)}px;font-size:${fs}px;color:${mop ? '#FF5A36' : '#FFD23F'};rotate:${Math.round(R() * 24 - 12)}deg">${W[thN % 4]}</span>`;
+        fxHtml += `<span class="sfx ${A}" style="position:absolute;left:${Math.round(bgKey === 'dadZ' ? 6 + R() * 60 : bgKey === 'photoZ' ? 190 + R() * 90 : 10 + R() * 240)}px;top:${Math.round(bgKey === 'dadZ' ? 214 + R() * 30 : bgKey === 'photoZ' ? 420 + R() * 40 : bgKey === 'zenZ' ? 496 + R() * 20 : 470 + R() * 40)}px;font-size:${fs}px;color:${mop ? '#FF5A36' : '#FFD23F'};rotate:${Math.round(R() * 24 - 12)}deg">${W[thN % 4]}</span>`;
         if (bgKey === 'living') fxHtml += `<span class="ring" style="position:absolute;left:${mop ? 80 : 92}px;top:512px;width:200px;height:40px;border-radius:50%;border:6px solid rgba(255,255,255,.85);pointer-events:none"></span>`;
       }
       const big = last.big || afterMax || mop;
@@ -790,7 +793,7 @@ class Component extends DCLogic {
     const ins = l.inset ? this.inset(l.inset) : null;
     // 큰 글씨 연출
     let big = null;
-    if (maxOn) big = { t: '광기 MAX!!', s: 64, c: '#FF4F1A', f: '#FFF7C2' };
+    if (maxOn) big = { t: '광기\nMAX!!', s: 62, c: '#FF4F1A', f: '#FFF7C2' };
     if (l.flashAt != null && el >= l.flashAt && el < l.flashAt + 0.9 && !still) big = big || { t: '', s: 10, c: '#fff', f: l.flashCol || '#fff' };
     if (st.dingAt && now - st.dingAt < 1400) big = { t: '땡!!', s: 110, c: '#FFD23F', f: '#fff' };
     const SPK = { nar: ['나레이션', '#FFD23F', '#1b1b1b'], me: ['나', '#FF8FAB', '#1b1b1b'], mev: ['나 (속마음) 🔁', '#9B5DE5', '#fff'], aj: ['502호 아주머니', '#3BB58A', '#fff'], mom: ['엄마', '#FF9EC0', '#1b1b1b'], dad: ['아빠', '#3E7BD6', '#fff'], sys: ['', '#888', '#fff'] };
@@ -820,8 +823,9 @@ class Component extends DCLogic {
     return {
       cutNum: st.ci + 1, cutTotal: cuts.length, progress: Math.round(((st.ci + 1) / cuts.length) * 100),
       shakeCls, sceneSvg, frontSvg, fxHtml, popCls: pop,
+      aptT: ['apt', 'aptFlash', 'aptNight'].includes(bgKey) ? 'scale(.88)' : 'none', aptSky: ['apt', 'aptFlash', 'aptNight'].includes(bgKey) ? '#1E2440' : 'transparent',
       chAj: pack('aj'), chMom: pack('mom'), chDad: pack('dad'), chNa: pack('na'), chBro: pack('bro'),
-      hasBro: !!l.bro, broM: l.bro || 'look', broSvg: l.bro ? this.broInset(l.bro) : '', broTop: 92, broPop: pop, broBg: l.bro === 'blanket' ? '#2A3150' : '#E7F0FF',
+      hasBro: !!l.bro && !big, broM: l.bro || 'look', broSvg: l.bro ? this.broInset(l.bro) : '', broTop: 92, broPop: pop, broBg: l.bro === 'blanket' ? '#2A3150' : '#E7F0FF',
       broCls: recent && tAge < 300 && l.bro !== 'blanket' ? 'shBigA' : '', broMark: l.broMark || '', broMarkCol: l.bro === 'scared' ? '#8FD3FF' : '#FF4F4F',
       capOn: !!capOn, capTxt: st.cap || '',
       hasInset: !!ins, insetSvg: ins ? ins[1] : '', insetTag: ins ? ins[0] : '', insetTop: l.insetTop || 92, insetL: l.insetLeft ? '12px' : 'auto', insetR: l.insetLeft ? 'auto' : '8px',
