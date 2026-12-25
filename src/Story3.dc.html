@@ -328,9 +328,92 @@ class Component extends DCLogic {
         : `<path d="M${cx - 8} ${cy - 1} q3 -3 6 0 M${cx + 2} ${cy - 1} q3 -3 6 0" fill="none" stroke="${K}" stroke-width="2"/><path d="M${cx - 5} ${cy + 7} q5 4 10 0" fill="none" stroke="${K}" stroke-width="2"/>`)
       + (glasses ? `<path d="M${cx - 11} ${cy - 2} h8 M${cx + 3} ${cy - 2} h8" stroke="${K}" stroke-width="1.5"/>` : '');
     return `<g class="${cls || ''}" transform="translate(${x} ${y}) scale(${s.toFixed(3)})"><path d="M50 -14 L28 4 M50 -14 L72 4" stroke="${K}" stroke-width="2" fill="none"/><circle cx="50" cy="-14" r="3" fill="${K}"/><rect x="0" y="0" width="100" height="78" rx="4" fill="#B5793F" stroke="${K}" stroke-width="3.5"/><rect x="8" y="8" width="84" height="62" fill="#E9F2E1" stroke="${K}" stroke-width="2"/>`
-      + `<path d="M8 70 q20 -26 42 -24 q22 -2 42 24z" fill="#7C8C9E" stroke="${K}" stroke-width="2"/>`
+      + `<path d="M8 70 q4 -20 26 -22 q14 2 16 22z" fill="#2F3E63" stroke="${K}" stroke-width="2"/><path d="M50 70 q2 -20 16 -21 q22 1 26 21z" fill="#86CDB0" stroke="${K}" stroke-width="2"/>`
       + face(34, 36, `<path d="M20 30 q14 -18 28 0" fill="#ddd" stroke="${K}" stroke-width="2"/>`, 1) + face(66, 37, `<path d="M51 34 q0 -20 15 -20 q15 0 15 20 q-6 -10 -15 -10 q-9 0 -15 10z" fill="#9A9A9A" stroke="${K}" stroke-width="2"/>`, 0)
       + `<text x="50" y="-20" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="9" fill="${K}" opacity="0">.</text></g>`;
+  }
+  // 가족사진 클로즈업(회갑 기념 사진): eye=1이면 경악
+  portrait(eye) {
+    const K = '#1b1b1b', SK = '#FFE0C2', SKD = '#E9B996';
+    const f = (n) => n.toFixed(1);
+    // 할아버지 (cx 104, cy 104)
+    const gx = 104, gy = 104;
+    let gp = `<path d="M40 200 Q44 152 ${gx} 145 Q164 152 168 200Z" fill="#2F3E63" stroke="${K}" stroke-width="2.5"/>`
+      + `<path d="M${gx - 30} 158 Q${gx - 22} 180 ${gx - 26} 200 M${gx + 30} 158 Q${gx + 22} 180 ${gx + 26} 200" stroke="#1F2A45" stroke-width="2.5" fill="none"/>`
+      + `<path d="M${gx - 20} 146 L${gx} 184 L${gx + 20} 146 L${gx + 12} 146 L${gx} 170 L${gx - 12} 146Z" fill="#F8F6EE" stroke="${K}" stroke-width="1.8"/>`
+      + `<rect x="${gx - 10}" y="128" width="20" height="20" fill="${SKD}" stroke="${K}" stroke-width="2"/>`
+      + `<ellipse cx="${gx - 31}" cy="${gy + 3}" rx="6.5" ry="10" fill="${SK}" stroke="${K}" stroke-width="2"/><ellipse cx="${gx + 31}" cy="${gy + 3}" rx="6.5" ry="10" fill="${SK}" stroke="${K}" stroke-width="2"/>`
+      + `<path d="M${gx - 32} ${gy + 1} q2 -3 4 0 M${gx + 28} ${gy + 1} q2 -3 4 0" stroke="${SKD}" stroke-width="1.5" fill="none"/>`
+      + `<ellipse cx="${gx}" cy="${gy}" rx="29" ry="34" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`
+      + `<ellipse cx="${gx - 9}" cy="${gy - 25}" rx="9" ry="4" fill="#fff" opacity=".7" transform="rotate(-15 ${gx - 9} ${gy - 25})"/>`
+      + `<path d="M${gx - 30} ${gy - 8} q-4 10 1 18 q2 -6 5 -8 q-3 -6 -1 -12z M${gx + 30} ${gy - 8} q4 10 -1 18 q-2 -6 -5 -8 q3 -6 1 -12z" fill="#E4E4E4" stroke="${K}" stroke-width="1.6"/>`
+      + `<path d="M${gx - 13} ${gy - 22} q13 ${eye ? -6 : -4} 26 0 M${gx - 10} ${gy - 17} q10 ${eye ? -5 : -3} 20 0${eye ? ` M${gx - 14} ${gy - 27} q14 -6 28 0` : ''}" stroke="${SKD}" stroke-width="1.8" fill="none"/>`;
+    if (!eye) {
+      gp += `<path d="M${gx - 21} ${gy - 8} q8 -5 15 -1 M${gx + 6} ${gy - 9} q8 -4 15 1" stroke="#9A9A9A" stroke-width="4.5" stroke-linecap="round" fill="none"/>`
+        + `<path d="M${gx - 18} ${gy + 2} q5 -4 10 0 M${gx + 8} ${gy + 2} q5 -4 10 0" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+        + `<path d="M${gx - 22} ${gy + 1} l-4 -2 M${gx - 22} ${gy + 4} l-4 1 M${gx + 22} ${gy + 1} l4 -2 M${gx + 22} ${gy + 4} l4 1" stroke="${SKD}" stroke-width="1.4"/>`
+        + `<circle cx="${gx - 12}" cy="${gy + 1}" r="10" fill="none" stroke="#6B4A2A" stroke-width="2.2"/><circle cx="${gx + 12}" cy="${gy + 1}" r="10" fill="none" stroke="#6B4A2A" stroke-width="2.2"/><path d="M${gx - 2} ${gy} q2 -2 4 0 M${gx - 22} ${gy - 1} l-7 -3 M${gx + 22} ${gy - 1} l7 -3" stroke="#6B4A2A" stroke-width="2" fill="none"/>`
+        + `<path d="M${gx - 2} ${gy + 6} q-4 8 0 10 q3 1 5 -1" stroke="${K}" stroke-width="1.8" fill="none"/>`
+        + `<path d="M${gx - 12} ${gy + 18} q6 -5 12 -1 q6 -4 12 1 q-6 4 -12 1 q-6 3 -12 -1z" fill="#F2F2F2" stroke="${K}" stroke-width="1.5"/>`
+        + `<path d="M${gx - 8} ${gy + 24} q8 5 16 0" stroke="${K}" stroke-width="2" fill="none"/>`
+        + `<path d="M${gx - 17} ${gy + 10} q-3 8 1 14 M${gx + 17} ${gy + 10} q3 8 -1 14" stroke="${SKD}" stroke-width="1.6" fill="none"/>`
+        + `<ellipse cx="${gx - 19}" cy="${gy + 14}" rx="5" ry="3" fill="#FFB3A7" opacity=".6"/><ellipse cx="${gx + 19}" cy="${gy + 14}" rx="5" ry="3" fill="#FFB3A7" opacity=".6"/>`;
+    } else {
+      gp += `<path d="M${gx - 22} ${gy - 15} q8 -9 16 -6 M${gx + 6} ${gy - 21} q9 -4 16 4" stroke="#9A9A9A" stroke-width="4.5" stroke-linecap="round" fill="none"/>`
+        + `<g transform="rotate(9 ${gx} ${gy})"><circle cx="${gx - 12}" cy="${gy}" r="9" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="${gx + 12}" cy="${gy}" r="9" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="${gx - 12}" cy="${gy}" r="2.4" fill="${K}"/><circle cx="${gx + 12}" cy="${gy}" r="2.4" fill="${K}"/>`
+        + `<circle cx="${gx - 12}" cy="${gy}" r="11.5" fill="none" stroke="#6B4A2A" stroke-width="2.2"/><circle cx="${gx + 12}" cy="${gy}" r="11.5" fill="none" stroke="#6B4A2A" stroke-width="2.2"/><path d="M${gx - 1} ${gy - 1} q1 -2 2 0 M${gx - 23} ${gy - 2} l-7 -3 M${gx + 23} ${gy - 2} l7 -3" stroke="#6B4A2A" stroke-width="2" fill="none"/></g>`
+        + `<path d="M${gx - 2} ${gy + 9} q-4 7 0 9 q3 1 5 -1" stroke="${K}" stroke-width="1.8" fill="none"/>`
+        + `<path d="M${gx - 13} ${gy + 19} q6 -4 13 -1 q7 -3 13 1" fill="none" stroke="#E0E0E0" stroke-width="3.5" stroke-linecap="round"/>`
+        + `<path d="M${gx - 11} ${gy + 22} q11 -3 22 0 q2 18 -11 20 q-13 -2 -11 -20z" fill="#5A1A1A" stroke="${K}" stroke-width="2"/><path d="M${gx - 9} ${gy + 23} h18 v3 h-18z" fill="#fff"/><path d="M${gx - 6} ${gy + 37} q6 -6 12 0 q-6 4 -12 0z" fill="#E86A6A"/>`
+        + `<path d="M${gx + 30} ${gy - 30} q6 9 0 13 q-6 -4 0 -13z M${gx - 34} ${gy - 18} q5 7 0 10 q-5 -3 0 -10z" fill="#8FD3FF" stroke="${K}" stroke-width="1.4"/>`
+        + `<path d="M${gx - 42} ${gy - 34} l-8 -8 M${gx} ${gy - 44} v-10 M${gx + 40} ${gy - 36} l8 -8" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>`;
+    }
+    // 할머니 (cx 194, cy 108)
+    const hx = 194, hy = 108, up = eye ? -5 : 0;
+    let gm = `<path d="M136 200 Q140 154 ${hx} 148 Q248 154 252 200Z" fill="#86CDB0" stroke="${K}" stroke-width="2.5"/>`
+      + `<path d="M150 200 Q154 172 160 162 M238 200 Q234 172 228 162" stroke="#5FAE8E" stroke-width="2.5" fill="none"/>`
+      + `<path d="M${hx - 16} 150 L${hx + 10} 184 L${hx + 18} 178 L${hx - 6} 150Z" fill="#F8F6EE" stroke="${K}" stroke-width="1.8"/><path d="M${hx + 16} 150 L${hx - 2} 176 L${hx + 4} 180 L${hx + 22} 152Z" fill="#F8F6EE" stroke="${K}" stroke-width="1.8"/>`
+      + `<path d="M${hx + 8} 182 q-14 -6 -12 4 q2 8 12 -4z M${hx + 8} 182 q14 -8 14 2 q-2 8 -14 -2z" fill="#C2457A" stroke="${K}" stroke-width="1.6"/><path d="M${hx + 6} 184 q-6 10 -4 18 M${hx + 10} 184 q2 10 8 16" stroke="#C2457A" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M${hx + 6} 184 q-6 10 -4 18 M${hx + 10} 184 q2 10 8 16" stroke="${K}" stroke-width="1" fill="none" opacity=".5"/>`
+      + `<rect x="${hx - 9}" y="132" width="18" height="18" fill="${SKD}" stroke="${K}" stroke-width="2"/>`
+      + `<path d="M${hx - 11} 148 q11 8 22 0" stroke="#fff" stroke-width="3" fill="none"/>${[-9, -3, 3, 9].map(d => `<circle cx="${hx + d}" cy="${150 + Math.abs(d) * -0.2 + 4}" r="2.4" fill="#fff" stroke="${K}" stroke-width="1"/>`).join('')}`;
+    const bumps = [[-30, -6], [-28, -20], [-18, -31], [-5, -37], [9, -36], [21, -30], [29, -19], [31, -5]];
+    gm += `<ellipse cx="${hx}" cy="${hy - 10 + up}" rx="33" ry="30" fill="#C9C9C9" stroke="${K}" stroke-width="2"/>` + bumps.map(([dx, dy]) => `<circle cx="${hx + dx}" cy="${hy + dy + up * (dy < -20 ? 2 : 1)}" r="10" fill="#CFCFCF" stroke="${K}" stroke-width="1.8"/><path d="M${hx + dx - 4} ${hy + dy + up - 1} q4 -4 8 0" stroke="#A8A8A8" stroke-width="1.5" fill="none"/>`).join('')
+      + `<ellipse cx="${hx - 27}" cy="${hy + 4}" rx="5.5" ry="8" fill="${SK}" stroke="${K}" stroke-width="2"/><ellipse cx="${hx + 27}" cy="${hy + 4}" rx="5.5" ry="8" fill="${SK}" stroke="${K}" stroke-width="2"/>`
+      + `<circle cx="${hx - 28}" cy="${hy + 14}" r="3.4" fill="#fff" stroke="${K}" stroke-width="1.3"/><circle cx="${hx + 28}" cy="${hy + 14}" r="3.4" fill="#fff" stroke="${K}" stroke-width="1.3"/>`
+      + `<ellipse cx="${hx}" cy="${hy + 4}" rx="26" ry="29" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`
+      + `<path d="M${hx - 24} ${hy - 10} q8 -14 22 -12 q-4 6 -2 10 q10 -10 26 0 q-4 -16 -22 -18 q-18 0 -24 20z" fill="#CFCFCF" stroke="${K}" stroke-width="1.8"/>`;
+    if (!eye) {
+      gm += `<path d="M${hx - 17} ${hy - 1} q6 -3 11 0 M${hx + 6} ${hy - 1} q6 -3 11 0" stroke="#7A6A5A" stroke-width="2" fill="none"/>`
+        + `<path d="M${hx - 16} ${hy + 5} q5 -4 10 0 M${hx + 6} ${hy + 5} q5 -4 10 0" stroke="${K}" stroke-width="2.2" fill="none" stroke-linecap="round"/>`
+        + `<path d="M${hx - 19} ${hy + 4} l-3 -2 M${hx + 19} ${hy + 4} l3 -2" stroke="${SKD}" stroke-width="1.3"/>`
+        + `<path d="M${hx - 1} ${hy + 9} q-3 6 1 8" stroke="${K}" stroke-width="1.6" fill="none"/>`
+        + `<ellipse cx="${hx - 15}" cy="${hy + 16}" rx="6" ry="3.6" fill="#FF9FB0" opacity=".75"/><ellipse cx="${hx + 15}" cy="${hy + 16}" rx="6" ry="3.6" fill="#FF9FB0" opacity=".75"/>`
+        + `<path d="M${hx - 8} ${hy + 20} q8 7 16 0 q-8 3 -16 0z" fill="#D6455E" stroke="${K}" stroke-width="1.6"/>`
+        + `<path d="M${hx - 13} ${hy + 15} q-2 6 2 10 M${hx + 13} ${hy + 15} q2 6 -2 10" stroke="${SKD}" stroke-width="1.4" fill="none"/>`;
+    } else {
+      gm += `<path d="M${hx - 17} ${hy - 9} q6 -6 11 -2 M${hx + 6} ${hy - 11} q6 -3 11 3" stroke="#7A6A5A" stroke-width="2" fill="none"/>`
+        + `<ellipse cx="${hx - 10}" cy="${hy + 2}" rx="7" ry="8.5" fill="#fff" stroke="${K}" stroke-width="2"/><ellipse cx="${hx + 10}" cy="${hy + 2}" rx="7" ry="8.5" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="${hx - 10}" cy="${hy + 3}" r="2.2" fill="${K}"/><circle cx="${hx + 10}" cy="${hy + 3}" r="2.2" fill="${K}"/>`
+        + `<path d="M${hx - 1} ${hy + 11} q-3 5 1 7" stroke="${K}" stroke-width="1.6" fill="none"/>`
+        + `<ellipse cx="${hx}" cy="${hy + 25}" rx="6" ry="8" fill="#5A1A1A" stroke="#D6455E" stroke-width="2.5"/>`
+        // 두 손으로 볼 감싸기
+        + [-1, 1].map(sd => `<g transform="translate(${hx + sd * 22} ${hy + 14}) rotate(${sd * -12})"><path d="M-7 18 q-2 -16 0 -26 q2 -4 4 0 l1 -6 q2 -4 4 0 l1 -3 q2 -4 4 0 l0 5 q3 -3 4 1 q1 12 -4 29z" transform="scale(${sd} 1)" fill="${SK}" stroke="${K}" stroke-width="1.8"/></g>`).join('')
+        + `<path d="M${hx + 30} ${hy - 22} q6 9 0 13 q-6 -4 0 -13z" fill="#8FD3FF" stroke="${K}" stroke-width="1.4"/>`
+        + `<path d="M${hx - 38} ${hy - 40} l-8 -8 M${hx + 4} ${hy - 50} v-10 M${hx + 42} ${hy - 38} l8 -8" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>`;
+    }
+    // 사진 배경 + 인물 + 유리 반사
+    const photo = `<defs><radialGradient id="s3pg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#C9D8E2"/><stop offset=".7" stop-color="#8AA2B5"/><stop offset="1" stop-color="#5D7487"/></radialGradient><clipPath id="s3pc"><rect x="36" y="36" width="228" height="164"/></clipPath></defs>`
+      + `<rect x="36" y="36" width="228" height="164" fill="url(#s3pg)"/><g clip-path="url(#s3pc)">${gp}${gm}`
+      + `<path d="M36 36 L96 36 L36 120Z" fill="#fff" opacity=".28"/><path d="M220 36 L246 36 L130 200 L104 200Z" fill="#fff" opacity=".18"/><path d="M252 36 L262 36 L148 200 L138 200Z" fill="#fff" opacity=".14"/>`
+      + (eye ? `<path d="M226 40 l-14 22 l10 6 l-18 26 M212 62 l-20 4" stroke="#fff" stroke-width="2" fill="none" opacity=".9"/>` : '') + `</g><rect x="36" y="36" width="228" height="164" fill="none" stroke="${K}" stroke-width="2"/>`;
+    const corner = (x, y, sx, sy) => `<g transform="translate(${x} ${y}) scale(${sx} ${sy})"><path d="M2 22 q0 -20 20 -20 q-4 6 -12 8 q-6 4 -8 12z" fill="#E8C25A" stroke="${K}" stroke-width="1.8"/><circle cx="9" cy="9" r="3" fill="#FFF1B0" stroke="${K}" stroke-width="1.2"/></g>`;
+    return `<rect x="6" y="8" width="300" height="240" rx="6" fill="#000" opacity=".16"/>`
+      + `<rect x="0" y="0" width="300" height="240" rx="6" fill="#8B5A2B" stroke="${K}" stroke-width="4"/><rect x="8" y="8" width="284" height="224" rx="3" fill="#B97A3E" stroke="${K}" stroke-width="2"/>`
+      + `<path d="M8 8 L24 24 M292 8 L276 24 M8 232 L24 216 M292 232 L276 216" stroke="${K}" stroke-width="1.6"/>`
+      + `<path d="M12 12 H288" stroke="#D9A066" stroke-width="2.5"/><path d="M12 228 H288" stroke="#6E4520" stroke-width="2.5"/>`
+      + `<rect x="24" y="24" width="252" height="192" fill="#F4ECD8" stroke="${K}" stroke-width="2"/>`
+      + corner(10, 10, 1, 1) + corner(290, 10, -1, 1) + corner(10, 230, 1, -1) + corner(290, 230, -1, -1)
+      + photo
+      + `<rect x="118" y="203" width="64" height="10" rx="2" fill="#E8C25A" stroke="${K}" stroke-width="1.5"/><path d="M126 208 h48" stroke="#A9842A" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   }
   clock(x, y, r, fallen) {
     const K = '#1b1b1b';
@@ -393,7 +476,12 @@ class Component extends DCLogic {
       return s;
     }
     if (k === 'photoZ') {
-      return `<rect width="366" height="700" fill="#FFF1D6"/><g stroke="#F3E0BC" stroke-width="16">${[20, 120, 220, 320].map(x => `<path d="M${x} 0 V700"/>`).join('')}</g><g transform="rotate(${(o.tilt || 0).toFixed(1)} 183 120)">${this.photo(43, 150, 280, o.eye)}</g>`;
+      const K = '#1b1b1b';
+      const dam = []; for (let y = 30; y < 560; y += 70) for (let x = 70; x < 366; x += 100) dam.push(`<path d="M${x + (y / 70 % 2) * 50} ${y} l6 9 l-6 9 l-6 -9z" fill="#F0D9AE"/>`);
+      return `<rect width="366" height="700" fill="#FFF1D6"/><g stroke="#F6E6C6" stroke-width="16">${[20, 120, 220, 320].map(x => `<path d="M${x} 0 V560"/>`).join('')}</g>${dam.join('')}`
+        + `<rect y="560" width="366" height="140" fill="#C9A274"/><rect y="552" width="366" height="12" fill="#A97E4E" stroke="${K}" stroke-width="3"/>${[40, 160, 280].map(x => `<rect x="${x}" y="584" width="90" height="96" rx="4" fill="none" stroke="#A97E4E" stroke-width="4"/>`).join('')}`
+        + `<circle cx="183" cy="96" r="5" fill="#777" stroke="${K}" stroke-width="2"/>`
+        + `<g transform="rotate(${(o.tilt || 0).toFixed(1)} 183 96)"><path d="M183 96 L103 152 M183 96 L263 152" stroke="${K}" stroke-width="2.5" fill="none"/><g transform="translate(33 150)">${this.portrait(o.eye)}</g></g>`;
     }
     if (k === 'dadZ') return `<rect width="366" height="700" fill="#FFF1D6"/><g stroke="#F3E0BC" stroke-width="12">${[30, 120, 210, 300].map(x => `<path d="M${x} 0 V700"/>`).join('')}</g><path d="M-20 700 V380 q0 -24 24 -24 h360 q24 0 24 24 V700z" fill="#8E7CC3" stroke="${K}" stroke-width="5"/>`;
     if (k === 'rays') return this.rays('#FFE680', '#FFF6C4', 183, 300, 18);
