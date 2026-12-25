@@ -78,7 +78,7 @@
     if ('zoom' in scaler.style) { scaler.style.transform = ''; scaler.style.zoom = k; scaler.style.left = ((w - 390 * k) / 2 / k) + 'px'; scaler.style.top = ((h - 844 * k) / 2 / k) + 'px'; }
     else scaler.style.transform = 'translate(' + ((w - 390 * k) / 2) + 'px,' + ((h - 844 * k) / 2) + 'px) scale(' + k + ')';
   }
-  var STORIES = { '1': ['Story', '화장실에서 받은 고백(?)'], '2': ['Story2', '층간소음 맘충을 이긴 아저씨의 말빨'] }, curId = null;
+  var STORIES = { '1': ['Story', '화장실에서 받은 고백(?)'], '2': ['Story2', '층간소음 맘충을 이긴 아저씨의 말빨'], '3': ['Story3', '밤 11시, 우리 집에 뛰러 온 아랫집 아줌마'] }, curId = null;
   function route() {
     var m = /^#watch\/(\d+)/.exec(location.hash), sid = m && STORIES[m[1]] ? m[1] : null;
     if (inst && curId !== sid) { inst.destroy(); inst = null; host.innerHTML = ''; }
