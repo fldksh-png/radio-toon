@@ -657,11 +657,11 @@ class Component extends DCLogic {
       { bg: 'night', bgm: 'comic', ch: [C('na', 'calm', 40, 520, 200)], lines: [
         { s: 'nar', t: '그러던 어느 날 밤 11시—', sfxs: [['bell', 1.2, .9]], beats: [[1.2, { na: 'shock' }]], fx: [['(꿀잠 3초 전)', 20, 250, 17, '#fff', -4, 0.2], ['띵동~', 226, 214, 34, '#FFD23F', 8, 1.2]] },
         { s: 'mev', t: '띵동…? 이 시간에 올 사람이 없는데.', mo: { na: 'shock' }, inset: 'guest', insetLeft: 1, fx: [['?', 216, 330, 44, '#fff', 10, 0.3]] },
-        { s: 'me', t: '누구세요?', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], fx: [['(조심조심)', 150, 480, 15, '#fff', -3, 0.2]] },
-        { s: 'aj', t: '안녕하세요~ 아래층 502호예요.', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 1.0]] },
-        { s: 'aj', t: '저희 윗집, 602호 애들이\n쿵쿵거려서요…', add: 1, v: '7b', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], beats: [[1.4, { aj: 'bow' }]], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0], ['쿵쿵…', 40, 440, 26, '#FF5A36', -6, 1.2]] },
-        { s: 'aj', t: '딸 공부에 방해가 돼서요.', add: 1, v: '7c', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], mo: { aj: 'bow' }, inset: 'daughter', insetTop: 384, insetLeft: 1, insetW: 206, fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0]] } ] },
-      { bg: 'intercom', bgm: 'comic', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'shock', 232, 520, 124, { a: 'jit' })], lines: [
+        { s: 'me', t: '누구세요?', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124, { z: 4 })], fx: [['(조심조심)', 150, 480, 15, '#fff', -3, 0.2]] },
+        { s: 'aj', t: '안녕하세요~ 아래층 502호예요.', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124, { z: 4 })], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 1.0]] },
+        { s: 'aj', t: '저희 윗집, 602호 애들이\n쿵쿵거려서요…', add: 1, v: '7b', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124, { z: 4 })], beats: [[1.4, { aj: 'bow' }]], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0], ['쿵쿵…', 40, 440, 26, '#FF5A36', -6, 1.2]] },
+        { s: 'aj', t: '딸 공부에 방해가 돼서요.', add: 1, v: '7c', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124, { z: 4 })], mo: { aj: 'bow' }, inset: 'daughter', insetTop: 384, insetLeft: 1, insetW: 206, fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0]] } ] },
+      { bg: 'intercom', bgm: 'comic', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'shock', 232, 520, 124, { a: 'jit', z: 4 })], lines: [
         { s: 'me', t: '저기… 저희는 602호가 아니라, 702호인데요?', beats: [[1.6, { bg: 'aptFlash' }], [2.8, { bg: '' }]], sfxs: [['whoosh', 1.6, .7]] },
         { s: 'aj', t: '네~ 알아요.\n그래서 말인데…' },
         { s: 'aj', t: '실례지만, 제가 여기서\n좀 뛰어도 될까요?', add: 1, v: '9b', beats: [[1.45, { aj: 'sparkle' }], [1.6, { na: 'shock' }]], laser: { at: 1.6, eyes: [[121, 482], [174, 482]], to: [286, 296] }, fx: [['두둥!!', 236, 120, 44, '#FF4F4F', -8, 1.55], ['피슝—!', 196, 236, 30, '#FF2A2A', 10, 1.65], ['(앗 뜨거)', 246, 330, 16, '#fff', 4, 2.0]], sfxs: [['dundun', 1.55, .9], ['zap', 1.6, .8]], shakeAt: 1.6, gap: 900 },
