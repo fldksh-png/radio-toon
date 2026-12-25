@@ -41,7 +41,7 @@
 <path d="M100 124 q-8 16 0 22 q6 2 10 -2" fill="none" stroke-width="3.5"></path>
 <path d="M76 152 Q88 144 100 150 Q112 144 124 152 Q114 160 100 156 Q86 160 76 152 Z" fill="#2A2A2E" stroke-width="2.5"></path>
 <path d="{{mouth}}" fill="{{mf}}"></path>
-<g opacity="{{cheek}}" stroke-width="3"><path d="M64 140 Q30 142 32 168 Q36 192 70 186 Q84 176 82 160 Q80 144 64 140 Z" fill="#F08A7A"></path><path d="M136 140 Q170 142 168 168 Q164 192 130 186 Q116 176 118 160 Q120 144 136 140 Z" fill="#F08A7A"></path><ellipse cx="50" cy="156" rx="8" ry="5" fill="#fff" stroke="none" opacity=".55"></ellipse><ellipse cx="150" cy="156" rx="8" ry="5" fill="#fff" stroke="none" opacity=".55"></ellipse><path d="M76 152 Q88 144 100 150 Q112 144 124 152 Q114 160 100 156 Q86 160 76 152 Z" fill="#2A2A2E" stroke-width="2.5"></path><path d="M93 171 q7 -5 14 0 q-7 4 -14 0 z" fill="#C0504A" stroke-width="2.5"></path><path d="M24 168 h-8 M26 178 l-7 4 M176 168 h8 M174 178 l7 4" fill="none" stroke-width="2.5"></path></g>
+<g opacity="{{cheek}}" stroke-width="3"><path d="M64 140 Q30 142 32 168 Q36 192 70 186 Q84 176 82 160 Q80 144 64 140 Z" fill="{{cheekC}}"></path><path d="M136 140 Q170 142 168 168 Q164 192 130 186 Q116 176 118 160 Q120 144 136 140 Z" fill="{{cheekC}}"></path><ellipse cx="50" cy="156" rx="8" ry="5" fill="#fff" stroke="none" opacity=".55"></ellipse><ellipse cx="150" cy="156" rx="8" ry="5" fill="#fff" stroke="none" opacity=".55"></ellipse><path d="M76 152 Q88 144 100 150 Q112 144 124 152 Q114 160 100 156 Q86 160 76 152 Z" fill="#2A2A2E" stroke-width="2.5"></path><path d="M93 171 q7 -5 14 0 q-7 4 -14 0 z" fill="#C0504A" stroke-width="2.5"></path><path d="M24 168 h-8 M26 178 l-7 4 M176 168 h8 M174 178 l7 4" fill="none" stroke-width="2.5"></path></g>
 <g opacity="{{vein}}" fill="none" stroke="#C81E1E" stroke-width="3.5"><path d="M64 82 q6 6 0 12 M78 82 q-6 6 0 12 M66 80 q6 6 12 0 M66 96 q6 -6 12 0 M126 80 q6 6 0 12 M140 80 q-6 6 0 12"></path></g>
 <g opacity="{{sweat}}" fill="#8FD3FF" stroke-width="3"><path d="M166 84 q10 14 0 22 q-10 -8 0 -22 z"></path><path d="M30 96 q8 11 0 17 q-8 -6 0 -17 z"></path><path d="M150 54 q7 10 0 15 q-7 -5 0 -15 z"></path></g>
 <g opacity="{{lines}}" fill="none" stroke-width="2.5"><path d="M66 46 v-14 M84 40 v-16 M102 38 v-18 M120 40 v-16 M138 46 v-14"></path></g>
@@ -51,15 +51,17 @@
 </svg>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["calm","frozen","hold","choke","relief","turn","exhale","deadpan"],"default":"calm"},"$preview":{"width":240,"height":288}}'>
+<script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["calm","frozen","hold","holdP","burst","choke","relief","turn","exhale","deadpan"],"default":"calm"},"$preview":{"width":240,"height":288}}'>
 class Component extends DCLogic {
   renderVals() {
-    const base = { remote: 1, chest: 0, eDot: 0, eBulge: 0, eWide: 0, eHalf: 0, eSqz: 0, eHappy: 0, flush: 0, flushC: '#FF5A5A', vein: 0, sweat: 0, lines: 0, wobble: 0, puff: 0, cheek: 0, pxL: 70, pxR: 130, remoteRot: 0, skin: '#E9B98F', mf: 'none',
+    const base = { remote: 1, chest: 0, eDot: 0, eBulge: 0, eWide: 0, eHalf: 0, eSqz: 0, eHappy: 0, flush: 0, flushC: '#FF5A5A', vein: 0, sweat: 0, lines: 0, wobble: 0, puff: 0, cheek: 0, cheekC: '#F08A7A', pxL: 70, pxR: 130, remoteRot: 0, skin: '#E9B98F', mf: 'none',
       brow: 'M52 104 q16 -6 32 0 M116 104 q16 -6 32 0', mouth: 'M86 166 q14 4 28 0' };
     const M = {
       calm: { eDot: 1, label: '소파의 아빠' },
       frozen: { eWide: 1, sweat: 1, lines: 1, remoteRot: -8, brow: 'M52 96 q16 -10 32 -2 M116 94 q16 -8 32 2', mouth: 'M86 168 h28', label: '얼어붙은 아빠' },
       hold: { eBulge: 1, flush: 1, cheek: 1, sweat: 1, wobble: 1, remoteRot: -12, brow: 'M52 96 q16 -10 32 -2 M116 94 q16 -8 32 2', mouth: 'M93 171 q7 -5 14 0 q-7 4 -14 0 z', mf: '#C0504A', label: '숨 참는 아빠 (볼 빵빵)' },
+      holdP: { eBulge: 1, flush: 1, flushC: '#B05AD0', cheek: 1, cheekC: '#C98BE6', sweat: 1, wobble: 1, lines: 1, remoteRot: -12, brow: 'M52 96 q16 -10 32 -2 M116 94 q16 -8 32 2', mouth: 'M93 171 q7 -5 14 0 q-7 4 -14 0 z', mf: '#7A3A9A', label: '숨 참다 보라색 된 아빠' },
+      burst: { eBulge: 1, flush: 1, flushC: '#8E3CC8', cheek: 1, cheekC: '#B46BE0', vein: 1, sweat: 1, wobble: 1, lines: 1, remoteRot: -20, brow: 'M50 92 q16 -14 34 -2 M116 90 q16 -12 34 2', mouth: 'M93 171 q7 -5 14 0 q-7 4 -14 0 z', mf: '#5A2A7A', label: '터지기 일보 직전 아빠' },
       choke: { remote: 0, chest: 1, eBulge: 1, flush: 1, flushC: '#B05AD0', vein: 1, sweat: 1, lines: 1, wobble: 1, brow: 'M52 94 q16 -12 32 -2 M116 92 q16 -10 32 2', mouth: 'M84 162 q16 -8 32 0 q-2 14 -16 14 q-14 0 -16 -14 z', mf: '#5a1a1a', label: '가슴 부여잡은 아빠 (얼굴 보라색)' },
       relief: { eHappy: 1, brow: 'M52 98 q16 -10 32 -4 M116 94 q16 -6 32 4', mouth: 'M84 162 q16 12 32 0', label: '드디어 말리는구나… 안도하는 아빠' },
       turn: { eWide: 1, pxL: 77, pxR: 137, sweat: 1, lines: 1, brow: 'M52 94 q16 -12 32 -4 M116 92 q16 -8 32 4', mouth: 'M92 166 q8 -8 16 0 q0 10 -8 10 q-8 0 -8 -10 z', mf: '#5a1a1a', label: '엄마 쪽으로 고개 홱 돌린 아빠' },

@@ -24,8 +24,8 @@
 <ellipse cx="52" cy="222" rx="11" ry="9" fill="#FFE1C4"></ellipse><ellipse cx="148" cy="222" rx="11" ry="9" fill="#FFE1C4"></ellipse>
 </g>
 <g opacity="{{offer}}">
-<path d="M-30 206 L230 206" fill="none" stroke="#C8A165" stroke-width="10"></path><path d="M-30 206 L230 206" fill="none" stroke-width="2" opacity=".5"></path>
-<path d="M230 194 l22 -4 l4 32 l-22 -4 z" fill="#B9BDC4"></path><path d="M256 194 l14 -8 M258 204 l16 0 M258 214 l14 8" fill="none" stroke="#8D929B" stroke-width="5"></path>
+<g opacity="{{offerStick}}"><path d="M-30 206 L230 206" fill="none" stroke="#C8A165" stroke-width="10"></path><path d="M-30 206 L230 206" fill="none" stroke-width="2" opacity=".5"></path>
+<path d="M230 194 l22 -4 l4 32 l-22 -4 z" fill="#B9BDC4"></path><path d="M256 194 l14 -8 M258 204 l16 0 M258 214 l14 8" fill="none" stroke="#8D929B" stroke-width="5"></path></g>
 <path d="M34 240 Q36 216 56 208 L70 214 L60 240 Z M166 240 Q164 216 144 208 L130 214 L140 240 Z" fill="#FF9EC0"></path>
 <ellipse cx="64" cy="206" rx="13" ry="11" fill="#FFE1C4"></ellipse><ellipse cx="136" cy="206" rx="13" ry="11" fill="#FFE1C4"></ellipse>
 </g>
@@ -64,7 +64,7 @@
 <script type="text/x-dc" data-dc-script data-props='{"mood":{"editor":"enum","options":["clean","welcome","watch","nod","call","offer","clap","manic","groove","trance","proud"],"default":"clean"},"$preview":{"width":240,"height":288}}'>
 class Component extends DCLogic {
   renderVals() {
-    const base = { dance: 0, bang: 0, wild: 0, eManic: 0, eSpin: 0, eStar: 0, mteeth: 0, msweat: 0, mopHold: 0, armDown: 0, cross: 0, wave: 0, offer: 0, clap: 0, eDot: 0, eSmile: 0, eNarrow: 0, eClose: 0, eWide: 0, bl: 0.6, shine: 0, mf: 'none',
+    const base = { dance: 0, bang: 0, wild: 0, eManic: 0, eSpin: 0, eStar: 0, mteeth: 0, msweat: 0, mopHold: 0, armDown: 0, cross: 0, wave: 0, offer: 0, offerStick: 0, clap: 0, eDot: 0, eSmile: 0, eNarrow: 0, eClose: 0, eWide: 0, bl: 0.6, shine: 0, mf: 'none',
       brow: 'M58 104 q12 -6 24 0 M118 104 q12 -6 24 0', mouth: 'M86 160 q14 8 28 0' };
     const M = {
       clean: { mopHold: 1, armDown: 1, eDot: 1, label: '청소하던 엄마' },

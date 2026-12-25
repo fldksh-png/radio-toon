@@ -1,6 +1,18 @@
 /* 라디오 레전드 사연툰 — 화면 전환·크기 맞춤·광고 */
 (function () {
   'use strict';
+  // 폰 '글꼴 크기' 설정(웹뷰 글씨 확대) 보정: 실제 글씨 배율을 재서 --tz로 되돌림
+  (function () {
+    try {
+      var d = document.createElement('div');
+      d.style.cssText = 'position:absolute;left:-9999px;top:0;font-size:100px;line-height:1;white-space:nowrap;font-family:sans-serif';
+      d.textContent = '가';
+      document.documentElement.appendChild(d);
+      var r = d.getBoundingClientRect().height / 100;
+      d.remove();
+      if (r > 1.04 && r < 3) document.documentElement.style.setProperty('--tz', (1 / r).toFixed(3));
+    } catch (e) {}
+  })();
   // 애드센스 승인 후 슬롯 ID만 채우면 광고가 켜짐. 비어 있으면 자리도 숨김.
   var AD_CFG = { client: 'ca-pub-6638542684443591', slots: { feed: '', home: '', end: '', top: '', rail: '', rail2: '' } };
 

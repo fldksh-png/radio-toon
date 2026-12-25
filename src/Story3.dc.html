@@ -12,6 +12,9 @@
 <style>
 .s3 .sfx{font-family:'Black Han Sans',sans-serif;-webkit-text-stroke:min(3px,.12em) #1b1b1b;paint-order:stroke fill;white-space:nowrap;line-height:1}
 .s3 .sfxw{font-family:'Black Han Sans',sans-serif;-webkit-text-stroke:min(3px,.12em) #1b1b1b;paint-order:stroke fill;line-height:1.1;text-align:center;white-space:pre-line}
+@keyframes s3steam{0%{translate:0 10px;opacity:0}30%{opacity:1}100%{translate:0 -30px;opacity:0}}.steamUp{animation:s3steam 1s ease-out infinite}
+@keyframes s3tflash{0%{opacity:.9}100%{opacity:0}}@keyframes s3burst{0%{scale:.2;opacity:1}100%{scale:1.5;opacity:0}}@keyframes s3deb{0%{translate:0 0;rotate:0deg;opacity:1}100%{translate:var(--sx) var(--sy);rotate:600deg;opacity:0}}@keyframes s3combo{0%{scale:2.4;opacity:0}35%{scale:.9;opacity:1}60%{scale:1.08}100%{scale:1}}@keyframes s3comboB{0%{scale:2.4;opacity:0}35%{scale:.9;opacity:1}60%{scale:1.08}100%{scale:1}}@keyframes s3btnp{0%{scale:.78}45%{scale:1.2}100%{scale:1}}.s3btnp{animation:s3btnp .26s ease-out}
+@keyframes s3laser{0%{scale:0 1;opacity:1}25%{scale:1 1}60%{scale:1 1.6}100%{scale:1 1;opacity:1}}@keyframes s3glow{0%,100%{scale:1}50%{scale:1.5}}
 @keyframes s3shA{0%,100%{translate:0 0}20%{translate:-8px 3px}40%{translate:7px -4px}60%{translate:-5px -2px}80%{translate:4px 4px}}
 @keyframes s3shB{0%,100%{translate:0 0}20%{translate:-8px 3px}40%{translate:7px -4px}60%{translate:-5px -2px}80%{translate:4px 4px}}
 .s3 .shA{animation:s3shA .28s linear 4}.s3 .shB{animation:s3shB .28s linear 4}
@@ -154,7 +157,7 @@
 .s3 .blinkR{animation:s3blinkR 1s steps(1) infinite}
 @keyframes s3spin1{0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-90px) rotate(-180deg)}100%{transform:translateY(0) rotate(-360deg)}}
 .s3 .spinOnce{animation:s3spin1 .6s ease-in-out both;transform-origin:50% 55%}
-@keyframes s3appr{from{transform:translateX(0)}to{transform:translateX(-64px)}}
+@keyframes s3appr{from{transform:translateX(0)}to{transform:translateX(-38px)}}
 .s3 .approach{animation:s3appr 2.6s ease-in-out both}
 @keyframes s3drop{0%{opacity:0;transform:translateY(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--sx),150px)}}
 .s3 .drop{position:absolute;width:16px;height:22px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:#8FD3FF;border:2px solid #1b1b1b}
@@ -169,10 +172,10 @@
 <div class="s3" style="word-break: keep-all; width: 390px; height: 844px; display: flex; flex-direction: column; background: #1b1b1b; font-family: 'Jua', sans-serif; color: #1b1b1b; overflow: hidden">
 
 <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px">
-<span style="flex: none; color: #FFD23F; font-size: 13px">컷 {{cutNum}}/{{cutTotal}}</span>
+<span style="flex: none; color: #FFD23F; font-size: calc(13px * var(--tz, 1))">컷 {{cutNum}}/{{cutTotal}}</span>
 <div style="flex: 1; height: 6px; border-radius: 3px; background: #444; overflow: hidden"><div style="width: {{progress}}%; height: 100%; background: #FFD23F"></div></div>
-<button onClick="{{togglePause}}" aria-label="일시정지/재생" style="flex: none; min-width: 40px; min-height: 32px; padding: 0 10px; border: 2px solid #FFD23F; border-radius: 999px; background: {{pauseBg}}; color: {{pauseCol}}; font: inherit; font-size: 14px; cursor: pointer">{{pauseIcon}}</button>
-<button onClick="{{goHome}}" aria-label="사연 목록으로" style="flex: none; min-height: 32px; padding: 0 12px; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: 13px; cursor: pointer">← 목록</button>
+<button onClick="{{togglePause}}" aria-label="일시정지/재생" style="flex: none; min-width: 40px; min-height: 32px; padding: 0 10px; border: 2px solid #FFD23F; border-radius: 999px; background: {{pauseBg}}; color: {{pauseCol}}; font: inherit; font-size: calc(14px * var(--tz, 1)); cursor: pointer">{{pauseIcon}}</button>
+<button onClick="{{goHome}}" aria-label="사연 목록으로" style="flex: none; min-height: 32px; padding: 0 12px; border: 2px solid #fff; border-radius: 999px; background: transparent; color: #fff; font: inherit; font-size: calc(13px * var(--tz, 1)); cursor: pointer">← 목록</button>
 </div>
 
 <div class="{{shakeCls}}" style="position: relative; flex: 1; margin: 0 8px; border: 4px solid #1b1b1b; outline: 3px solid #fff; border-radius: 10px; overflow: hidden; background: #FFF8E7; min-height: 0">
@@ -185,7 +188,7 @@
 <div style="position: absolute; left: {{c.x}}px; bottom: {{c.b}}px; width: {{c.w}}px; height: {{c.h}}px; z-index: {{c.z}}; scale: {{c.sx}} 1; pointer-events: none"><div class="{{c.cls}}" style="width: 100%; height: 100%"><dc-import name="Bros" mood="{{c.m}}"></dc-import></div></div>
 </sc-for>
 <sc-for list="{{chAj}}" as="c" hint-placeholder-count="1">
-<div style="position: absolute; left: {{c.x}}px; bottom: {{c.b}}px; width: {{c.w}}px; height: {{c.h}}px; z-index: {{c.z}}; scale: {{c.sx}} 1; pointer-events: none"><div class="{{c.cls}}" style="width: 100%; height: 100%"><dc-import name="Ajumoni" mood="{{c.m}}"></dc-import></div></div>
+<div style="position: absolute; left: {{c.x}}px; bottom: {{c.b}}px; width: {{c.w}}px; height: {{c.h}}px; z-index: {{c.z}}; scale: {{c.sx}} 1; pointer-events: none"><div class="{{c.cls}}" style="width: 100%; height: 100%; position: relative"><svg aria-hidden="true" viewBox="0 0 200 170" style="position: absolute; left: 0; top: calc(100% - 2px); width: 100%; display: {{c.legs}}"><path d="M20 0 L10 112 Q100 124 190 112 L180 0 Z" fill="#2A2A30"/><path d="M20 0 L10 112 Q100 124 190 112 L180 0" fill="none" stroke="#1b1b1b" stroke-width="4"/><path d="M60 40 l-6 60 M140 40 l6 60" stroke="#44444C" stroke-width="3"/><rect x="70" y="117" width="18" height="38" rx="6" fill="#FFE0C2" stroke="#1b1b1b" stroke-width="3"/><rect x="112" y="117" width="18" height="38" rx="6" fill="#FFE0C2" stroke="#1b1b1b" stroke-width="3"/><ellipse cx="76" cy="158" rx="20" ry="9" fill="#FF8FB1" stroke="#1b1b1b" stroke-width="3"/><ellipse cx="124" cy="158" rx="20" ry="9" fill="#FF8FB1" stroke="#1b1b1b" stroke-width="3"/></svg><dc-import name="Ajumoni" mood="{{c.m}}"></dc-import></div></div>
 </sc-for>
 <sc-for list="{{chDad}}" as="c" hint-placeholder-count="1">
 <div style="position: absolute; left: {{c.x}}px; bottom: {{c.b}}px; width: {{c.w}}px; height: {{c.h}}px; z-index: {{c.z}}; scale: {{c.sx}} 1; pointer-events: none"><div class="{{c.cls}}" style="width: 100%; height: 100%"><dc-import name="Dad" mood="{{c.m}}"></dc-import></div></div>
@@ -202,27 +205,27 @@
 </div>
 
 <sc-if value="{{hasInset}}" hint-placeholder-val="{{ false }}">
-<div class="{{popCls}}" style="position: absolute; left: {{insetL}}; right: {{insetR}}; top: {{insetTop}}px; width: 160px; height: 135px; z-index: 3; border: 4px solid #1b1b1b; border-radius: 12px; overflow: hidden; background: #fff; box-shadow: 4px 4px 0 #1b1b1b; pointer-events: none; rotate: 2deg">
-<svg aria-hidden="true" viewBox="0 0 178 150" width="100%" height="100%" style="display: block" dc-html="{{insetSvg}}"></svg>
-<span style="position: absolute; left: 6px; top: 5px; padding: 1px 7px; background: #1b1b1b; color: #FFD23F; border-radius: 6px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 12px">{{insetTag}}</span>
+<div class="{{popCls}}" style="position: absolute; left: {{insetL}}; right: {{insetR}}; top: {{insetTop}}px; width: {{insetW}}px; height: {{insetH}}px; z-index: 3; border: 4px solid #1b1b1b; border-radius: 12px; overflow: visible; background: #fff; box-shadow: 4px 4px 0 #1b1b1b; pointer-events: none; rotate: 2deg">
+<svg aria-hidden="true" viewBox="0 0 178 150" width="100%" height="100%" style="display: block; border-radius: 8px" dc-html="{{insetSvg}}"></svg>
+<span style="position: absolute; left: 6px; top: -16px; padding: 2px 8px; background: #1b1b1b; color: #FFD23F; border-radius: 6px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(12px * var(--tz, 1)); white-space: nowrap">{{insetTag}}</span>
 </div>
 </sc-if>
 
 <sc-if value="{{hasBro}}" hint-placeholder-val="{{ false }}">
-<div class="{{broPop}}" style="position: absolute; left: 12px; top: {{broTop}}px; width: 160px; height: 135px; z-index: 3; border: 4px solid #1b1b1b; border-radius: 12px; overflow: hidden; background: {{broBg}}; box-shadow: 4px 4px 0 #1b1b1b; pointer-events: none; rotate: -2deg">
-<svg aria-hidden="true" viewBox="0 0 160 135" width="100%" height="100%" style="position: absolute; inset: 0; display: block" dc-html="{{broSvg}}"></svg>
+<div class="{{broPop}}" style="position: absolute; left: 12px; top: {{broTop}}px; width: {{insetW}}px; height: {{insetH}}px; z-index: 3; border: 4px solid #1b1b1b; border-radius: 12px; overflow: visible; background: {{broBg}}; box-shadow: 4px 4px 0 #1b1b1b; pointer-events: none; rotate: -2deg">
+<svg aria-hidden="true" viewBox="0 0 160 135" width="100%" height="100%" style="position: absolute; inset: 0; display: block; border-radius: 8px" dc-html="{{broSvg}}"></svg>
 <div class="{{broCls}}" style="position: absolute; left: 6px; bottom: -2px; width: 148px; height: 106px"><dc-import name="Bros" mood="{{broM}}"></dc-import></div>
-<span style="position: absolute; left: 6px; top: 5px; padding: 1px 7px; background: #1b1b1b; color: #FFD23F; border-radius: 6px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 12px">602호 상황</span>
-<span class="sfx popA" style="position: absolute; right: 8px; top: 22px; font-size: 26px; color: {{broMarkCol}}">{{broMark}}</span>
+<span style="position: absolute; left: 6px; top: -16px; padding: 2px 8px; background: #1b1b1b; color: #FFD23F; border-radius: 6px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(12px * var(--tz, 1))">602호 상황</span>
+<span class="sfx popA" style="position: absolute; right: 8px; top: 22px; font-size: calc(26px * var(--tz, 1)); color: {{broMarkCol}}">{{broMark}}</span>
 </div>
 </sc-if>
 
 
 <sc-if value="{{gHud}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 10px; right: 10px; top: 8px; z-index: 4; padding: 7px 12px 8px; background: rgba(27,27,27,.92); border: 3px solid #FFD23F; border-radius: 14px; color: #fff; pointer-events: none">
-<div style="display: flex; justify-content: space-between; align-items: baseline; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 15px; white-space: nowrap"><span>{{hudTitle}}</span><span style="color: #FFD23F; font-size: {{hudValSize}}px">{{hudVal}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(15px * var(--tz, 1)); white-space: nowrap"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis">{{hudTitle}}</span><span style="color: #FFD23F; flex: none; margin-left: 8px; font-size: calc({{hudValSize}}px * var(--tz, 1))">{{hudVal}}</span></div>
 <div style="position: relative; height: 16px; margin-top: 5px; border: 3px solid #fff; border-radius: 999px; background: #333; overflow: hidden"><div style="width: {{hudPct}}%; height: 100%; background: {{hudBar}}; transition: width .12s linear"></div></div>
-<div style="display: {{hudStepsDisp}}; font-size: 12px; margin-top: 3px; color: #ccc; white-space: nowrap"><span style="width: 35%">① 점잖음</span><span style="width: 40%">② 해방</span><span>③ 광기 MAX</span></div>
+<div style="display: {{hudStepsDisp}}; font-size: calc(12px * var(--tz, 1)); margin-top: 3px; color: #ccc; white-space: nowrap"><span style="width: 35%">① 점잖음</span><span style="width: 40%">② 해방</span><span>③ 광기 MAX</span></div>
 </div>
 </sc-if>
 
@@ -232,62 +235,62 @@
 </sc-if>
 
 <sc-if value="{{gBtn}}" hint-placeholder-val="{{ false }}">
-<button onClick="{{tap}}" aria-label="{{btnAria}}" class="{{btnBob}}" style="position: absolute; right: 18px; bottom: 22px; z-index: 6; width: 86px; height: 86px; border-radius: 50%; border: 4px solid #1b1b1b; background: {{btnBg}}; box-shadow: 0 5px 0 #1b1b1b; color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 20px; line-height: 1.05; cursor: pointer; -webkit-text-stroke: 1px #1b1b1b; padding: 0"><span dc-html="{{btnIcon}}" style="display: block; line-height: 1"></span>{{btnLabel}}<br><span style="display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 999px; background: #1b1b1b; color: #FFD23F; font-size: 12px; -webkit-text-stroke: 0">{{btnSub}}</span></button>
+<button onClick="{{tap}}" aria-label="{{btnAria}}" class="{{btnBob}}" style="position: absolute; right: 18px; bottom: 22px; z-index: 6; width: 86px; height: 86px; border-radius: 50%; border: 4px solid #1b1b1b; background: {{btnBg}}; box-shadow: 0 5px 0 #1b1b1b; color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(20px * var(--tz, 1)); line-height: 1.05; cursor: pointer; -webkit-text-stroke: 1px #1b1b1b; padding: 0"><span dc-html="{{btnIcon}}" style="display: block; line-height: 1"></span>{{btnLabel}}<br><span style="display: inline-block; margin-top: 3px; padding: 1px 7px; border-radius: 999px; background: #1b1b1b; color: #FFD23F; font-size: calc(12px * var(--tz, 1)); -webkit-text-stroke: 0">{{btnSub}}</span></button>
 </sc-if>
 
 <sc-if value="{{showCm}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 5; background: rgba(20,20,30,.45); padding: 14px 12px; box-sizing: border-box">
 <div class="popA" style="background: #fff; border: 4px solid #1b1b1b; border-radius: 16px; box-shadow: 0 6px 0 #1b1b1b; padding: 10px 12px 6px; display: flex; flex-direction: column; gap: 8px">
-<div style="display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid #eee"><span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 20px">댓글 {{cmCount}}</span><span style="font-size: 12px; color: #888">인기순 · 이 사연 반응</span></div>
+<div style="display: flex; align-items: baseline; gap: 8px; padding-bottom: 6px; border-bottom: 2px solid #eee"><span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(20px * var(--tz, 1))">댓글 {{cmCount}}</span><span style="font-size: calc(12px * var(--tz, 1)); color: #888">인기순 · 이 사연 반응</span></div>
 <sc-for list="{{cms}}" as="m" hint-placeholder-count="6">
 <div class="cmIn" style="display: flex; gap: 9px; align-items: flex-start; padding: 3px 0; animation-delay: {{m.d}}s">
-<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #1b1b1b; background: {{m.c}}; display: flex; align-items: center; justify-content: center; font-size: 15px">{{m.e}}</span>
-<div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 6px; font-size: 13px; color: #777"><span style="color: #1b1b1b">{{m.n}}</span><sc-if value="{{m.best}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border-radius: 6px; background: #FF4F7B; color: #fff; font-size: 11px">BEST</span></sc-if><span style="margin-left: auto">♥ {{m.l}}</span></div>
-<p style="margin: 2px 0 0; font-size: 17px; line-height: 1.35; white-space: pre-line">{{m.t}}</p></div>
+<span style="flex: none; width: 30px; height: 30px; border-radius: 50%; border: 2px solid #1b1b1b; background: {{m.c}}; display: flex; align-items: center; justify-content: center; font-size: calc(15px * var(--tz, 1))">{{m.e}}</span>
+<div style="flex: 1; min-width: 0"><div style="display: flex; align-items: center; gap: 6px; font-size: calc(13px * var(--tz, 1)); color: #777"><span style="color: #1b1b1b">{{m.n}}</span><sc-if value="{{m.best}}" hint-placeholder-val="{{ false }}"><span style="padding: 0 6px; border-radius: 6px; background: #FF4F7B; color: #fff; font-size: calc(11px * var(--tz, 1))">BEST</span></sc-if><span style="margin-left: auto">♥ {{m.l}}</span></div>
+<p style="margin: 2px 0 0; font-size: calc(17px * var(--tz, 1)); line-height: 1.35; white-space: pre-line">{{m.t}}</p></div>
 </div>
 </sc-for>
 </div>
 </div>
 </sc-if>
 
-<div style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4; height: 118px; overflow: hidden; display: {{boxDisp}}; box-sizing: border-box; padding: 12px {{boxPadR}}px 12px 14px; background: {{boxBg}}; border: 4px solid #1b1b1b; border-radius: 12px; pointer-events: none">
+<div style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4; min-height: 128px; display: {{boxDisp}}; box-sizing: border-box; padding: 12px {{boxPadR}}px 12px 14px; background: {{boxBg}}; border: 4px solid #1b1b1b; border-radius: 12px; pointer-events: none">
 <sc-if value="{{capOn}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; left: 0; right: 0; top: -40px; display: flex; justify-content: center; pointer-events: none"><span class="popA" style="padding: 4px 12px; background: rgba(27,27,27,.88); color: #FFD23F; border: 2px solid #fff; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 16px; white-space: nowrap">{{capTxt}}</span></div>
+<div style="position: absolute; left: 0; right: 0; top: {{capTop}}px; display: flex; justify-content: center; pointer-events: none"><span class="popA" style="padding: 4px 12px; background: rgba(27,27,27,.88); color: #FFD23F; border: 2px solid #fff; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(16px * var(--tz, 1)); white-space: nowrap">{{capTxt}}</span></div>
 </sc-if>
-<span style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: {{spkColor}}; color: {{spkText}}; font-size: 13px; margin-bottom: 6px; white-space: nowrap">{{spkName}}</span>
-<p style="margin: 0; font-size: {{txtSize}}px; line-height: 1.38; white-space: pre-line; word-break: keep-all; color: {{txtCol}}; text-shadow: {{txtShadow}}">{{shownText}}<span class="caret" style="color: #FF4F7B; position: absolute">{{caret}}</span><span style="color: transparent; text-shadow: none">{{restText}}</span></p>
+<span style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: {{spkColor}}; color: {{spkText}}; font-size: calc(13px * var(--tz, 1)); margin-bottom: 6px; white-space: nowrap">{{spkName}}</span>
+<p style="margin: 0; font-size: calc({{txtSize}}px * var(--tz, 1)); line-height: 1.38; white-space: pre-line; word-break: keep-all; color: {{txtCol}}; text-shadow: {{txtShadow}}">{{shownText}}<span class="caret" style="color: #FF4F7B; position: absolute">{{caret}}</span><span style="color: transparent; text-shadow: none">{{restText}}</span></p>
 </div>
 
 <sc-if value="{{showStart}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 8; background: rgba(20,20,30,.74); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 18px">
-<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; white-space: nowrap">📻 라디오 레전드 사연툰 #3</span>
-<span style="padding: 10px 16px; background: #FFD23F; border: 4px solid #1b1b1b; border-radius: 12px; font-family: 'Black Han Sans', sans-serif; font-size: 27px; line-height: 1.2; text-align: center; white-space: nowrap; rotate: -3deg">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
-<button onClick="{{start}}" class="bob" style="min-height: 64px; padding: 0 30px; border: 4px solid #1b1b1b; border-radius: 999px; background: #FF4F7B; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 26px; box-shadow: 0 6px 0 #1b1b1b; cursor: pointer">▶ 시작</button>
+<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(17px * var(--tz, 1)); white-space: nowrap">📻 라디오 레전드 사연툰 #3</span>
+<span style="padding: 10px 16px; background: #FFD23F; border: 4px solid #1b1b1b; border-radius: 12px; font-family: 'Black Han Sans', sans-serif; font-size: calc(27px * var(--tz, 1)); line-height: 1.2; text-align: center; white-space: nowrap; rotate: -3deg">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
+<button onClick="{{start}}" class="bob" style="min-height: 64px; padding: 0 30px; border: 4px solid #1b1b1b; border-radius: 999px; background: #FF4F7B; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: calc(26px * var(--tz, 1)); box-shadow: 0 6px 0 #1b1b1b; cursor: pointer">▶ 시작</button>
 </div>
 </sc-if>
 <sc-if value="{{ovEnd}}" hint-placeholder-val="{{ false }}">
-<div style="position: absolute; inset: 0; z-index: 7; background: rgba(20,20,20,.86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px">
-<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; white-space: nowrap">📻 라디오 레전드 사연툰 #3</span>
-<span style="font-family: 'Black Han Sans', sans-serif; font-size: 27px; line-height: 1.25; color: #FFD23F; text-align: center; white-space: nowrap">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
-<span style="color: #fff; font-size: 16px">- 끝 -</span>
-<button onClick="{{share}}" style="width: 100%; min-height: 60px; border: 4px solid #1b1b1b; border-radius: 14px; background: #FEE500; color: #191919; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 20px; box-shadow: 0 5px 0 #1b1b1b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26" style="flex: none"><path d="M15 2 C7.3 2 2 6.6 2 12 c0 3.4 2.1 6.3 5.4 8.1 L6 25 l6 -3.6 c1 .2 2 .3 3 .3 c7.7 0 13 -4.6 13 -9.7 S22.7 2 15 2z" fill="#3A1D1D" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"></path><circle cx="9.5" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="15" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="20.5" cy="12" r="1.8" fill="#FEE500"></circle></svg><span>카톡 단톡방에 투척하기</span></button>
-<sc-if value="{{shareMsg}}" hint-placeholder-val="{{ false }}"><span role="status" style="color: #FEE500; font-size: 15px; text-align: center">{{shareMsg}}</span></sc-if>
-<button onClick="{{goOther}}" aria-label="다음 사연툰 보러 가기" style="width: 100%; padding: 0; border: 3px solid #1b1b1b; border-radius: 14px; overflow: hidden; background: #FFD23F; cursor: pointer; box-shadow: 0 4px 0 #1b1b1b; display: block"><img src="img/thumb2.png?v=1" alt="다음 사연툰 썸네일" style="display: block; width: 100%; aspect-ratio: 16 / 9; max-height: 150px; object-fit: cover; border-bottom: 3px solid #1b1b1b"><span style="display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; color: #1b1b1b"><span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 14px">다음 사연툰</span><span style="font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 16px">보러 가기 ▶</span></span></button>
-<button onClick="{{restart}}" style="width: 100%; min-height: 52px; border: 3px solid #fff; border-radius: 14px; background: transparent; color: #fff; font: inherit; font-size: 18px; cursor: pointer">처음부터 다시 보기</button>
-<div class="dc-end-ad" data-ad="end" style="width: 100%; display: none; flex-direction: column; gap: 4px"><span style="font-size: 11px; color: #aaa">광고</span><div class="ad-box" style="width: 100%; min-height: 100px"></div></div>
+<div style="position: absolute; inset: 0; z-index: 7; background: #17171b; display: flex; flex-direction: column; align-items: center; justify-content: safe center; gap: 12px; padding: 20px 22px; overflow-y: auto">
+<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(17px * var(--tz, 1)); white-space: nowrap">📻 라디오 레전드 사연툰 #3</span>
+<span style="font-family: 'Black Han Sans', sans-serif; font-size: calc(25px * var(--tz, 1)); line-height: 1.25; color: #FFD23F; text-align: center; white-space: nowrap">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
+<span style="color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(15px * var(--tz, 1)); white-space: nowrap">- 끝 -</span>
+<button onClick="{{share}}" style="width: 100%; min-height: 60px; border: 4px solid #1b1b1b; border-radius: 14px; background: #FEE500; color: #191919; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(18px * var(--tz, 1)); white-space: nowrap; flex: none; box-shadow: 0 5px 0 #1b1b1b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26" style="flex: none"><path d="M15 2 C7.3 2 2 6.6 2 12 c0 3.4 2.1 6.3 5.4 8.1 L6 25 l6 -3.6 c1 .2 2 .3 3 .3 c7.7 0 13 -4.6 13 -9.7 S22.7 2 15 2z" fill="#3A1D1D" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"></path><circle cx="9.5" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="15" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="20.5" cy="12" r="1.8" fill="#FEE500"></circle></svg><span>카톡 단톡방에 투척하기</span></button>
+<sc-if value="{{shareMsg}}" hint-placeholder-val="{{ false }}"><span role="status" style="color: #FEE500; font-size: calc(15px * var(--tz, 1)); text-align: center">{{shareMsg}}</span></sc-if>
+<button onClick="{{goOther}}" aria-label="다음 사연툰 보러 가기" style="width: 100%; flex: none; padding: 0; border: 3px solid #1b1b1b; border-radius: 14px; overflow: hidden; background: #FFD23F; cursor: pointer; box-shadow: 0 4px 0 #1b1b1b; display: flex; align-items: stretch"><img src="img/thumb2.png?v=1" alt="다음 사연툰 썸네일" style="display: block; width: 56%; aspect-ratio: 16 / 9; object-fit: contain; background: #FFB020; border-right: 3px solid #1b1b1b; flex: none"><span style="flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 6px; color: #1b1b1b; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; white-space: nowrap"><span style="font-size: calc(13px * var(--tz, 1))">다음 사연툰</span><span style="font-size: calc(16px * var(--tz, 1))">보러 가기 ▶</span></span></button>
+<button onClick="{{restart}}" style="width: 100%; min-height: 52px; border: 3px solid #fff; border-radius: 14px; background: transparent; color: #fff; font: inherit; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(17px * var(--tz, 1)); white-space: nowrap; flex: none; cursor: pointer">처음부터 다시 보기</button>
+<div class="dc-end-ad" data-ad="end" style="width: 100%; display: none; flex-direction: column; gap: 4px"><span style="font-size: calc(11px * var(--tz, 1)); color: #aaa">광고</span><div class="ad-box" style="width: 100%; min-height: 100px"></div></div>
 </div>
 </sc-if>
 </div>
 
-<div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px 12px">
-<span style="flex: none; max-width: 96px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; color: {{spkColor}}">{{spkName}}</span>
-<div style="flex: 1; display: flex; align-items: flex-end; gap: 3px; height: 34px">
+<div style="flex: none; display: flex; align-items: center; gap: 8px; padding: 10px 10px 12px; overflow: hidden">
+<span style="flex: 0 1 auto; min-width: 0; max-width: 100px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: calc(12px * var(--tz, 1)); color: {{spkColor}}">{{spkName}}</span>
+<div style="flex: 1 1 60px; min-width: 36px; display: flex; align-items: flex-end; gap: 3px; height: 34px">
 <sc-for list="{{bars}}" as="b" hint-placeholder-count="26">
 <span class="{{eqCls}}" style="flex: 1; height: {{b.h}}px; transition: height .07s linear; background: {{spkColor}}; border-radius: 2px; animation-delay: {{b.d}}s"></span>
 </sc-for>
 </div>
-<button onClick="{{prev}}" aria-label="이전 장면" style="flex: none; min-height: 40px; padding: 0 12px; border: 3px solid #555; border-radius: 999px; background: transparent; color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 15px; cursor: pointer; white-space: nowrap; opacity: {{prevOp}}">◀ 이전</button>
-<button onClick="{{next}}" aria-label="다음 장면" style="flex: none; min-height: 40px; padding: 0 16px; border: 3px solid #1b1b1b; border-radius: 999px; background: {{nextBg}}; color: #1b1b1b; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; box-shadow: 0 4px 0 #1b1b1b; cursor: pointer; white-space: nowrap; opacity: {{nextOp}}">다음 ▶</button>
+<button onClick="{{prev}}" aria-label="이전 장면" style="flex: none; min-height: 40px; padding: 0 12px; border: 3px solid #555; border-radius: 999px; background: transparent; color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(15px * var(--tz, 1)); cursor: pointer; white-space: nowrap; opacity: {{prevOp}}">◀ 이전</button>
+<button onClick="{{next}}" aria-label="다음 장면" style="flex: none; min-height: 40px; padding: 0 16px; border: 3px solid #1b1b1b; border-radius: 999px; background: {{nextBg}}; color: #1b1b1b; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: calc(17px * var(--tz, 1)); box-shadow: 0 4px 0 #1b1b1b; cursor: pointer; white-space: nowrap; opacity: {{nextOp}}">다음 ▶</button>
 </div>
 </div>
 
@@ -395,8 +398,6 @@ class Component extends DCLogic {
         + `<ellipse cx="${hx - 10}" cy="${hy + 2}" rx="7" ry="8.5" fill="#fff" stroke="${K}" stroke-width="2"/><ellipse cx="${hx + 10}" cy="${hy + 2}" rx="7" ry="8.5" fill="#fff" stroke="${K}" stroke-width="2"/><circle cx="${hx - 10}" cy="${hy + 3}" r="2.2" fill="${K}"/><circle cx="${hx + 10}" cy="${hy + 3}" r="2.2" fill="${K}"/>`
         + `<path d="M${hx - 1} ${hy + 11} q-3 5 1 7" stroke="${K}" stroke-width="1.6" fill="none"/>`
         + `<ellipse cx="${hx}" cy="${hy + 25}" rx="6" ry="8" fill="#5A1A1A" stroke="#D6455E" stroke-width="2.5"/>`
-        // 두 손으로 볼 감싸기
-        + [-1, 1].map(sd => `<g transform="translate(${hx + sd * 22} ${hy + 14}) rotate(${sd * -12})"><path d="M-7 18 q-2 -16 0 -26 q2 -4 4 0 l1 -6 q2 -4 4 0 l1 -3 q2 -4 4 0 l0 5 q3 -3 4 1 q1 12 -4 29z" transform="scale(${sd} 1)" fill="${SK}" stroke="${K}" stroke-width="1.8"/></g>`).join('')
         + `<path d="M${hx + 30} ${hy - 22} q6 9 0 13 q-6 -4 0 -13z" fill="#8FD3FF" stroke="${K}" stroke-width="1.4"/>`
         + `<path d="M${hx - 38} ${hy - 40} l-8 -8 M${hx + 4} ${hy - 50} v-10 M${hx + 42} ${hy - 38} l8 -8" stroke="${K}" stroke-width="2.4" stroke-linecap="round"/>`;
     }
@@ -418,11 +419,17 @@ class Component extends DCLogic {
   // 마대자루 와이드: 아주머니 전신 + 큰 마대자루 (down=내려찍는 순간)
   mopper(down, n) {
     const K = '#1b1b1b', SK = '#FFE0C2', DR = '#2A2A2E', cx = 183;
+    const sty = down ? -1 : Math.floor((n || 0) / 2) % 4;
     const hy = down ? 352 : 338, sh = down ? 410 : 400;
-    const H1 = down ? [168, 452] : [196, 292], H2 = down ? [152, 486] : [222, 270];
-    const dx = H2[0] - H1[0], dy = H2[1] - H1[1];
-    const P1 = down ? [H1[0] - dx * 1.6, H1[1] - dy * 1.6] : [H1[0] - dx * 1.3, H1[1] - dy * 1.3];
-    const P2 = down ? [H2[0] + dx * 2.35, H2[1] + dy * 2.35] : [H2[0] + dx * 2.3, H2[1] + dy * 2.3];
+    let H1, H2, P1, P2, lift = 0, extra = '';
+    if (down) { H1 = [168, 452]; H2 = [152, 486]; const dx = H2[0] - H1[0], dy = H2[1] - H1[1]; P1 = [H1[0] - dx * 1.6, H1[1] - dy * 1.6]; P2 = [H2[0] + dx * 2.35, H2[1] + dy * 2.35]; }
+    else if (sty === 1) { H1 = [150, 300]; H2 = [214, 300]; P1 = [70, 300]; P2 = [296, 300];
+      extra = `<ellipse cx="183" cy="300" rx="140" ry="26" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 10" opacity=".9"/><path d="M40 296 l-8 10 l14 2" fill="none" stroke="${K}" stroke-width="3"/><text x="100" y="250" font-family="Black Han Sans" font-size="26" fill="#FFD23F" stroke="${K}" stroke-width="2.5" paint-order="stroke" transform="rotate(-6 100 250)">빙글빙글~</text>`; }
+    else if (sty === 2) { H1 = [120, 392]; H2 = [176, 474]; P1 = [80, 340]; P2 = [214, 534];
+      extra = ['♪', '♫', '♪'].map((t, i) => `<text x="${60 + i * 46}" y="${300 - i * 22}" font-size="${30 - i * 4}" fill="#FF4F7B" stroke="${K}" stroke-width="2" paint-order="stroke">${t}</text>`).join('') + `<text x="196" y="258" font-family="Noto Sans KR" font-weight="900" font-size="16" fill="#fff" stroke="${K}" stroke-width="4" paint-order="stroke">(마대자루 기타 솔로)</text>`; }
+    else if (sty === 3) { H1 = [150, 446]; H2 = [238, 266]; P1 = [232, 330]; P2 = [258, 176]; lift = 1;
+      extra = `<text x="20" y="246" font-family="Noto Sans KR" font-weight="900" font-size="16" fill="#fff" stroke="${K}" stroke-width="4" paint-order="stroke">(한 발 들고 쿵짝!)</text>`; }
+    else { H1 = [196, 292]; H2 = [222, 270]; const dx = H2[0] - H1[0], dy = H2[1] - H1[1]; P1 = [H1[0] - dx * 1.3, H1[1] - dy * 1.3]; P2 = [H2[0] + dx * 2.3, H2[1] + dy * 2.3]; }
     const ang = Math.atan2(P2[1] - P1[1], P2[0] - P1[0]) * 180 / Math.PI;
     const f = (v) => v.toFixed(1);
     let s = '';
@@ -431,8 +438,10 @@ class Component extends DCLogic {
     // 내려찍기: 지나간 궤적
     if (down) s += `<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M262 300 Q236 380 176 470"/><path d="M282 318 Q256 396 200 480"/><path d="M244 290 Q214 360 160 440"/></g>`;
     // 다리·슬리퍼
-    s += `<rect x="163" y="${down ? 520 : 516}" width="14" height="44" rx="5" fill="${SK}" stroke="${K}" stroke-width="2.5"/><rect x="189" y="${down ? 520 : 516}" width="14" height="44" rx="5" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`
-      + `<ellipse cx="168" cy="566" rx="15" ry="7" fill="#FF8FB1" stroke="${K}" stroke-width="2.5"/><ellipse cx="198" cy="566" rx="15" ry="7" fill="#FF8FB1" stroke="${K}" stroke-width="2.5"/>`;
+    s += `<rect x="163" y="${down ? 520 : 516}" width="14" height="44" rx="5" fill="${SK}" stroke="${K}" stroke-width="2.5"/><ellipse cx="168" cy="566" rx="15" ry="7" fill="#FF8FB1" stroke="${K}" stroke-width="2.5"/>`
+      + (lift ? `<g transform="rotate(-62 196 516)"><rect x="189" y="516" width="14" height="44" rx="5" fill="${SK}" stroke="${K}" stroke-width="2.5"/><ellipse cx="198" cy="564" rx="15" ry="7" fill="#FF8FB1" stroke="${K}" stroke-width="2.5"/></g>`
+        : `<rect x="189" y="${down ? 520 : 516}" width="14" height="44" rx="5" fill="${SK}" stroke="${K}" stroke-width="2.5"/><ellipse cx="198" cy="566" rx="15" ry="7" fill="#FF8FB1" stroke="${K}" stroke-width="2.5"/>`)
+      + `<rect x="${cx - 9}" y="${hy + 28}" width="18" height="${sh - hy - 26}" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`;
     // 원피스
     s += `<path d="M${cx - 18} ${sh - 8} L${cx - 34} ${sh} Q${cx - 40} ${sh + 40} ${cx - 48} 526 Q${cx} 536 ${cx + 48} 526 Q${cx + 40} ${sh + 40} ${cx + 34} ${sh} L${cx + 18} ${sh - 8} Z" fill="${DR}" stroke="${K}" stroke-width="3"/>`
       + `<path d="M${cx - 30} ${sh + 60} Q${cx} ${sh + 68} ${cx + 30} ${sh + 60}" stroke="#44444C" stroke-width="3" fill="none"/><path d="M${cx - 20} ${sh + 80} l-6 40 M${cx + 18} ${sh + 80} l6 40" stroke="#44444C" stroke-width="2.5"/>`
@@ -447,7 +456,7 @@ class Component extends DCLogic {
     const head = down
       ? `<g transform="translate(${f(P2[0])} ${f(P2[1])}) scale(1.5)">${strips}<rect x="-9" y="-9" width="18" height="10" rx="3" fill="#8A6A3A" stroke="${K}" stroke-width="2"/></g>`
       : `<g transform="translate(${f(P2[0])} ${f(P2[1])}) rotate(${f(ang)}) scale(1.4)">${strips}<rect x="-6" y="-9" width="12" height="18" rx="3" fill="#8A6A3A" stroke="${K}" stroke-width="2"/></g>`;
-    s += handle + head;
+    s = extra + s + handle + head;
     // 팔(검은 소매) + 손
     const arm = (sx, sy, hx2, hy2) => `<path d="M${sx} ${sy} L${hx2} ${hy2}" stroke="${K}" stroke-width="19" stroke-linecap="round"/><path d="M${sx} ${sy} L${hx2} ${hy2}" stroke="${DR}" stroke-width="13" stroke-linecap="round"/>`;
     s += arm(cx - 30, sh + 6, H1[0], H1[1]) + arm(cx + 30, sh + 6, H2[0], H2[1])
@@ -481,7 +490,7 @@ class Component extends DCLogic {
   clock(x, y, r, fallen) {
     const K = '#1b1b1b';
     if (fallen) return `<g transform="translate(${x} ${y}) rotate(-70)"><circle r="${r}" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M0 0 V${-r * 0.6} M0 0 L${r * 0.45} 0" stroke="${K}" stroke-width="3"/><path d="M${-r * 0.7} ${-r * 0.2} l${r * 0.5} ${r * 0.4} l${r * 0.3} -${r * 0.5}" fill="none" stroke="${K}" stroke-width="2"/></g>`;
-    return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M0 0 V${-r * 0.62} M0 0 V${-r * 0.42}" stroke="${K}" stroke-width="3.5" stroke-linecap="round"/><circle r="3" fill="${K}"/><path d="M0 ${-r + 4} v5 M${r - 4} 0 h-5 M0 ${r - 4} v-5 M${-r + 4} 0 h5" stroke="${K}" stroke-width="2.5"/></g>`;
+    return `<g transform="translate(${x} ${y})"><circle r="${r}" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M0 0 V${-r * 0.68}" stroke="${K}" stroke-width="3" stroke-linecap="round"/><path d="M0 0 L${(-r * 0.46 * 0.5).toFixed(1)} ${(-r * 0.46 * 0.866).toFixed(1)}" stroke="${K}" stroke-width="4.5" stroke-linecap="round"/><circle r="3" fill="${K}"/><path d="M0 ${-r + 4} v5 M${r - 4} 0 h-5 M0 ${r - 4} v-5 M${-r + 4} 0 h5" stroke="${K}" stroke-width="2.5"/></g>`;
   }
   // ---------- 배경 ----------
   bgSvg(k, o) {
@@ -605,11 +614,22 @@ class Component extends DCLogic {
         + `<g style="animation:s3bob2 1.6s ease-in-out infinite"><path d="M30 120 V64 q0 -30 28 -30 q28 0 28 30 V120 l-7 -8 l-7 8 l-7 -8 l-7 8 l-7 -8 l-7 8 z" fill="#fff" stroke="${K}" stroke-width="3"/><circle cx="48" cy="66" r="4" fill="${K}"/><circle cx="66" cy="66" r="4" fill="${K}"/><ellipse cx="57" cy="82" rx="5" ry="7" fill="${K}"/></g>`
         + `<rect x="104" y="80" width="56" height="44" fill="#D9A066" stroke="${K}" stroke-width="3"/><path d="M104 94 h56 M132 80 v14" stroke="${K}" stroke-width="2.5"/><text x="132" y="116" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="12" fill="${K}">택배?</text>`
         + `<text x="58" y="144" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="12" fill="#fff">귀신?</text><text x="150" y="66" text-anchor="middle" font-family="Black Han Sans" font-size="24" fill="#FFD23F" stroke="${K}" stroke-width="3" paint-order="stroke">??</text>`],
-      daughter: ['(상상) 502호 고3 딸', `<rect width="178" height="150" fill="#F2E8FF"/><rect x="118" y="34" width="48" height="40" fill="#fff" stroke="${K}" stroke-width="3"/><rect x="118" y="34" width="48" height="12" fill="#E23B3B" stroke="${K}" stroke-width="3"/><text x="142" y="68" text-anchor="middle" font-family="Black Han Sans" font-size="15" fill="${K}">D-100</text>`
-        + `<rect x="10" y="116" width="158" height="10" fill="#B5793F" stroke="${K}" stroke-width="3"/><rect x="34" y="104" width="44" height="12" fill="#fff" stroke="${K}" stroke-width="2.5"/>`
-        + `<g class="jit"><circle cx="66" cy="72" r="24" fill="#FFE1C4" stroke="${K}" stroke-width="3"/><path d="M42 68 q0 -28 24 -28 q24 0 24 28 q-8 -14 -24 -14 q-16 0 -24 14z" fill="#2B2230" stroke="${K}" stroke-width="2.5"/><path d="M56 70 l8 4 l-8 4 M78 70 l-8 4 l8 4" stroke="${K}" stroke-width="2.5" fill="none"/><path d="M58 86 q8 -5 16 0" stroke="${K}" stroke-width="2.5" fill="none"/>`
-        + `<path d="M40 76 q-10 -2 -8 -14 q10 -2 10 12z M92 76 q10 -2 8 -14 q-10 -2 -10 12z" fill="#FFE1C4" stroke="${K}" stroke-width="2.5"/><path d="M40 92 q26 -12 52 0 v24 h-52z" fill="#5B8DEF" stroke="${K}" stroke-width="3"/></g>`
-        + `<text x="14" y="48" font-family="Black Han Sans" font-size="18" fill="#FF5A36" stroke="${K}" stroke-width="2.5" paint-order="stroke">쿵쿵!</text><text x="92" y="146" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="12" fill="${K}">(집중 실패 37번째)</text>`]
+      daughter: ['(상상) 고3 딸', `<rect width="178" height="150" fill="#F2E8FF"/><rect width="178" height="22" fill="#D9CCEA"/><path d="M0 22 H178" stroke="${K}" stroke-width="3"/><path d="M60 22 l6 7 l-5 5 l7 6 M118 22 l-4 6 l5 4" stroke="${K}" stroke-width="2" fill="none"/>`
+        + [[52, 34], [70, 30], [120, 32], [108, 40], [64, 44]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.2" fill="#B8A99A"/>`).join('')
+        + `<text x="8" y="44" font-family="Black Han Sans" font-size="17" fill="#FF5A36" stroke="${K}" stroke-width="2.5" paint-order="stroke" transform="rotate(-8 8 44)">쿵쿵!</text>`
+        + `<rect x="132" y="30" width="38" height="34" fill="#fff" stroke="${K}" stroke-width="2.5"/><rect x="132" y="30" width="38" height="10" fill="#E23B3B" stroke="${K}" stroke-width="2.5"/><text x="151" y="58" text-anchor="middle" font-family="Black Han Sans" font-size="12" fill="${K}">D-100</text>`
+        + `<rect x="6" y="118" width="166" height="10" fill="#B5793F" stroke="${K}" stroke-width="3"/><path d="M40 118 l22 -8 l22 8 l22 -8 l0 8" fill="#fff" stroke="${K}" stroke-width="2.5"/><path d="M118 112 l18 -6 M128 108 l10 6" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/>`
+        + `<g class="jit">`
+        + `<path d="M48 120 q0 -26 26 -28 q26 2 26 28z" fill="#5B8DEF" stroke="${K}" stroke-width="3"/>`
+        + `<path d="M56 98 Q38 84 44 62" stroke="${K}" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M56 98 Q38 84 44 62" stroke="#5B8DEF" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M92 98 Q110 84 104 62" stroke="${K}" stroke-width="12" stroke-linecap="round" fill="none"/><path d="M92 98 Q110 84 104 62" stroke="#5B8DEF" stroke-width="7" stroke-linecap="round" fill="none"/>`
+        + `<path d="M100 40 q16 -8 22 4 q-10 -2 -14 8z" fill="#2B2230" stroke="${K}" stroke-width="2.5"/>`
+        + `<circle cx="74" cy="66" r="25" fill="#FFE1C4" stroke="${K}" stroke-width="3"/><path d="M49 62 q0 -27 25 -27 q25 0 25 27 q-6 -10 -12 -12 l-4 6 l-6 -8 l-6 8 l-6 -8 l-5 7 q-8 0 -11 7z" fill="#2B2230" stroke="${K}" stroke-width="2.5"/>`
+        + `<path d="M60 60 l9 5 l-9 5 M88 60 l-9 5 l9 5" stroke="${K}" stroke-width="3" fill="none" stroke-linecap="round"/>`
+        + `<path d="M62 71 q-3 10 -1 20 M86 71 q3 10 1 20" stroke="#5DB7F0" stroke-width="4" stroke-linecap="round" fill="none"/>`
+        + `<ellipse cx="74" cy="80" rx="8" ry="6" fill="#7A1F1F" stroke="${K}" stroke-width="2.5"/><path d="M68 77 h12" stroke="#fff" stroke-width="2"/>`
+        + `<ellipse cx="44" cy="62" rx="8" ry="7" fill="#FFE1C4" stroke="${K}" stroke-width="2.5"/><ellipse cx="104" cy="62" rx="8" ry="7" fill="#FFE1C4" stroke="${K}" stroke-width="2.5"/>`
+        + `<path d="M56 30 l4 -8 l4 6 l4 -8 l4 6 l4 -8 l4 6 l4 -8" stroke="#FF5A36" stroke-width="2.5" fill="none" stroke-linejoin="round"/></g>`
+        + `<text x="89" y="145" text-anchor="middle" font-family="Noto Sans KR" font-weight="900" font-size="12" fill="${K}">(집중 실패 37번째)</text>`]
     };
     return I[k] || null;
   }
@@ -640,27 +660,29 @@ class Component extends DCLogic {
         { s: 'me', t: '누구세요?', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], fx: [['(조심조심)', 150, 546, 15, '#fff', -3, 0.2]] },
         { s: 'aj', t: '안녕하세요~ 아래층 502호예요.', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 1.0]] },
         { s: 'aj', t: '저희 윗집, 602호 애들이\n쿵쿵거려서요…', add: 1, v: '7b', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], beats: [[1.4, { aj: 'bow' }]], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0], ['쿵쿵…', 40, 440, 26, '#FF5A36', -6, 1.2]] },
-        { s: 'aj', t: '딸 공부에 방해가 돼서요.', add: 1, v: '7c', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], mo: { aj: 'bow' }, inset: 'daughter', insetTop: 412, insetLeft: 1, fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0]] } ] },
+        { s: 'aj', t: '딸 공부에 방해가 돼서요.', add: 1, v: '7c', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], mo: { aj: 'bow' }, inset: 'daughter', insetTop: 384, insetLeft: 1, insetW: 206, fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0]] } ] },
       { bg: 'intercom', bgm: 'comic', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'shock', 232, 520, 124, { a: 'jit' })], lines: [
         { s: 'me', t: '저기… 저희는 602호가 아니라, 702호인데요?', beats: [[1.6, { bg: 'aptFlash' }], [2.8, { bg: '' }]], sfxs: [['whoosh', 1.6, .7]] },
         { s: 'aj', t: '네~ 알아요.\n그래서 말인데…' },
-        { s: 'aj', t: '실례지만, 제가 여기서\n좀 뛰어도 될까요?', add: 1, v: '9b', beats: [[1.45, { aj: 'sparkle' }]], fx: [['두둥!!', 236, 120, 44, '#FF4F4F', -8, 1.55], ['(눈만 반짝)', 150, 392, 16, '#fff', -4, 1.75], ['(동공 지진)', 150, 500, 16, '#fff', -3, 2.0]], sfxs: [['dundun', 1.55, .9]], shakeAt: 1.6, gap: 1300 } ] },
+        { s: 'aj', t: '실례지만, 제가 여기서\n좀 뛰어도 될까요?', add: 1, v: '9b', beats: [[1.45, { aj: 'sparkle' }], [1.6, { na: 'shock' }]], laser: { at: 1.6, eyes: [[121, 482], [174, 482]], to: [286, 296] }, fx: [['두둥!!', 236, 120, 44, '#FF4F4F', -8, 1.55], ['피슝—!', 196, 236, 30, '#FF2A2A', 10, 1.65], ['(앗 뜨거)', 246, 330, 16, '#fff', 4, 2.0]], sfxs: [['dundun', 1.55, .9], ['zap', 1.6, .8]], shakeAt: 1.6, gap: 900 },
+        { s: 'mev', t: '…방금 눈에서 레이저 나온 거,\n나만 봤어?', add: 1, v: '9c', mo: { aj: 'polite', na: 'shock' }, fx: [['(앞머리 탄 냄새)', 200, 330, 15, '#fff', -4, 0.4]] } ] },
       { bg: 'door', bgm: 'comic', ch: [C('mom', 'welcome', 6, 520, 180), C('aj', 'polite', 206, 520, 146)], lines: [
         { s: 'mom', t: '아이고~ 들어오세요, 들어오세요!', fx: [['망설임 0초', 20, 120, 30, '#FF4F7B', -6, 0.4], ['철컥!', 250, 200, 28, '#fff', 6, 0.1], ['(고민한 시간: 0.0초)', 24, 168, 15, '#fff', -4, 1.1]], sfxs: [['latch', 0.05, .7], ['creak', 0.3, .6]] },
-        { s: 'aj', t: '그럼… 실례 좀 하겠습니다.', mo: { mom: 'nod', aj: 'bow' }, beats: [[1.0, { aj: 'polite' }], [1.8, { aj: 'breath' }]], fx: [['① (꾸벅)', 160, 140, 16, '#fff', -3, 0.2], ['② (슬리퍼 가지런히 ✓)', 150, 180, 15, '#fff', 3, 0.6], ['③ (원피스 매무새 착착)', 150, 220, 15, '#fff', -3, 1.1], ['후읍—', 236, 268, 30, '#fff', 6, 1.8]], sfxs: [['tiptoe', 0.5, .5]] } ] },
+        { s: 'mev', t: '엄마…? 우리 집 거실이\n언제부터 헬스장이었어?', add: 1, v: '10b', fx: [['(입장료 무료)', 24, 168, 16, '#fff', -4, 0.5]] },
+        { s: 'aj', t: '그럼… 실례 좀 하겠습니다.', mo: { mom: 'nod', aj: 'bow' }, beats: [[1.0, { aj: 'polite' }], [1.8, { aj: 'breath' }]], fx: [['〈입장 체크리스트〉', 18, 118, 16, '#FFD23F', -3, 0.1], ['① 꾸벅 ✓', 24, 154, 18, '#fff', -3, 0.3], ['② 슬리퍼 정렬 ✓', 24, 192, 18, '#fff', 2, 0.7], ['③ 발목 풀기 ✓', 24, 230, 18, '#fff', -2, 1.1], ['후읍—', 236, 268, 30, '#fff', 6, 1.8]], sfxs: [['tiptoe', 0.5, .5]] } ] },
       { bg: 'living', bgm: 'shoujo', ch: [C('dad', 'calm', -2, 514, 140), C('aj', 'polite', 106, 548, 152, { a: 'walkin' }), C('mom', 'watch', 250, 514, 122)], lines: [
         { s: 'nar', t: '그 점잖던 아주머니가… 천천히 걸어오셨어요.', fx: [['(아빠: …누구세요?)', 16, 300, 16, '#fff', -3, 0.4], ['사뿐', 210, 540, 22, '#fff', 6, 0.6], ['사뿐', 150, 548, 22, '#fff', -4, 1.6], ['?', 120, 240, 34, '#fff', 8, 1.2], ['?', 330, 280, 30, '#fff', -6, 1.6]], sfxs: [['tiptoe', 0.3, .5], ['tiptoe', 1.4, .5]] },
         { s: 'nar', t: '그리고… 아빠랑 엄마 앞에서,', ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'polite', 106, 548, 152), C('mom', 'watch', 250, 514, 122)] },
         { s: 'nar', t: '신들린 것처럼\n미친 듯이 뛰기 시작했어요!!!', add: 1, v: '13b', jump: 1, jStart: 1, jumpAt: 0, bgm: 'tense', bgmAt: 0, ch: LIV, beats: [[0, { aj: 'crazy' }]], flashAt: 0, fx: [['쿠웅!!', 150, 150, 46, '#FF5A36', -8, 0]] },
         { s: 'mev', t: '방금… 공중에서 반 바퀴 도신 거 맞지?', jump: 1, ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'crazy2', 102, 540, 160, { a: 'flip' }), C('mom', 'watch', 250, 514, 122)], bro: 'look', broMark: '?!' } ] },
       { bg: 'living', bgm: 'tense', ch: LIV, lines: [
-        { s: 'mev', t: '아빠는 리모컨 쥔 채로… 숨을 안 쉬고 계시고.', jump: 1, bg: 'dadZ', ch: [C('aj', 'scream', 236, 330, 110, { a: 'hop', z: 0 }), C('dad', 'hold', 20, 520, 300)], fx: [['(숨 참기 12초째…)', 20, 120, 17, '#fff', -4, 0.8]] },
+        { s: 'mev', t: '아빠는 리모컨 쥔 채로… 숨을 안 쉬고 계시고.', jump: 1, bg: 'dadZ', ch: [C('aj', 'scream', 236, 330, 110, { a: 'hop', z: 0 }), C('dad', 'hold', 20, 520, 300)], beats: [[1.7, { dad: 'holdP' }]], fx: [['(숨 참기 12초째…)', 20, 120, 17, '#fff', -4, 0.8], ['(빨강 → 보라 진행 중)', 20, 168, 17, '#fff', -4, 1.8]] },
         { s: 'mev', t: '가족사진 속 할아버지 표정이 바뀐 건… 기분 탓이겠지?', jump: 1, bg: 'photoZ', ch: [], beats: [[1.8, { eye: 1 }]], fx: [['(움찔)', 40, 470, 26, '#fff', -6, 1.8], ['(할아버지: 이게 뭔 일이여…)', 120, 112, 15, '#fff', 3, 2.4]] },
         { s: 'mev', t: '근데… 왜 내 속이 다 시원하냐.', jump: 1, max: 1, ch: LIV, bro: 'scared', broMark: '!!' } ] },
       { bg: 'living', bgm: 'tense', ch: [C('dad', 'relief', -2, 514, 140), C('aj', 'crazy2', 102, 540, 160, { a: 'freeze' }), C('mom', 'call', 250, 514, 122)], lines: [
         { s: 'mom', t: '저기… 아주머니!', bgm: '', drops: 1, gap: 1100, fx: [['뚝.', 40, 130, 44, '#fff', 0, 0.2], ['(땀방울까지 일시정지)', 150, 190, 15, '#fff', 3, 0.6]], sfxs: [['scratch', 0, .8]] },
-        { s: 'mev', t: '그래, 엄마… 이제 말려야지.', bgm: '', drops: 1, ch: [C('dad', 'relief', -2, 514, 140), C('aj', 'crazy2', 102, 540, 160, { a: 'freeze' }), C('mom', 'watch', 250, 514, 122, { a: 'approach' })], fx: [['째깍…', 160, 170, 22, '#fff', -4, 0.4], ['째깍…', 170, 206, 22, '#fff', 4, 1.4], ['(아빠: 드디어…!)', 16, 300, 16, '#fff', -3, 0.8]], sfxs: [['tick', 0.3, .5], ['tick', 1.3, .5]] },
-        { s: 'mom', t: '이것도 좀… 써 보세요.', bg: 'rays', ch: [C('aj', 'sparkle', 4, 520, 175), C('mom', 'offer', 196, 520, 170, { f: 1 })], flashAt: 0.1, flashCol: '#FFF7C2', fx: [['✨ 전설의 마대자루 ✨', 34, 120, 30, '#FF4F7B', -4, 0.6], ['(두 손으로 공손히)', 120, 172, 16, '#fff', 3, 1.2]], sfxs: [['sparkle', 0.1, .8], ['pow', 0.15, .7]] },
+        { s: 'mev', t: '그래, 엄마… 이제 말려야지.', bgm: '', drops: 1, ch: [C('dad', 'relief', -2, 514, 140), C('aj', 'crazy2', 102, 540, 160, { a: 'freeze' }), C('mom', 'watch', 250, 514, 122, { a: 'approach', z: 4 })], fx: [['째깍…', 160, 170, 22, '#fff', -4, 0.4], ['째깍…', 170, 206, 22, '#fff', 4, 1.4], ['(아빠: 드디어…!)', 16, 300, 16, '#fff', -3, 0.8]], sfxs: [['tick', 0.3, .5], ['tick', 1.3, .5]] },
+        { s: 'mom', t: '이것도 좀… 써 보세요.', bg: 'rays', ch: [C('aj', 'sparkle', 4, 520, 175), C('mom', 'offer', 196, 520, 170, { f: 1 })], flashAt: 0.1, flashCol: '#FFF7C2', shakeAt: 1.0, beats: [[1.0, { aj: 'crazy' }]], trophy: 1, laser: { at: 1.0, eyes: [[67, 285], [121, 285]], to: [338, 408] }, fx: [['✨ 전설의 마대자루 ✨', 34, 120, 30, '#FF4F7B', -4, 0.6], ['(두 손으로 공손히)', 120, 172, 16, '#fff', 3, 0.5], ['번뜩!', 40, 230, 34, '#FFD23F', -8, 1.0], ['(타겟 락온)', 140, 300, 16, '#fff', 4, 1.2]], sfxs: [['sparkle', 0.1, .8], ['pow', 0.15, .7], ['zap', 1.0, .8]] },
         { s: 'mev', t: '엄마?!?!', bg: 'pinkZ', ch: [C('na', 'shock', 20, 520, 250, { a: 'jit' }), C('dad', 'turn', 240, 520, 130)], fx: [['!!!', 270, 140, 56, '#FF4F4F', 10, 0], ['(아빠 고개 홱)', 236, 330, 15, '#fff', 4, 0.3]], shakeAt: 0 } ] },
       { bg: 'living', bgm: 'tense', ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'mopUp', 96, 540, 186), C('mom', 'proud', 250, 514, 122)], lines: [
         { s: 'nar', t: '바닥을 부숴 버릴 듯한 기세로…', mop: 1, mStart: 1 },
@@ -671,11 +693,11 @@ class Component extends DCLogic {
         { s: 'mev', t: '엄마까지… 눈이 돌았어.', mop: 1, ch: [C('mom', 'groove', 60, 520, 270, { a: 'bobf' })], bg: 'pinkZ', fx: [['(눈에 별 뜸)', 24, 130, 24, '#FF4F7B', -5, 0.5], ['(구령 장인 데뷔)', 210, 172, 16, '#fff', 4, 1.0]] },
         { s: 'mev', t: '602호 애들아… 오늘은 일찍 자자.', mop: 1, mEnd: 1, ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'mopUp', 96, 540, 186), C('mom', 'groove', 250, 514, 122, { a: 'bobf' })], bro: 'blanket', broMark: '' } ] },
       { bg: 'living', bgm: 'comic', ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'after', 106, 548, 152), C('mom', 'proud', 250, 514, 122)], lines: [
-        { s: 'aj', t: '아이고, 고맙습니다~\n그럼 안녕히 계세요.', beats: [[2.0, { aj: 'bow' }]], fx: [['(산발 머리 쓱쓱)', 130, 236, 15, '#fff', -4, 0.1], ['(마대자루 두 손 반납)', 196, 300, 15, '#fff', 3, 0.7], ['(90도 인사)', 130, 548, 16, '#fff', -3, 2.0]] },
+        { s: 'aj', t: '아이고, 고맙습니다~\n그럼 안녕히 계세요.', beats: [[2.0, { aj: 'bow' }]], card: { at: 0.3, title: '오늘의 운동 기록', rows: ['종목: 층간 줌바', '시간: 5분 꽉', '칼로리: -323kcal', '스트레스: -100%'] }, fx: [['(산발 머리 쓱쓱)', 214, 230, 15, '#fff', -4, 0.1], ['(피부 광채 +200%)', 196, 272, 15, '#FFD23F', 3, 0.9], ['(90도 인사)', 20, 330, 16, '#fff', -3, 2.0]], sfxs: [['ding', 0.3, .6], ['sparkle', 0.9, .5]] },
         { s: 'mev', t: '숨을 몰아쉬며… 아빠가 한마디 하셨다.', wait: 700, bgm: '', ch: [C('dad', 'exhale', 20, 520, 300)], bg: 'dadZ', fx: [['탁!', 270, 120, 46, '#fff', 8, -0.7]], sfxs: [['slam', -0.7, .9], ['tick', 0.4, .4], ['tick', 1.4, .4]] },
-        { s: 'dad', t: '…저 여자는, 미친 여자야.', bgm: '', ch: [C('dad', 'turn', 20, 520, 300)], beats: [[0.9, { dad: 'deadpan' }]], bg: 'dadZ', gap: 1500, fx: [['(우리 집 가훈 등극)', 24, 130, 18, '#fff', -4, 2.2], ['— 702호 아빠, 2026', 170, 172, 15, '#fff', 3, 2.6]] } ] },
+        { s: 'dad', t: '…저 여자는, 미친 여자야.', bgm: '', ch: [C('dad', 'turn', 20, 520, 300)], beats: [[0.9, { dad: 'deadpan' }]], bg: 'dadZ', gap: 1500, motto: 2.0, fx: [['(가훈 액자 즉시 제작)', 96, 238, 15, '#fff', 3, 2.6]], sfxs: [['stamp', 2.0, .8]] } ] },
       { bg: 'aptNight', bgm: 'finale', ch: [C('bro', 'blanket', 96, 346, 168)], lines: [
-        { s: 'nar', t: '그날 밤, 602호는… 쥐 죽은 듯 조용했대요.', fx: [['조용…', 260, 250, 26, '#fff', 6, 0.8], ['덜덜', 60, 300, 22, '#8FD3FF', -6, 1.2], ['(고3 딸: 집중 100%)', 150, 500, 15, '#fff', -3, 1.8]] },
+        { s: 'nar', t: '그날 밤, 602호는… 쥐 죽은 듯 조용했대요.', gap: 2000, card: { at: 1.0, top: 66, title: '602호 소음 측정기', rows: ['어제: 98dB (전투기급)', '오늘: 0dB (도서관급)', '상태: 이불 속 반성 중'] }, fx: [['조용…', 260, 250, 26, '#fff', 6, 0.8], ['덜덜', 60, 300, 22, '#8FD3FF', -6, 1.2], ['(화장실도 까치발)', 196, 340, 15, '#fff', 4, 2.2], ['(고3 딸: 집중 100%)', 150, 500, 15, '#fff', -3, 2.6]], sfxs: [['ding', 1.0, .5]] },
         { s: 'sys', t: '', cm: 1, noBox: 1, hold: 8500 },
         { s: 'sys', t: '', end: 1, noBox: 1 } ] }
     ];
@@ -769,7 +791,7 @@ class Component extends DCLogic {
       (l.sfxs || []).forEach(([n, d, v]) => this.later(() => this.sfx(n, v == null ? .85 : v), Math.max(0, d * 1000 + (d < 0 ? (l.wait || 0) : 0))));
       if (l.s === 'sys') {
         this.setState({ shown: 0, typing: false });
-        if (l.cm) { if (this.bg) this.fade(this.bg.a, .75); this.sfx('combo2', .5); for (let k = 0; k < 6; k++) this.later(() => this.sfx(k === 0 ? 'ding' : 'blip', k === 0 ? .6 : .55), (0.4 + k * 1.15) * 1000 + 80); }
+        if (l.cm) { if (this.bg) this.fade(this.bg.a, .75); this.sfx('combo2', .5); for (let k = 0; k < 5; k++) this.later(() => this.sfx(k === 0 ? 'ding' : 'blip', k === 0 ? .6 : .55), (1.0 + k * 1.15) * 1000 + 80); }
         if (l.end) { this.sfx('sting', .8); return; }
         if (l.hold) this.later(() => this.auto(ci, li), l.hold);
         return;
@@ -921,28 +943,62 @@ class Component extends DCLogic {
         if (ev === 'spin' && now - st.capAt < 600) cls = 'spinOnce';
       }
       if (k === 'aj' && mop && bgKey === 'living' && x.m === 'mopUp') { m = recent && tAge < 360 ? 'mopDown' : 'mopUp'; cls = recent && tAge < 360 ? 'slamDown' : ''; }
-      if (k === 'dad' && jump && bgKey === 'living' && m === 'frozen' && st.mad > 50) m = 'hold';
+      if (k === 'dad' && mop && bgKey === 'living' && m === 'frozen') { m = (300 - st.mopT) > 90 || l.mEnd ? 'burst' : 'holdP'; cls = 'jit'; }
+      if (k === 'dad' && jump && bgKey === 'living' && m === 'frozen' && st.mad > 50) m = st.mad > 78 ? 'holdP' : 'hold';
       if (k === 'dad' && st.maxAt && jump && bgKey === 'living') m = 'choke';
       if (k === 'mom' && jump && bgKey === 'living' && (st.maxAt || ev === 'mom')) m = 'nod';
       if (k === 'mom' && mop && bgKey === 'living' && ev === 'mom' && x.m === 'proud') m = 'clap';
       if (k === 'dad' && ev === 'dad' && bgKey === 'living') cls = 'shBigA';
       if (k === 'dad' && ['frozen', 'hold', 'choke'].includes(m) && !cls) cls = 'jit';
-      return { x: x.x, b: 700 - x.fy, w: x.w, h, z: x.z != null ? x.z : (x.k === 'aj' ? 6 : 1 + i), sx: x.f ? -1 : 1, cls, m, k };
+      return { legs: k === 'aj' && bgKey === 'living' ? 'block' : 'none', x: x.x, b: 700 - x.fy, w: x.w, h, z: x.z != null ? x.z : (x.k === 'aj' ? 3 : 1 + i), sx: x.f ? -1 : 1, cls, m, k };
     });
     const pop = st.step % 2 ? 'popA' : 'popB';
-    let fxHtml = (l.fx || []).map(([t, x, y, s, col, r, d]) => `<span class="sfx ${pop}${s <= 20 ? ' smallT' : ''}" style="position:absolute;left:${x}px;top:${y}px;font-size:${s}px;color:${s <= 20 && col === '#1b1b1b' ? '#fff' : col};rotate:${r}deg;animation-delay:${still ? 0 : Math.max(0, d + (l.wait || 0) / 1000)}s">${t}</span>`).join('');
+    let fxHtml = (l.fx || []).map(([t, x, y, s, col, r, d]) => `<span class="sfx ${pop}${s <= 20 ? ' smallT' : ''}" style="position:absolute;left:${x}px;top:${y}px;font-size:calc(${s}px * var(--tz,1));color:${s <= 20 && col === '#1b1b1b' ? '#fff' : col};rotate:${r}deg;animation-delay:${still ? 0 : Math.max(0, d + (l.wait || 0) / 1000)}s">${t}</span>`).join('');
+    if (mopWide && (300 - st.mopT > 90 || l.mEnd)) {
+      fxHtml += [[-6, 0], [104, 0.25]].map(([x, d]) => `<span style="position:absolute;left:${x}px;bottom:296px;width:34px;height:60px;pointer-events:none"><svg viewBox="0 0 34 60" width="34" height="60" style="overflow:visible"><g class="${still ? '' : 'steamUp'}" style="animation-delay:${d}s"><path d="M17 58 q-14 -8 -4 -20 q-12 -10 2 -20 q-6 -12 8 -16 q10 6 2 16 q12 8 0 20 q10 10 -8 20z" fill="#fff" stroke="#1b1b1b" stroke-width="2.5"/></g></svg></span>`).join('')
+        ;
+    }
+    if (l.motto != null && (still || el >= l.motto)) {
+      const d0 = still ? 0 : Math.max(0, l.motto - el);
+      fxHtml += `<div style="position:absolute;left:22px;right:22px;top:96px;padding:10px 8px 8px;background:#FFFDF5;border:9px solid #8A5A2B;outline:3px solid #1b1b1b;box-shadow:5px 5px 0 #1b1b1b;rotate:-2deg;text-align:center;font-family:'Black Han Sans',sans-serif;color:#1b1b1b;animation:s3combo .45s ${d0}s ease-out both;z-index:3"><div style="font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:calc(13px * var(--tz,1));color:#B5793F">家 訓</div><div style="font-size:calc(25px * var(--tz,1));line-height:1.2;white-space:nowrap">저 여자는 미친 여자다</div><div style="font-family:'Noto Sans KR',sans-serif;font-weight:900;font-size:calc(12px * var(--tz,1));margin-top:2px">— 702호 아빠 —</div><span style="position:absolute;right:6px;bottom:4px;width:26px;height:26px;border:2.5px solid #E23B3B;color:#E23B3B;border-radius:4px;font-size:calc(11px * var(--tz,1));line-height:21px;rotate:8deg">인</span></div>`;
+    }
+    if (l.trophy) {
+      const K = '#1b1b1b';
+      fxHtml += `<svg viewBox="0 0 140 260" style="position:absolute;left:248px;bottom:200px;width:140px;height:260px;overflow:visible;pointer-events:none;z-index:2;scale:-1 1"><circle cx="46" cy="52" r="58" fill="#FFF3A8" opacity=".85"/><circle cx="46" cy="52" r="40" fill="#fff" opacity=".9"/><line x1="104" y1="252" x2="46" y2="62" stroke="${K}" stroke-width="13" stroke-linecap="round"/><line x1="104" y1="252" x2="46" y2="62" stroke="#E0A85E" stroke-width="8" stroke-linecap="round"/><line x1="102" y1="246" x2="47" y2="66" stroke="#F6D29A" stroke-width="2.5" stroke-linecap="round"/>`
+        + [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(k => `<path d="M46 50 q${k * 6} -10 ${k * 9} 34" stroke="${K}" stroke-width="10" stroke-linecap="round" fill="none"/><path d="M46 50 q${k * 6} -10 ${k * 9} 34" stroke="${k % 2 ? '#E6DBC4' : '#F7F0E0'}" stroke-width="6" stroke-linecap="round" fill="none"/>`).join('').replace(/M46 50 q(-?\d+) -10 (-?\d+) 34/g, (m, a, b) => `M46 50 q${a} -10 ${46 + +b - 46} 34`)
+        + `<rect x="34" y="44" width="24" height="16" rx="4" fill="#C8A165" stroke="${K}" stroke-width="2.5"/><path d="M8 10 l6 6 M88 8 l-6 7 M46 -14 v10 M-4 54 h10 M96 56 h-10" stroke="#FFB800" stroke-width="4" stroke-linecap="round"/></svg>`;
+    }
+    if (l.card && (still || el >= l.card.at)) {
+      const d0 = still ? 0 : Math.max(0, l.card.at - el);
+      fxHtml += `<div class="sfxCard" style="position:absolute;left:14px;top:${l.card.top || 104}px;width:188px;padding:8px 10px;background:#fff;border:3px solid #1b1b1b;border-radius:12px;box-shadow:4px 4px 0 #1b1b1b;rotate:-3deg;font-family:'Noto Sans KR',sans-serif;font-weight:900;color:#1b1b1b;animation:s3combo .45s ${d0}s ease-out both;z-index:3"><div style="font-size:calc(14px * var(--tz,1));background:#5CC4A8;color:#fff;border-radius:6px;padding:1px 6px;margin-bottom:4px;white-space:nowrap">${l.card.title}</div>${l.card.rows.map(r => `<div style="font-size:calc(14px * var(--tz,1));line-height:1.45;white-space:nowrap">${r}</div>`).join('')}</div>`;
+    }
+    if (l.laser && (still || el >= l.laser.at)) {
+      const L = l.laser, d0 = still ? 0 : Math.max(0, L.at - el);
+      fxHtml += L.eyes.map(([ex, eb]) => { const dx = L.to[0] - ex, dy = eb - L.to[1], len = Math.hypot(dx, dy), ang = Math.atan2(dy, dx) * 180 / Math.PI;
+        return `<div style="position:absolute;left:${ex}px;bottom:${eb - 5}px;width:${len.toFixed(0)}px;height:10px;transform-origin:0 50%;rotate:${ang.toFixed(1)}deg;border-radius:6px;background:linear-gradient(180deg,#FF2A2A 0%,#FFE0E0 45%,#fff 50%,#FFE0E0 55%,#FF2A2A 100%);box-shadow:0 0 10px 4px rgba(255,40,40,.75);animation:s3laser .35s ${d0}s both"></div><div style="position:absolute;left:${ex - 11}px;bottom:${eb - 11}px;width:22px;height:22px;border-radius:50%;background:radial-gradient(#fff 30%,#FF3B3B 60%,rgba(255,59,59,0) 72%);animation:s3glow .3s ${d0}s infinite"></div>`; }).join('')
+        + `<div style="position:absolute;left:${L.to[0] - 30}px;bottom:${L.to[1] - 30}px;width:60px;height:60px;border-radius:50%;background:radial-gradient(#fff 20%,#FFD23F 45%,rgba(255,90,54,.0) 70%);animation:s3glow .25s ${d0}s infinite"></div>`;
+    }
     // 쿵/쾅 효과: 글자 + 바닥 물결
     let dustS = '';
+    const gOnTop = 206;
     if (recent) {
       const R = this.rnd(thN * 5 + 1), A = thN % 2 ? 'popA' : 'popB';
       const W = mop ? ['쾅!!', '콰앙!', '쿵!!', '쾅!'] : ['쿵!', '쿵쿵!', '쿠웅!', '쿵!!'];
       const fs = last.big ? 44 : 34;
       if (bgKey === 'living' || bgKey === 'dadZ' || bgKey === 'photoZ' || bgKey === 'zenZ') {
         const zoomBg = bgKey !== 'living';
-        fxHtml += `<span class="sfx ${A}" style="position:absolute;left:${Math.round(mopWide ? 252 + R() * 36 : bgKey === 'dadZ' ? 6 + R() * 60 : bgKey === 'photoZ' ? 190 + R() * 90 : 10 + R() * 240)}px;top:${Math.round(mopWide ? 250 + R() * 70 : bgKey === 'dadZ' ? 214 + R() * 30 : bgKey === 'photoZ' ? 420 + R() * 40 : bgKey === 'zenZ' ? 496 + R() * 20 : 470 + R() * 40)}px;font-size:${fs}px;color:${mop ? '#FF5A36' : '#FFD23F'};rotate:${Math.round(R() * 24 - 12)}deg">${W[thN % 4]}</span>`;
+        fxHtml += `<span class="sfx ${A}" style="position:absolute;left:${Math.round(mopWide ? 252 + R() * 36 : bgKey === 'dadZ' ? 6 + R() * 60 : bgKey === 'photoZ' ? 190 + R() * 90 : 10 + R() * 240)}px;top:${Math.round(mopWide ? 250 + R() * 70 : bgKey === 'dadZ' ? 214 + R() * 30 : bgKey === 'photoZ' ? 420 + R() * 40 : bgKey === 'zenZ' ? 496 + R() * 20 : 470 + R() * 40)}px;font-size:calc(${fs}px * var(--tz,1));color:${mop ? '#FF5A36' : '#FFD23F'};rotate:${Math.round(R() * 24 - 12)}deg">${W[thN % 4]}</span>`;
         if (bgKey === 'living') fxHtml += `<span class="ring" style="position:absolute;left:${mop ? 80 : 92}px;top:512px;width:200px;height:40px;border-radius:50%;border:6px solid rgba(255,255,255,.85);pointer-events:none"></span>`;
       }
       const big = last.big || afterMax || mop;
+      if (!still && tAge < 480 && (bgKey === 'living' || bgKey === 'dadZ' || bgKey === 'photoZ')) {
+        const ix = mopWide ? 150 : 183, iy = bgKey === 'living' ? 528 : 470, RB = this.rnd(thN * 13 + 7);
+        fxHtml += `<div style="position:absolute;inset:0;background:radial-gradient(circle at ${ix}px ${iy}px,rgba(255,255,255,.95) 0,rgba(255,240,180,.55) 120px,rgba(255,255,255,0) 300px);animation:s3tflash .28s ease-out both;z-index:5;pointer-events:none"></div>`;
+        fxHtml += `<svg viewBox="-150 -150 300 300" style="position:absolute;left:${ix - 150}px;top:${iy - 150}px;width:300px;height:300px;animation:s3burst .38s ease-out both;pointer-events:none;overflow:visible">${Array.from({ length: 14 }, (_, i) => { const a = i / 14 * Math.PI * 2 + thN; return `<path d="M${(Math.cos(a) * 40).toFixed(0)} ${(Math.sin(a) * 40).toFixed(0)} L${(Math.cos(a - .06) * 140).toFixed(0)} ${(Math.sin(a - .06) * 140).toFixed(0)} L${(Math.cos(a + .06) * 140).toFixed(0)} ${(Math.sin(a + .06) * 140).toFixed(0)}Z" fill="${i % 2 ? '#FFD23F' : '#fff'}" stroke="#1b1b1b" stroke-width="2"/>`; }).join('')}</svg>`;
+        for (let i = 0; i < 9; i++) fxHtml += `<span style="position:absolute;left:${ix - 8}px;top:${iy - 8}px;width:${10 + Math.round(RB() * 10)}px;height:${8 + Math.round(RB() * 8)}px;background:${i % 3 ? '#C9A070' : '#F3E6CF'};border:2px solid #1b1b1b;border-radius:3px;--sx:${Math.round(RB() * 260 - 130)}px;--sy:${Math.round(-60 - RB() * 160)}px;animation:s3deb .6s cubic-bezier(.2,.7,.4,1) both;pointer-events:none"></span>`;
+      }
+      const tapsC = jump ? st.jTaps : st.mTaps;
+      if (!still && st.lastTap && now - st.lastTap < 700 && tapsC >= 2) fxHtml += `<span class="sfx" style="position:absolute;right:14px;top:${gOnTop}px;font-size:calc(${tapsC >= 10 ? 40 : 32}px * var(--tz,1));color:${tapsC >= 10 ? '#FF4F7B' : '#FFD23F'};rotate:-6deg;animation:${tapsC % 2 ? 's3combo' : 's3comboB'} .4s ease-out both;z-index:6">×${tapsC} COMBO!</span>`;
       dustS = this.dust(ev === 'dust' ? 60 : (big ? 34 : 18), thN, thN % 2 ? 'dustA' : 'dustB', still, big);
     }
     if (ev === 'sweat' && !still) for (let i = 0; i < 9; i++) fxHtml += `<span class="drop dropF" style="left:${110 + i * 17}px;top:${250 + (i % 3) * 22}px;--sx:${(i - 4) * 9}px;animation-delay:${(i * 0.07).toFixed(2)}s"></span>`;
@@ -983,11 +1039,10 @@ class Component extends DCLogic {
     const mm = Math.floor(st.mopT / 60), ss = Math.floor(st.mopT % 60);
     const cmt = [
       ['자취10년차', '🧹', '#FFD8A8', '4.8천', 1, '502호 아주머니\n마대자루 렌탈 문의드립니다'],
-      ['502호고3', '📚', '#E0D4FF', '3.9천', 0, '고3 딸: 엄마… 위에서 엄마 발소리 나'],
+      ['502호고3', '📚', '#E0D4FF', '3.9천', 0, '502호 고3입니다ㅋㅋ\n엄마 다녀온 날 첫 1등급 받음'],
       ['반전덕후', '😱', '#FFB3C7', '3.1천', 0, '가만히 지켜보던 엄마가\n진짜 빌런이었네ㅋㅋ'],
-      ['종갓집장손', '🖼️', '#C9F2B0', '2.6천', 0, '할아버지 액자 떨어진 거\n제사 때 뭐라고 설명함?'],
-      ['아랫집주민', '🦶', '#9BD3FF', '1.9천', 0, '602호 애들 그날 이후로 까치발로 다님'],
-      ['한줄요약봇', '🤖', '#FFF3B0', '1.4천', 0, '아빠 대사 한 줄로 이 사연 요약 끝']
+      ['602호엄마', '🦶', '#9BD3FF', '2.2천', 0, '602호 엄마예요… 애들이 그날부터\n화장실도 까치발로 가요 감사합니다'],
+      ['한줄요약봇', '🤖', '#FFF3B0', '1.4천', 0, '아빠: 저 여자는 미친 여자야\n엄마: (마대자루 하나 더 주문함)']
     ];
     const ICON_J = '<svg viewBox="0 0 44 30" width="40" height="27" style="display:block;margin:0 auto 1px"><path d="M8 4 q6 -2 10 3 l4 10 q1 5 -4 6 h-12 q-4 -1 -3 -5z" fill="#fff" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 27 h36 M10 22 q-6 2 -8 0 M34 22 q6 2 8 0" fill="none" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/><path d="M28 6 l6 -4 M30 12 l8 -2 M29 18 l7 2" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/></svg>';
     const ICON_M = '<svg viewBox="0 0 44 30" width="40" height="27" style="display:block;margin:0 auto 1px"><path d="M34 2 L16 20" stroke="#1b1b1b" stroke-width="6" stroke-linecap="round"/><path d="M34 2 L16 20" stroke="#E8C68A" stroke-width="3" stroke-linecap="round"/><path d="M8 18 l12 -4 l6 6 l-4 8 h-16 z" fill="#C9CED6" stroke="#1b1b1b" stroke-width="2.5" stroke-linejoin="round"/><path d="M4 28 h24" stroke="#1b1b1b" stroke-width="2.5" stroke-linecap="round"/><path d="M34 22 l6 -2 M33 27 l8 1" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/></svg>';
@@ -998,17 +1053,17 @@ class Component extends DCLogic {
       shakeCls, sceneSvg, frontSvg, fxHtml, popCls: pop,
       aptT: ['apt', 'aptFlash', 'aptNight'].includes(bgKey) ? 'scale(.88)' : 'none', aptSky: ['apt', 'aptFlash', 'aptNight'].includes(bgKey) ? '#1E2440' : 'transparent',
       chAj: pack('aj'), chMom: pack('mom'), chDad: pack('dad'), chNa: pack('na'), chBro: pack('bro'),
-      hasBro: !!l.bro && !big, broM: l.bro || 'look', broSvg: l.bro ? this.broInset(l.bro) : '', broTop: 92, broPop: pop, broBg: l.bro === 'blanket' ? '#2A3150' : '#E7F0FF',
+      hasBro: !!l.bro && !big, broM: l.bro || 'look', broSvg: l.bro ? this.broInset(l.bro) : '', broTop: gOn ? 146 : 92, broPop: pop, broBg: l.bro === 'blanket' ? '#2A3150' : '#E7F0FF',
       broCls: recent && tAge < 300 && l.bro !== 'blanket' ? 'shBigA' : '', broMark: l.broMark || '', broMarkCol: l.bro === 'scared' ? '#8FD3FF' : '#FF4F4F',
       capOn: !!capOn, capTxt: st.cap || '',
-      hasInset: !!ins, insetSvg: ins ? ins[1] : '', insetTag: ins ? ins[0] : '', insetTop: l.insetTop || 92, insetL: l.insetLeft ? '12px' : 'auto', insetR: l.insetLeft ? 'auto' : '8px',
+      hasInset: !!ins, insetSvg: ins ? ins[1] : '', insetTag: ins ? ins[0] : '', insetTop: l.insetTop || (gOn ? 168 : 92), insetW: l.insetW || 160, insetH: Math.round((l.insetW || 160) * 135 / 160), insetL: l.insetLeft ? '12px' : 'auto', insetR: l.insetLeft ? 'auto' : '8px',
       gHud: game && (st.started || still),
-      hudTitle: jump ? '아주머니 광기 게이지' : '마대자루 메시지 전송 중', hudVal: jump ? (st.maxAt ? '광기 MAX!!' : ['① 점잖음…', '② 해방!', '③ 폭주 직전!!'][st.mad < 35 ? 0 : (st.mad < 70 ? 1 : 2)]) : (st.dingAt ? '0:00 땡!' : `${mm}:${String(ss).padStart(2, '0')}`),
+      hudTitle: jump ? '아주머니 광기 게이지' : (st.dingAt ? '아랫집 메시지 전송 완료!' : '마대자루 메시지 전송 중'), hudVal: jump ? (st.maxAt ? '광기 MAX!!' : ['① 점잖음…', '② 해방!', '③ 폭주 직전!!'][st.mad < 35 ? 0 : (st.mad < 70 ? 1 : 2)]) : (st.dingAt ? '수신 ✓' : `${mm}:${String(ss).padStart(2, '0')}`),
       hudValSize: jump ? 16 : 24, hudPct: jump ? Math.round(st.mad) : Math.round((300 - st.mopT) / 3), hudBar: jump ? 'linear-gradient(90deg,#5CC4A8,#FFD23F,#FF4F1A)' : 'linear-gradient(90deg,#C9CED6,#FF9F1C,#FF4F1A)', hudStepsDisp: jump ? 'flex' : 'none',
       bigOn: !!big, bigTxt: big ? big.t : '', bigSize: big ? big.s : 10, bigCol: big ? big.c : '#fff', bigFlash: big ? big.f : '#fff',
-      gBtn: gOn, tap: () => this.tap(), btnAria: jump ? '아주머니 더 높이 뛰게 하기 (선택)' : '마대자루 쾅 내려찍기 (선택)', btnBob: (jump ? st.mad > 66 : true) ? 'bobf' : 'bob',
+      gBtn: gOn, tap: () => this.tap(), btnAria: jump ? '아주머니 더 높이 뛰게 하기 (선택)' : '마대자루 쾅 내려찍기 (선택)', capTop: mopWide ? -436 : -40, btnBob: (st.lastTap && now - st.lastTap < 260 ? 's3btnp ' : '') + ((jump ? st.mad > 66 : true) ? 'bobf' : 'bob'),
       btnBg: jump ? '#FF8A3D' : '#E23B3B', btnIcon: jump ? ICON_J : ICON_M, btnLabel: jump ? '쿵!' : '쾅!', btnSub: taps ? '×' + taps : '눌러봐!',
-      showCm: !!l.cm, cmCount: '3,127', cms: l.cm ? cmt.map(([n, e, col, lk, best, t], k) => ({ n, e, c: col, l: lk, best: !!best, t, d: still ? 0 : (0.4 + k * 1.15).toFixed(2) })) : [],
+      showCm: !!l.cm, cmCount: '3,127', cms: l.cm ? cmt.map(([n, e, col, lk, best, t], k) => ({ n, e, c: col, l: lk, best: !!best, t, d: still ? 0 : (1.0 + k * 1.15).toFixed(2) })) : [],
       boxDisp: l.noBox ? 'none' : 'block', boxPadR: gOn ? 110 : 14, boxBg: echo ? '#F4ECFF' : '#fff', txtSize: 19,
       spkName: sp[0], spkColor: sp[1], spkText: sp[2], txtCol: echo ? '#5B2A86' : '#1b1b1b', txtShadow: echo ? '3px 0 0 rgba(155,93,229,.28), 6px 0 0 rgba(155,93,229,.14)' : 'none',
       shownText: l.t.slice(0, still ? l.t.length : st.shown), restText: still ? '' : l.t.slice(st.shown), caret: st.typing && !still && st.started ? '▍' : '',
