@@ -250,7 +250,7 @@
 </div>
 </sc-if>
 
-<div style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4; min-height: 128px; display: {{boxDisp}}; box-sizing: border-box; padding: 12px {{boxPadR}}px 12px 14px; background: {{boxBg}}; border: 4px solid #1b1b1b; border-radius: 12px; pointer-events: none">
+<div style="position: absolute; left: 8px; right: 8px; bottom: 8px; z-index: 4; height: 118px; overflow: hidden; display: {{boxDisp}}; box-sizing: border-box; padding: 12px {{boxPadR}}px 12px 14px; background: {{boxBg}}; border: 4px solid #1b1b1b; border-radius: 12px; pointer-events: none">
 <sc-if value="{{capOn}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; right: 0; top: -40px; display: flex; justify-content: center; pointer-events: none"><span class="popA" style="padding: 4px 12px; background: rgba(27,27,27,.88); color: #FFD23F; border: 2px solid #fff; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 16px; white-space: nowrap">{{capTxt}}</span></div>
 </sc-if>
@@ -415,6 +415,69 @@ class Component extends DCLogic {
       + photo
       + `<rect x="118" y="203" width="64" height="10" rx="2" fill="#E8C25A" stroke="${K}" stroke-width="1.5"/><path d="M126 208 h48" stroke="#A9842A" stroke-width="1.5" stroke-dasharray="4 3"/>`;
   }
+  // 마대자루 와이드: 아주머니 전신 + 큰 마대자루 (down=내려찍는 순간)
+  mopper(down, n) {
+    const K = '#1b1b1b', SK = '#FFE0C2', DR = '#2A2A2E', cx = 183;
+    const hy = down ? 352 : 338, sh = down ? 410 : 400;
+    const H1 = down ? [168, 452] : [196, 292], H2 = down ? [152, 486] : [222, 270];
+    const dx = H2[0] - H1[0], dy = H2[1] - H1[1];
+    const P1 = down ? [H1[0] - dx * 1.6, H1[1] - dy * 1.6] : [H1[0] - dx * 1.3, H1[1] - dy * 1.3];
+    const P2 = down ? [H2[0] + dx * 2.35, H2[1] + dy * 2.35] : [H2[0] + dx * 2.3, H2[1] + dy * 2.3];
+    const ang = Math.atan2(P2[1] - P1[1], P2[0] - P1[0]) * 180 / Math.PI;
+    const f = (v) => v.toFixed(1);
+    let s = '';
+    // 바닥 그림자
+    s += `<ellipse cx="${cx}" cy="572" rx="58" ry="7" fill="#000" opacity=".18"/>`;
+    // 내려찍기: 지나간 궤적
+    if (down) s += `<g fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".9"><path d="M262 300 Q236 380 176 470"/><path d="M282 318 Q256 396 200 480"/><path d="M244 290 Q214 360 160 440"/></g>`;
+    // 다리·슬리퍼
+    s += `<rect x="163" y="${down ? 520 : 516}" width="14" height="44" rx="5" fill="${SK}" stroke="${K}" stroke-width="2.5"/><rect x="189" y="${down ? 520 : 516}" width="14" height="44" rx="5" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`
+      + `<ellipse cx="168" cy="566" rx="15" ry="7" fill="#FF8FB1" stroke="${K}" stroke-width="2.5"/><ellipse cx="198" cy="566" rx="15" ry="7" fill="#FF8FB1" stroke="${K}" stroke-width="2.5"/>`;
+    // 원피스
+    s += `<path d="M${cx - 18} ${sh - 8} L${cx - 34} ${sh} Q${cx - 40} ${sh + 40} ${cx - 48} 526 Q${cx} 536 ${cx + 48} 526 Q${cx + 40} ${sh + 40} ${cx + 34} ${sh} L${cx + 18} ${sh - 8} Z" fill="${DR}" stroke="${K}" stroke-width="3"/>`
+      + `<path d="M${cx - 30} ${sh + 60} Q${cx} ${sh + 68} ${cx + 30} ${sh + 60}" stroke="#44444C" stroke-width="3" fill="none"/><path d="M${cx - 20} ${sh + 80} l-6 40 M${cx + 18} ${sh + 80} l6 40" stroke="#44444C" stroke-width="2.5"/>`
+      + `<path d="M${cx - 16} ${sh - 4} Q${cx} ${sh + 12} ${cx + 16} ${sh - 4}" stroke="#fff" stroke-width="0" fill="none"/>`
+      + [-14, -7, 0, 7, 14].map(d => `<circle cx="${cx + d}" cy="${sh + 2 + (14 - Math.abs(d)) * 0.45}" r="3.6" fill="#fff" stroke="${K}" stroke-width="1.3"/>`).join('');
+    // 자루(손잡이) — 팔 뒤
+    const handle = `<line x1="${f(P1[0])}" y1="${f(P1[1])}" x2="${f(P2[0])}" y2="${f(P2[1])}" stroke="${K}" stroke-width="12" stroke-linecap="round"/><line x1="${f(P1[0])}" y1="${f(P1[1])}" x2="${f(P2[0])}" y2="${f(P2[1])}" stroke="#D29A55" stroke-width="7" stroke-linecap="round"/><line x1="${f(P1[0])}" y1="${f(P1[1])}" x2="${f(P2[0])}" y2="${f(P2[1])}" stroke="#F0C384" stroke-width="2" stroke-linecap="round" transform="translate(-1.5 -1.5)"/>`;
+    // 마대(걸레 뭉치)
+    const strips = down
+      ? [-40, -28, -16, -4, 8, 20, 32].map((a, i) => `<path d="M0 0 Q${f(Math.cos((a + 90) * Math.PI / 180) * 16)} 6 ${f(-30 + i * 10)} ${f(14 + (i % 2) * 3)}" stroke="${K}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M0 0 Q${f(Math.cos((a + 90) * Math.PI / 180) * 16)} 6 ${f(-30 + i * 10)} ${f(14 + (i % 2) * 3)}" stroke="${i % 2 ? '#CFC4AE' : '#E2D8C3'}" stroke-width="5.5" stroke-linecap="round" fill="none"/>`).join('')
+      : [-3, -2, -1, 0, 1, 2, 3].map((k) => `<path d="M2 ${k * 3.5} q18 ${k * 5} 40 ${k * 9 + 10}" stroke="${K}" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M2 ${k * 3.5} q18 ${k * 5} 40 ${k * 9 + 10}" stroke="${k % 2 ? '#CFC4AE' : '#E2D8C3'}" stroke-width="5.5" stroke-linecap="round" fill="none"/>`).join('');
+    const head = down
+      ? `<g transform="translate(${f(P2[0])} ${f(P2[1])}) scale(1.5)">${strips}<rect x="-9" y="-9" width="18" height="10" rx="3" fill="#8A6A3A" stroke="${K}" stroke-width="2"/></g>`
+      : `<g transform="translate(${f(P2[0])} ${f(P2[1])}) rotate(${f(ang)}) scale(1.4)">${strips}<rect x="-6" y="-9" width="12" height="18" rx="3" fill="#8A6A3A" stroke="${K}" stroke-width="2"/></g>`;
+    s += handle + head;
+    // 팔(검은 소매) + 손
+    const arm = (sx, sy, hx2, hy2) => `<path d="M${sx} ${sy} L${hx2} ${hy2}" stroke="${K}" stroke-width="19" stroke-linecap="round"/><path d="M${sx} ${sy} L${hx2} ${hy2}" stroke="${DR}" stroke-width="13" stroke-linecap="round"/>`;
+    s += arm(cx - 30, sh + 6, H1[0], H1[1]) + arm(cx + 30, sh + 6, H2[0], H2[1])
+      + `<circle cx="${H1[0]}" cy="${H1[1]}" r="9.5" fill="${SK}" stroke="${K}" stroke-width="2.5"/><circle cx="${H2[0]}" cy="${H2[1]}" r="9.5" fill="${SK}" stroke="${K}" stroke-width="2.5"/>`;
+    // 머리: 뽀글 파마 + 뻗친 머리카락
+    const bumps = [[-40, 0], [-38, -18], [-28, -34], [-12, -44], [6, -45], [22, -38], [34, -24], [40, -6], [-44, 16], [44, 14]];
+    s += `<g stroke="${K}" stroke-width="3" stroke-linecap="round" fill="none">${[[-30, -40, -46, -66], [-6, -48, -8, -76], [18, -44, 30, -72], [38, -26, 62, -44], [-42, -14, -66, -26]].map(([a, b, c2, d]) => `<path d="M${cx + a} ${hy + b} Q${cx + (a + c2) / 2 + 8} ${hy + (b + d) / 2} ${cx + c2} ${hy + d}"/>`).join('')}</g>`
+      + bumps.map(([dx2, dy2]) => `<circle cx="${cx + dx2}" cy="${hy + dy2}" r="15" fill="${DR}" stroke="${K}" stroke-width="2.5"/><path d="M${cx + dx2 - 6} ${hy + dy2 - 2} q6 -6 12 0" stroke="#55555C" stroke-width="2" fill="none"/>`).join('')
+      + `<ellipse cx="${cx - 37}" cy="${hy + 8}" rx="7" ry="10" fill="${SK}" stroke="${K}" stroke-width="2.5"/><ellipse cx="${cx + 37}" cy="${hy + 8}" rx="7" ry="10" fill="${SK}" stroke="${K}" stroke-width="2.5"/><circle cx="${cx - 38}" cy="${hy + 20}" r="4" fill="#fff" stroke="${K}" stroke-width="1.5"/><circle cx="${cx + 38}" cy="${hy + 20}" r="4" fill="#fff" stroke="${K}" stroke-width="1.5"/>`
+      + `<ellipse cx="${cx}" cy="${hy + 6}" rx="34" ry="37" fill="${SK}" stroke="${K}" stroke-width="3"/>`
+      + `<path d="M${cx - 34} ${hy - 6} q10 -22 34 -20 q24 -2 34 20 q-10 -10 -20 -10 q-6 8 -14 6 q-8 4 -14 -6 q-12 0 -20 10z" fill="${DR}" stroke="${K}" stroke-width="2.5"/>`;
+    // 얼굴
+    s += `<path d="M${cx - 26} ${hy - 2} l18 6 M${cx + 26} ${hy - 2} l-18 6" stroke="${K}" stroke-width="5" stroke-linecap="round"/>`
+      + `<circle cx="${cx - 13}" cy="${hy + 10}" r="10" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="${cx + 13}" cy="${hy + 10}" r="10" fill="#fff" stroke="${K}" stroke-width="2.5"/><circle cx="${cx - 13}" cy="${hy + 10}" r="2.6" fill="${K}"/><circle cx="${cx + 13}" cy="${hy + 10}" r="2.6" fill="${K}"/>`
+      + `<path d="M${cx - 21} ${hy + 14} l5 -2 M${cx - 20} ${hy + 18} l5 -3 M${cx + 21} ${hy + 14} l-5 -2 M${cx + 20} ${hy + 18} l-5 -3" stroke="#E8322E" stroke-width="1.6"/>`
+      + `<ellipse cx="${cx - 22}" cy="${hy + 26}" rx="6" ry="3.5" fill="#FF9FB0" opacity=".8"/><ellipse cx="${cx + 22}" cy="${hy + 26}" rx="6" ry="3.5" fill="#FF9FB0" opacity=".8"/>`
+      + (down
+        ? `<rect x="${cx - 15}" y="${hy + 26}" width="30" height="12" rx="3" fill="#fff" stroke="${K}" stroke-width="2.5"/><path d="M${cx - 15} ${hy + 32} h30 M${cx - 8} ${hy + 26} v12 M${cx} ${hy + 26} v12 M${cx + 8} ${hy + 26} v12" stroke="${K}" stroke-width="1.6"/>`
+        : `<path d="M${cx - 16} ${hy + 25} q16 -4 32 0 q-2 22 -16 22 q-14 0 -16 -22z" fill="#5A1A1A" stroke="${K}" stroke-width="2.5"/><path d="M${cx - 13} ${hy + 26} h26 v4 h-26z" fill="#fff"/><path d="M${cx - 7} ${hy + 42} q7 -6 14 0 q-7 4 -14 0z" fill="#E86A6A"/>`)
+      + `<path d="M${cx + 30} ${hy - 26} q7 10 0 15 q-7 -5 0 -15z M${cx - 36} ${hy - 14} q6 8 0 12 q-6 -4 0 -12z" fill="#8FD3FF" stroke="${K}" stroke-width="1.6"/>`;
+    // 내려찍는 순간: 바닥 충격
+    if (down) {
+      const ix = f(P2[0]), iy = 572;
+      const star = []; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2, r = i % 2 ? 22 : 46; star.push(`${f(+ix + Math.cos(a) * r * 1.3)},${f(iy + Math.sin(a) * r * 0.55)}`); }
+      s = `<polygon points="${star.join(' ')}" fill="#FFD23F" stroke="${K}" stroke-width="3"/><ellipse cx="${ix}" cy="${iy}" rx="22" ry="8" fill="#fff"/>` + s
+        + `<g stroke="${K}" stroke-width="3" stroke-linecap="round"><path d="M${+ix - 60} ${iy - 20} l-16 -10 M${+ix + 62} ${iy - 22} l16 -12 M${ix} ${iy - 40} v-14"/></g>`
+        + [[-70, -30, 9], [-50, -44, 7], [70, -34, 9], [52, -50, 6], [-84, -12, 6], [86, -14, 7]].map(([a, b, r]) => `<circle cx="${+ix + a}" cy="${iy + b}" r="${r}" fill="#F3E6CF" stroke="${K}" stroke-width="2"/>`).join('');
+    }
+    return `<g transform="translate(0 -26)"><g class="${down ? 'slamDown' : ''}">${s}</g></g>`;
+  }
   clock(x, y, r, fallen) {
     const K = '#1b1b1b';
     if (fallen) return `<g transform="translate(${x} ${y}) rotate(-70)"><circle r="${r}" fill="#fff" stroke="${K}" stroke-width="4"/><path d="M0 0 V${-r * 0.6} M0 0 L${r * 0.45} 0" stroke="${K}" stroke-width="3"/><path d="M${-r * 0.7} ${-r * 0.2} l${r * 0.5} ${r * 0.4} l${r * 0.3} -${r * 0.5}" fill="none" stroke="${K}" stroke-width="2"/></g>`;
@@ -518,7 +581,7 @@ class Component extends DCLogic {
       const R = this.rnd(7);
       for (let i = 0; i < Math.min(o.cracks, 8); i++) { const x = 20 + Math.round(R() * 300), y = 526 + Math.round(R() * 30), w = 30 + Math.round(R() * 30); s += `<path d="M${x} ${y} l${w * 0.3} -10 l${w * 0.2} 8 l${w * 0.3} -12 l${w * 0.2} 6" fill="none" stroke="${K}" stroke-width="3" stroke-linejoin="round"/>`; }
     }
-    if ((k === 'living') && o.photoDown) s += `<g transform="translate(140 534) skewX(-18) scale(1 .42)"><rect width="84" height="64" rx="4" fill="#B5793F" stroke="${K}" stroke-width="5"/><rect x="7" y="7" width="70" height="50" fill="#E9F2E1" stroke="${K}" stroke-width="3"/><path d="M14 12 l18 16 l-6 14 l22 10 M50 10 l-8 20 l18 14" stroke="#fff" stroke-width="4" fill="none"/></g><path d="M130 560 l-8 4 M236 552 l9 -3 M232 566 l8 3" stroke="#BFE3F5" stroke-width="3"/>`;
+    if ((k === 'living') && o.photoDown) s += `<g transform="translate(${o.mopWide ? 268 : 140} 534) skewX(-18) scale(1 .42)"><rect width="84" height="64" rx="4" fill="#B5793F" stroke="${K}" stroke-width="5"/><rect x="7" y="7" width="70" height="50" fill="#E9F2E1" stroke="${K}" stroke-width="3"/><path d="M14 12 l18 16 l-6 14 l22 10 M50 10 l-8 20 l18 14" stroke="#fff" stroke-width="4" fill="none"/></g><path d="M130 560 l-8 4 M236 552 l9 -3 M232 566 l8 3" stroke="#BFE3F5" stroke-width="3"/>`;
     if ((k === 'living') && o.clockDown) s += this.clock(34, 546, 17, 1) + `<path d="M8 556 l-6 -6 M60 556 l6 -6" stroke="${K}" stroke-width="2.5"/>`;
     if ((k === 'living') && o.frame2Down) s += `<g transform="translate(300 530) rotate(12)"><rect width="42" height="30" fill="#B5793F" stroke="${K}" stroke-width="3"/><rect x="5" y="5" width="32" height="20" fill="#BFE3F5" stroke="${K}" stroke-width="2"/><path d="M8 8 l16 16 M24 6 l9 18" stroke="#fff" stroke-width="2.5"/></g>`;
     if (o.slip) s += `<g transform="translate(150 540)"><path d="M0 10 q0 -10 12 -10 h14 q8 0 8 8 q0 8 -8 8 h-22 q-4 0 -4 -6z M40 10 q0 -10 12 -10 h14 q8 0 8 8 q0 8 -8 8 h-22 q-4 0 -4 -6z" fill="#FF9EC0" stroke="${K}" stroke-width="2.5"/><text x="96" y="16" font-family="Noto Sans KR" font-weight="900" font-size="14" fill="#fff" stroke="${K}" stroke-width="3" paint-order="stroke">가지런 ✓</text></g>`;
@@ -562,45 +625,52 @@ class Component extends DCLogic {
   // ---------- 컷 ----------
   cuts() {
     const C = (k, m, x, fy, w, o) => Object.assign({ k, m, x, fy, w }, o || {});
-    const LIV = [C('dad', 'frozen', 2, 514, 165), C('aj', 'crazy', 90, 500, 175, { a: 'hop' }), C('mom', 'watch', 226, 514, 140)];
+    const LIV = [C('dad', 'frozen', -2, 514, 140), C('aj', 'crazy', 102, 540, 160, { a: 'hop' }), C('mom', 'watch', 250, 514, 122)];
     const APT = [C('dad', 'calm', 40, 176, 74), C('mom', 'clean', 128, 182, 74), C('na', 'calm', 196, 182, 74), C('bro', 'wild', 96, 346, 168), C('aj', 'polite', 250, 520, 84)];
     return [
       { bg: 'apt', bgm: 'comic', ch: APT, lines: [
         { s: 'me', t: '층간소음 복수… 이렇게 하는 분, 보신 적 있어요?', lit: -1, fx: [['?!', 300, 80, 34, '#FFD23F', 8, 0.6]] },
-        { s: 'nar', t: '저희 집은 702호.\n바로 아래 602호엔… 밤낮없이 뛰는 초딩 형제가 살아요.', lit: 1, beats: [[2.1, { lit: 2 }]], noise: 1, fx: [['쿵쾅쿵쾅', 214, 226, 30, '#FF5A36', -6, 0.6], ['다다다다!', 236, 284, 22, '#fff', 6, 1.4]] },
-        { s: 'nar', t: '그리고 그 아래 502호엔…\n고3 딸을 둔, 아주 점잖은 아주머니가 사셨죠.', lit: 3, noise: 1, fx: [['(귀 막고 공부 중…)', 24, 500, 15, '#fff', -3, 0.7], ['교양', 296, 394, 22, '#3BB58A', 8, 1.6]] } ] },
+        { s: 'nar', t: '저희 집은 702호.', lit: 1 },
+        { s: 'nar', t: '바로 아래 602호엔…\n밤낮없이 뛰는 초딩 형제가 살아요.', add: 1, v: '2b', lit: 2, noise: 1, fx: [['쿵쾅쿵쾅', 214, 226, 30, '#FF5A36', -6, 0.3], ['다다다다!', 236, 284, 22, '#fff', 6, 1.2]] },
+        { s: 'nar', t: '그리고 그 아래 502호엔…', lit: 3, noise: 1, fx: [['(귀 막고 공부 중…)', 24, 500, 15, '#fff', -3, 0.7]] },
+        { s: 'nar', t: '고3 딸을 둔,\n아주 점잖은 아주머니가 사셨죠.', add: 1, v: '3b', lit: 3, noise: 1, fx: [['(귀 막고 공부 중…)', 24, 500, 15, '#fff', -3, 0], ['교양', 296, 394, 22, '#3BB58A', 8, 0.9]] } ] },
       { bg: 'night', bgm: 'comic', ch: [C('na', 'calm', 40, 520, 200)], lines: [
         { s: 'nar', t: '그러던 어느 날 밤 11시—', sfxs: [['bell', 1.2, .9]], beats: [[1.2, { na: 'shock' }]], fx: [['(꿀잠 3초 전)', 20, 250, 17, '#fff', -4, 0.2], ['띵동~', 226, 214, 34, '#FFD23F', 8, 1.2]] },
         { s: 'mev', t: '띵동…? 이 시간에 올 사람이 없는데.', mo: { na: 'shock' }, inset: 'guest', insetLeft: 1, fx: [['?', 216, 330, 44, '#fff', 10, 0.3]] },
         { s: 'me', t: '누구세요?', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], fx: [['(조심조심)', 150, 546, 15, '#fff', -3, 0.2]] },
-        { s: 'aj', t: '안녕하세요~ 아래층 502호예요.\n저희 윗집, 602호 애들이 쿵쿵거려서요…\n딸 공부에 방해가 돼서요.', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], inset: 'daughter', insetAt: 5.9, insetTop: 412, insetLeft: 1, beats: [[4.6, { aj: 'bow' }]], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 1.0]] } ] },
+        { s: 'aj', t: '안녕하세요~ 아래층 502호예요.', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 1.0]] },
+        { s: 'aj', t: '저희 윗집, 602호 애들이\n쿵쿵거려서요…', add: 1, v: '7b', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], beats: [[1.4, { aj: 'bow' }]], fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0], ['쿵쿵…', 40, 440, 26, '#FF5A36', -6, 1.2]] },
+        { s: 'aj', t: '딸 공부에 방해가 돼서요.', add: 1, v: '7c', bg: 'intercom', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'listen', 232, 520, 124)], mo: { aj: 'bow' }, inset: 'daughter', insetTop: 412, insetLeft: 1, fx: [['(교양 100%)', 136, 124, 15, '#fff', 4, 0]] } ] },
       { bg: 'intercom', bgm: 'comic', ch: [C('aj', 'polite', 60, 320, 170), C('na', 'shock', 232, 520, 124, { a: 'jit' })], lines: [
         { s: 'me', t: '저기… 저희는 602호가 아니라, 702호인데요?', beats: [[1.6, { bg: 'aptFlash' }], [2.8, { bg: '' }]], sfxs: [['whoosh', 1.6, .7]] },
-        { s: 'aj', t: '네~ 알아요.\n그래서 말인데… 실례지만, 제가 여기서 좀 뛰어도 될까요?', beats: [[4.3, { aj: 'sparkle' }]], fx: [['두둥!!', 236, 120, 44, '#FF4F4F', -8, 4.4], ['(눈만 반짝)', 40, 290, 16, '#fff', -4, 4.6], ['(동공 지진)', 150, 500, 16, '#fff', -3, 4.9]], sfxs: [['dundun', 4.4, .9]], shakeAt: 4.5 } ] },
+        { s: 'aj', t: '네~ 알아요.\n그래서 말인데…' },
+        { s: 'aj', t: '실례지만, 제가 여기서\n좀 뛰어도 될까요?', add: 1, v: '9b', beats: [[1.45, { aj: 'sparkle' }]], fx: [['두둥!!', 236, 120, 44, '#FF4F4F', -8, 1.55], ['(눈만 반짝)', 150, 392, 16, '#fff', -4, 1.75], ['(동공 지진)', 150, 500, 16, '#fff', -3, 2.0]], sfxs: [['dundun', 1.55, .9]], shakeAt: 1.6, gap: 1300 } ] },
       { bg: 'door', bgm: 'comic', ch: [C('mom', 'welcome', 6, 520, 180), C('aj', 'polite', 206, 520, 146)], lines: [
         { s: 'mom', t: '아이고~ 들어오세요, 들어오세요!', fx: [['망설임 0초', 20, 120, 30, '#FF4F7B', -6, 0.4], ['철컥!', 250, 200, 28, '#fff', 6, 0.1], ['(고민한 시간: 0.0초)', 24, 168, 15, '#fff', -4, 1.1]], sfxs: [['latch', 0.05, .7], ['creak', 0.3, .6]] },
         { s: 'aj', t: '그럼… 실례 좀 하겠습니다.', mo: { mom: 'nod', aj: 'bow' }, beats: [[1.0, { aj: 'polite' }], [1.8, { aj: 'breath' }]], fx: [['① (꾸벅)', 160, 140, 16, '#fff', -3, 0.2], ['② (슬리퍼 가지런히 ✓)', 150, 180, 15, '#fff', 3, 0.6], ['③ (원피스 매무새 착착)', 150, 220, 15, '#fff', -3, 1.1], ['후읍—', 236, 268, 30, '#fff', 6, 1.8]], sfxs: [['tiptoe', 0.5, .5]] } ] },
-      { bg: 'living', bgm: 'shoujo', ch: [C('dad', 'calm', 2, 514, 165), C('aj', 'polite', 84, 514, 175, { a: 'walkin' }), C('mom', 'watch', 226, 514, 140)], lines: [
+      { bg: 'living', bgm: 'shoujo', ch: [C('dad', 'calm', -2, 514, 140), C('aj', 'polite', 106, 548, 152, { a: 'walkin' }), C('mom', 'watch', 250, 514, 122)], lines: [
         { s: 'nar', t: '그 점잖던 아주머니가… 천천히 걸어오셨어요.', fx: [['(아빠: …누구세요?)', 16, 300, 16, '#fff', -3, 0.4], ['사뿐', 210, 540, 22, '#fff', 6, 0.6], ['사뿐', 150, 548, 22, '#fff', -4, 1.6], ['?', 120, 240, 34, '#fff', 8, 1.2], ['?', 330, 280, 30, '#fff', -6, 1.6]], sfxs: [['tiptoe', 0.3, .5], ['tiptoe', 1.4, .5]] },
-        { s: 'nar', t: '그리고… 아빠랑 엄마 앞에서,\n신들린 것처럼 미친 듯이 뛰기 시작했어요!!!', jump: 1, jStart: 1, jumpAt: 3.3, bgm: 'tense', bgmAt: 3.3, ch: LIV, beats: [[0, { aj: 'polite' }], [3.3, { aj: 'crazy' }]], flashAt: 3.3, fx: [['쿠웅!!', 150, 150, 46, '#FF5A36', -8, 3.3]] },
-        { s: 'mev', t: '방금… 공중에서 반 바퀴 도신 거 맞지?', jump: 1, ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'flip' }), C('mom', 'watch', 226, 514, 140)], bro: 'look', broMark: '?!' } ] },
+        { s: 'nar', t: '그리고… 아빠랑 엄마 앞에서,', ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'polite', 106, 548, 152), C('mom', 'watch', 250, 514, 122)] },
+        { s: 'nar', t: '신들린 것처럼\n미친 듯이 뛰기 시작했어요!!!', add: 1, v: '13b', jump: 1, jStart: 1, jumpAt: 0, bgm: 'tense', bgmAt: 0, ch: LIV, beats: [[0, { aj: 'crazy' }]], flashAt: 0, fx: [['쿠웅!!', 150, 150, 46, '#FF5A36', -8, 0]] },
+        { s: 'mev', t: '방금… 공중에서 반 바퀴 도신 거 맞지?', jump: 1, ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'crazy2', 102, 540, 160, { a: 'flip' }), C('mom', 'watch', 250, 514, 122)], bro: 'look', broMark: '?!' } ] },
       { bg: 'living', bgm: 'tense', ch: LIV, lines: [
         { s: 'mev', t: '아빠는 리모컨 쥔 채로… 숨을 안 쉬고 계시고.', jump: 1, bg: 'dadZ', ch: [C('aj', 'scream', 236, 330, 110, { a: 'hop', z: 0 }), C('dad', 'hold', 20, 520, 300)], fx: [['(숨 참기 12초째…)', 20, 120, 17, '#fff', -4, 0.8]] },
         { s: 'mev', t: '가족사진 속 할아버지 표정이 바뀐 건… 기분 탓이겠지?', jump: 1, bg: 'photoZ', ch: [], beats: [[1.8, { eye: 1 }]], fx: [['(움찔)', 40, 470, 26, '#fff', -6, 1.8], ['(할아버지: 이게 뭔 일이여…)', 120, 112, 15, '#fff', 3, 2.4]] },
         { s: 'mev', t: '근데… 왜 내 속이 다 시원하냐.', jump: 1, max: 1, ch: LIV, bro: 'scared', broMark: '!!' } ] },
-      { bg: 'living', bgm: 'tense', ch: [C('dad', 'relief', 2, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'freeze' }), C('mom', 'call', 226, 514, 140)], lines: [
+      { bg: 'living', bgm: 'tense', ch: [C('dad', 'relief', -2, 514, 140), C('aj', 'crazy2', 102, 540, 160, { a: 'freeze' }), C('mom', 'call', 250, 514, 122)], lines: [
         { s: 'mom', t: '저기… 아주머니!', bgm: '', drops: 1, gap: 1100, fx: [['뚝.', 40, 130, 44, '#fff', 0, 0.2], ['(땀방울까지 일시정지)', 150, 190, 15, '#fff', 3, 0.6]], sfxs: [['scratch', 0, .8]] },
-        { s: 'mev', t: '그래, 엄마… 이제 말려야지.', bgm: '', drops: 1, ch: [C('dad', 'relief', 2, 514, 165), C('aj', 'crazy2', 90, 500, 175, { a: 'freeze' }), C('mom', 'watch', 226, 514, 140, { a: 'approach' })], fx: [['째깍…', 160, 170, 22, '#fff', -4, 0.4], ['째깍…', 170, 206, 22, '#fff', 4, 1.4], ['(아빠: 드디어…!)', 16, 300, 16, '#fff', -3, 0.8]], sfxs: [['tick', 0.3, .5], ['tick', 1.3, .5]] },
+        { s: 'mev', t: '그래, 엄마… 이제 말려야지.', bgm: '', drops: 1, ch: [C('dad', 'relief', -2, 514, 140), C('aj', 'crazy2', 102, 540, 160, { a: 'freeze' }), C('mom', 'watch', 250, 514, 122, { a: 'approach' })], fx: [['째깍…', 160, 170, 22, '#fff', -4, 0.4], ['째깍…', 170, 206, 22, '#fff', 4, 1.4], ['(아빠: 드디어…!)', 16, 300, 16, '#fff', -3, 0.8]], sfxs: [['tick', 0.3, .5], ['tick', 1.3, .5]] },
         { s: 'mom', t: '이것도 좀… 써 보세요.', bg: 'rays', ch: [C('aj', 'sparkle', 4, 520, 175), C('mom', 'offer', 196, 520, 170, { f: 1 })], flashAt: 0.1, flashCol: '#FFF7C2', fx: [['✨ 전설의 마대자루 ✨', 34, 120, 30, '#FF4F7B', -4, 0.6], ['(두 손으로 공손히)', 120, 172, 16, '#fff', 3, 1.2]], sfxs: [['sparkle', 0.1, .8], ['pow', 0.15, .7]] },
         { s: 'mev', t: '엄마?!?!', bg: 'pinkZ', ch: [C('na', 'shock', 20, 520, 250, { a: 'jit' }), C('dad', 'turn', 240, 520, 130)], fx: [['!!!', 270, 140, 56, '#FF4F4F', 10, 0], ['(아빠 고개 홱)', 236, 330, 15, '#fff', 4, 0.3]], shakeAt: 0 } ] },
-      { bg: 'living', bgm: 'tense', ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'mopUp', 100, 514, 180), C('mom', 'proud', 226, 514, 140)], lines: [
-        { s: 'nar', t: '바닥을 부숴 버릴 듯한 기세로…\n5분 동안, 아랫집에 메시지를 전하셨어요.', mop: 1, mStart: 1 },
+      { bg: 'living', bgm: 'tense', ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'mopUp', 96, 540, 186), C('mom', 'proud', 250, 514, 122)], lines: [
+        { s: 'nar', t: '바닥을 부숴 버릴 듯한 기세로…', mop: 1, mStart: 1 },
+        { s: 'nar', t: '5분 동안, 아랫집에\n메시지를 전하셨어요.', add: 1, v: '22b', mop: 1 },
         { s: 'mev', t: '쾅! 할 때마다… 우리 집 바닥이 울고 있어.', mop: 1, bro: 'scared', broMark: '덜덜' } ] },
       { bg: 'living', bgm: 'tense', ch: [C('aj', 'mopUp', 0, 480, 140, { z: 0 }), C('mom', 'manic', 130, 520, 230, { a: 'bobf' })], lines: [
         { s: 'mom', t: '하나! 둘! 더 세게요!', mop: 1, beats: [[0.95, { mom: 'groove' }], [1.3, { mom: 'manic' }]], fx: [['하나!', 160, 130, 34, '#FF4F7B', -6, 0.1], ['둘!!', 260, 170, 38, '#FF4F7B', 6, 0.95], ['(엄마 텐션 MAX)', 20, 200, 16, '#fff', -4, 1.3]], sfxs: [['clap', 0.1, .6], ['clap', 0.95, .6]] },
         { s: 'mev', t: '엄마까지… 눈이 돌았어.', mop: 1, ch: [C('mom', 'groove', 60, 520, 270, { a: 'bobf' })], bg: 'pinkZ', fx: [['(눈에 별 뜸)', 24, 130, 24, '#FF4F7B', -5, 0.5], ['(구령 장인 데뷔)', 210, 172, 16, '#fff', 4, 1.0]] },
-        { s: 'mev', t: '602호 애들아… 오늘은 일찍 자자.', mop: 1, mEnd: 1, ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'mopUp', 100, 514, 180), C('mom', 'groove', 226, 514, 140, { a: 'bobf' })], bro: 'blanket', broMark: '' } ] },
-      { bg: 'living', bgm: 'comic', ch: [C('dad', 'frozen', 2, 514, 165), C('aj', 'after', 110, 514, 165), C('mom', 'proud', 226, 514, 140)], lines: [
+        { s: 'mev', t: '602호 애들아… 오늘은 일찍 자자.', mop: 1, mEnd: 1, ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'mopUp', 96, 540, 186), C('mom', 'groove', 250, 514, 122, { a: 'bobf' })], bro: 'blanket', broMark: '' } ] },
+      { bg: 'living', bgm: 'comic', ch: [C('dad', 'frozen', -2, 514, 140), C('aj', 'after', 106, 548, 152), C('mom', 'proud', 250, 514, 122)], lines: [
         { s: 'aj', t: '아이고, 고맙습니다~\n그럼 안녕히 계세요.', beats: [[2.0, { aj: 'bow' }]], fx: [['(산발 머리 쓱쓱)', 130, 236, 15, '#fff', -4, 0.1], ['(마대자루 두 손 반납)', 196, 300, 15, '#fff', 3, 0.7], ['(90도 인사)', 130, 548, 16, '#fff', -3, 2.0]] },
         { s: 'mev', t: '숨을 몰아쉬며… 아빠가 한마디 하셨다.', wait: 700, bgm: '', ch: [C('dad', 'exhale', 20, 520, 300)], bg: 'dadZ', fx: [['탁!', 270, 120, 46, '#fff', 8, -0.7]], sfxs: [['slam', -0.7, .9], ['tick', 0.4, .4], ['tick', 1.4, .4]] },
         { s: 'dad', t: '…저 여자는, 미친 여자야.', bgm: '', ch: [C('dad', 'turn', 20, 520, 300)], beats: [[0.9, { dad: 'deadpan' }]], bg: 'dadZ', gap: 1500, fx: [['(우리 집 가훈 등극)', 24, 130, 18, '#fff', -4, 2.2], ['— 702호 아빠, 2026', 170, 172, 15, '#fff', 3, 2.6]] } ] },
@@ -835,7 +905,10 @@ class Component extends DCLogic {
     const maxOn = st.maxAt && (still || now - st.maxAt < 1600) && jump;
     const afterMax = !!st.maxAt;
     const thN = last ? last.n : 0;
-    const chars = (mo.bg === 'aptFlash' ? [] : (l.ch || c.ch)).map(x => Object.assign({}, x, mo[x.k] ? { m: mo[x.k] } : {}));
+    let chars = (mo.bg === 'aptFlash' ? [] : (l.ch || c.ch)).map(x => Object.assign({}, x, mo[x.k] ? { m: mo[x.k] } : {}));
+    const mopWide = mop && bgKey === 'living' && chars.some(x => x.k === 'aj' && x.m === 'mopUp' && x.z == null);
+    if (mopWide) chars = chars.filter(x => x.k !== 'aj').map(x => x.k === 'dad' ? Object.assign(x, { x: -2, w: 140 }) : x.k === 'mom' ? Object.assign(x, { x: 250, w: 122 }) : x);
+    const mopDown = still ? st.thumps.length % 2 === 1 : (recent && tAge < 360);
     const pack = (k) => chars.filter(x => x.k === k).map((x, i) => {
       const h = Math.round(x.w * (k === 'bro' ? 200 / 280 : 1.4));
       let cls = x.a || '', m = x.m;
@@ -854,7 +927,7 @@ class Component extends DCLogic {
       if (k === 'mom' && mop && bgKey === 'living' && ev === 'mom' && x.m === 'proud') m = 'clap';
       if (k === 'dad' && ev === 'dad' && bgKey === 'living') cls = 'shBigA';
       if (k === 'dad' && ['frozen', 'hold', 'choke'].includes(m) && !cls) cls = 'jit';
-      return { x: x.x, b: 700 - x.fy, w: x.w, h, z: x.z != null ? x.z : 1 + i, sx: x.f ? -1 : 1, cls, m, k };
+      return { x: x.x, b: 700 - x.fy, w: x.w, h, z: x.z != null ? x.z : (x.k === 'aj' ? 6 : 1 + i), sx: x.f ? -1 : 1, cls, m, k };
     });
     const pop = st.step % 2 ? 'popA' : 'popB';
     let fxHtml = (l.fx || []).map(([t, x, y, s, col, r, d]) => `<span class="sfx ${pop}${s <= 20 ? ' smallT' : ''}" style="position:absolute;left:${x}px;top:${y}px;font-size:${s}px;color:${s <= 20 && col === '#1b1b1b' ? '#fff' : col};rotate:${r}deg;animation-delay:${still ? 0 : Math.max(0, d + (l.wait || 0) / 1000)}s">${t}</span>`).join('');
@@ -866,7 +939,7 @@ class Component extends DCLogic {
       const fs = last.big ? 44 : 34;
       if (bgKey === 'living' || bgKey === 'dadZ' || bgKey === 'photoZ' || bgKey === 'zenZ') {
         const zoomBg = bgKey !== 'living';
-        fxHtml += `<span class="sfx ${A}" style="position:absolute;left:${Math.round(bgKey === 'dadZ' ? 6 + R() * 60 : bgKey === 'photoZ' ? 190 + R() * 90 : 10 + R() * 240)}px;top:${Math.round(bgKey === 'dadZ' ? 214 + R() * 30 : bgKey === 'photoZ' ? 420 + R() * 40 : bgKey === 'zenZ' ? 496 + R() * 20 : 470 + R() * 40)}px;font-size:${fs}px;color:${mop ? '#FF5A36' : '#FFD23F'};rotate:${Math.round(R() * 24 - 12)}deg">${W[thN % 4]}</span>`;
+        fxHtml += `<span class="sfx ${A}" style="position:absolute;left:${Math.round(mopWide ? 252 + R() * 36 : bgKey === 'dadZ' ? 6 + R() * 60 : bgKey === 'photoZ' ? 190 + R() * 90 : 10 + R() * 240)}px;top:${Math.round(mopWide ? 250 + R() * 70 : bgKey === 'dadZ' ? 214 + R() * 30 : bgKey === 'photoZ' ? 420 + R() * 40 : bgKey === 'zenZ' ? 496 + R() * 20 : 470 + R() * 40)}px;font-size:${fs}px;color:${mop ? '#FF5A36' : '#FFD23F'};rotate:${Math.round(R() * 24 - 12)}deg">${W[thN % 4]}</span>`;
         if (bgKey === 'living') fxHtml += `<span class="ring" style="position:absolute;left:${mop ? 80 : 92}px;top:512px;width:200px;height:40px;border-radius:50%;border:6px solid rgba(255,255,255,.85);pointer-events:none"></span>`;
       }
       const big = last.big || afterMax || mop;
@@ -888,7 +961,7 @@ class Component extends DCLogic {
     if (bgKey === 'photoZ') o.tilt = Math.min(10, st.mad / 10) * (recent && tAge < 300 ? (thN % 2 ? 1 : -1) : 0.5);
     const flicker = (jump && st.mad > 60) || mop;
     const sceneSvg = this.bgSvg(bgKey, o);
-    const frontSvg = this.frontOf(bgKey, l, { lit: mo.lit, slip: !!l.slip, photoDown, clockDown, frame2Down, cracks: bgKey === 'living' ? cracks : 0, flicker: flicker && bgKey === 'living' && !still, dust: dustS });
+    const frontSvg = this.frontOf(bgKey, l, { mopWide, lit: mo.lit, slip: !!l.slip, photoDown, clockDown, frame2Down, cracks: bgKey === 'living' ? cracks : 0, flicker: flicker && bgKey === 'living' && !still, dust: dustS }) + (mopWide ? this.mopper(mopDown, thN) : '');
     if (photoDown && st.ci === 5 && now - st.maxAt < 2200 && !still) fxHtml += `<span class="sfx popA" style="position:absolute;left:150px;top:470px;font-size:34px;color:#fff;rotate:8deg">쨍그랑!</span>`;
     const ins = l.inset && !(l.insetAt && el < l.insetAt) ? this.inset(l.inset) : null;
     // 큰 글씨 연출
@@ -936,7 +1009,7 @@ class Component extends DCLogic {
       gBtn: gOn, tap: () => this.tap(), btnAria: jump ? '아주머니 더 높이 뛰게 하기 (선택)' : '마대자루 쾅 내려찍기 (선택)', btnBob: (jump ? st.mad > 66 : true) ? 'bobf' : 'bob',
       btnBg: jump ? '#FF8A3D' : '#E23B3B', btnIcon: jump ? ICON_J : ICON_M, btnLabel: jump ? '쿵!' : '쾅!', btnSub: taps ? '×' + taps : '눌러봐!',
       showCm: !!l.cm, cmCount: '3,127', cms: l.cm ? cmt.map(([n, e, col, lk, best, t], k) => ({ n, e, c: col, l: lk, best: !!best, t, d: still ? 0 : (0.4 + k * 1.15).toFixed(2) })) : [],
-      boxDisp: l.noBox ? 'none' : 'block', boxPadR: gOn ? 110 : 14, boxBg: echo ? '#F4ECFF' : '#fff', txtSize: l.t.length > 44 ? 18 : (l.t.length > 22 || longest > 15 ? 19 : 21),
+      boxDisp: l.noBox ? 'none' : 'block', boxPadR: gOn ? 110 : 14, boxBg: echo ? '#F4ECFF' : '#fff', txtSize: 19,
       spkName: sp[0], spkColor: sp[1], spkText: sp[2], txtCol: echo ? '#5B2A86' : '#1b1b1b', txtShadow: echo ? '3px 0 0 rgba(155,93,229,.28), 6px 0 0 rgba(155,93,229,.14)' : 'none',
       shownText: l.t.slice(0, still ? l.t.length : st.shown), restText: still ? '' : l.t.slice(st.shown), caret: st.typing && !still && st.started ? '▍' : '',
       eqCls: st.typing && st.started && !still && !st.sound ? 'eq' : '', bars: hs.map((h, i) => ({ h: st.sound && !still ? 3 + Number((st.lf || '0000000000000')[i < 13 ? 12 - i : i - 13]) * 3.4 : h, d: (i % 7) * 0.07 })),
