@@ -943,7 +943,7 @@ class Component extends DCLogic {
       if (window.Kakao && window.Kakao.isInitialized && window.Kakao.isInitialized()) {
         window.Kakao.Share.sendDefault({ objectType: 'feed',
           content: { title: '밤 11시, 우리 집에 뛰러 온 아랫집 아줌마 | 라디오 레전드 사연툰', description: '"제가 여기서 좀 뛰어도 될까요?" 윗집 복수를 윗윗집에서 하는 아주머니',
-            imageUrl: SITE + 'img/kakao3.png?v=1', imageWidth: 800, imageHeight: 400, link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
+            imageUrl: SITE + 'img/kakao3.png?v=2', imageWidth: 800, imageHeight: 400, link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } },
           buttons: [{ title: '사연 보러가기', link: { mobileWebUrl: SHARE_URL, webUrl: SHARE_URL } }] });
         if (window.gtag) window.gtag('event', 'share', { method: 'kakao', story: 3 });
         return;
