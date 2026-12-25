@@ -166,7 +166,7 @@
 @keyframes s3dash{from{stroke-dashoffset:520}to{stroke-dashoffset:0}}
 </style>
 </helmet>
-<div class="s3" style="width: 390px; height: 844px; display: flex; flex-direction: column; background: #1b1b1b; font-family: 'Jua', sans-serif; color: #1b1b1b; overflow: hidden">
+<div class="s3" style="word-break: keep-all; width: 390px; height: 844px; display: flex; flex-direction: column; background: #1b1b1b; font-family: 'Jua', sans-serif; color: #1b1b1b; overflow: hidden">
 
 <div style="flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 14px">
 <span style="flex: none; color: #FFD23F; font-size: 13px">컷 {{cutNum}}/{{cutTotal}}</span>
@@ -217,9 +217,9 @@
 
 <sc-if value="{{gHud}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 10px; right: 10px; top: 8px; z-index: 4; padding: 7px 12px 8px; background: rgba(27,27,27,.92); border: 3px solid #FFD23F; border-radius: 14px; color: #fff; pointer-events: none">
-<div style="display: flex; justify-content: space-between; align-items: baseline; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 15px"><span>{{hudTitle}}</span><span style="color: #FFD23F; font-size: {{hudValSize}}px">{{hudVal}}</span></div>
+<div style="display: flex; justify-content: space-between; align-items: baseline; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 15px; white-space: nowrap"><span>{{hudTitle}}</span><span style="color: #FFD23F; font-size: {{hudValSize}}px">{{hudVal}}</span></div>
 <div style="position: relative; height: 16px; margin-top: 5px; border: 3px solid #fff; border-radius: 999px; background: #333; overflow: hidden"><div style="width: {{hudPct}}%; height: 100%; background: {{hudBar}}; transition: width .12s linear"></div></div>
-<div style="display: {{hudStepsDisp}}; font-size: 12px; margin-top: 3px; color: #ccc"><span style="width: 35%">① 점잖음</span><span style="width: 40%">② 해방</span><span>③ 광기 MAX</span></div>
+<div style="display: {{hudStepsDisp}}; font-size: 12px; margin-top: 3px; color: #ccc; white-space: nowrap"><span style="width: 35%">① 점잖음</span><span style="width: 40%">② 해방</span><span>③ 광기 MAX</span></div>
 </div>
 </sc-if>
 
@@ -251,21 +251,21 @@
 <sc-if value="{{capOn}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; left: 0; right: 0; top: -40px; display: flex; justify-content: center; pointer-events: none"><span class="popA" style="padding: 4px 12px; background: rgba(27,27,27,.88); color: #FFD23F; border: 2px solid #fff; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 16px; white-space: nowrap">{{capTxt}}</span></div>
 </sc-if>
-<span style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: {{spkColor}}; color: {{spkText}}; font-size: 13px; margin-bottom: 6px">{{spkName}}</span>
+<span style="display: inline-block; padding: 2px 10px; border-radius: 999px; background: {{spkColor}}; color: {{spkText}}; font-size: 13px; margin-bottom: 6px; white-space: nowrap">{{spkName}}</span>
 <p style="margin: 0; font-size: {{txtSize}}px; line-height: 1.38; white-space: pre-line; word-break: keep-all; color: {{txtCol}}; text-shadow: {{txtShadow}}">{{shownText}}<span class="caret" style="color: #FF4F7B; position: absolute">{{caret}}</span><span style="color: transparent; text-shadow: none">{{restText}}</span></p>
 </div>
 
 <sc-if value="{{showStart}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 8; background: rgba(20,20,30,.74); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 0 18px">
-<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px">📻 라디오 레전드 사연툰 #3</span>
-<span style="padding: 10px 16px; background: #FFD23F; border: 4px solid #1b1b1b; border-radius: 12px; font-family: 'Black Han Sans', sans-serif; font-size: 27px; line-height: 1.2; text-align: center; rotate: -3deg">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
+<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; white-space: nowrap">📻 라디오 레전드 사연툰 #3</span>
+<span style="padding: 10px 16px; background: #FFD23F; border: 4px solid #1b1b1b; border-radius: 12px; font-family: 'Black Han Sans', sans-serif; font-size: 27px; line-height: 1.2; text-align: center; white-space: nowrap; rotate: -3deg">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
 <button onClick="{{start}}" class="bob" style="min-height: 64px; padding: 0 30px; border: 4px solid #1b1b1b; border-radius: 999px; background: #FF4F7B; color: #fff; font-family: 'Black Han Sans', sans-serif; font-size: 26px; box-shadow: 0 6px 0 #1b1b1b; cursor: pointer">▶ 시작</button>
 </div>
 </sc-if>
 <sc-if value="{{ovEnd}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; z-index: 7; background: rgba(20,20,20,.86); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 24px">
-<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px">📻 라디오 레전드 사연툰 #3</span>
-<span style="font-family: 'Black Han Sans', sans-serif; font-size: 27px; line-height: 1.25; color: #FFD23F; text-align: center">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
+<span style="padding: 5px 14px; background: #1b1b1b; color: #fff; border: 3px solid #FFD23F; border-radius: 999px; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; white-space: nowrap">📻 라디오 레전드 사연툰 #3</span>
+<span style="font-family: 'Black Han Sans', sans-serif; font-size: 27px; line-height: 1.25; color: #FFD23F; text-align: center; white-space: nowrap">밤 11시, 우리 집에<br>뛰러 온 아랫집 아줌마</span>
 <span style="color: #fff; font-size: 16px">- 끝 -</span>
 <button onClick="{{share}}" style="width: 100%; min-height: 60px; border: 4px solid #1b1b1b; border-radius: 14px; background: #FEE500; color: #191919; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 20px; box-shadow: 0 5px 0 #1b1b1b; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px"><svg aria-hidden="true" width="30" height="26" viewBox="0 0 30 26" style="flex: none"><path d="M15 2 C7.3 2 2 6.6 2 12 c0 3.4 2.1 6.3 5.4 8.1 L6 25 l6 -3.6 c1 .2 2 .3 3 .3 c7.7 0 13 -4.6 13 -9.7 S22.7 2 15 2z" fill="#3A1D1D" stroke="#1b1b1b" stroke-width="2" stroke-linejoin="round"></path><circle cx="9.5" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="15" cy="12" r="1.8" fill="#FEE500"></circle><circle cx="20.5" cy="12" r="1.8" fill="#FEE500"></circle></svg><span>카톡 단톡방에 투척하기</span></button>
 <sc-if value="{{shareMsg}}" hint-placeholder-val="{{ false }}"><span role="status" style="color: #FEE500; font-size: 15px; text-align: center">{{shareMsg}}</span></sc-if>
@@ -283,7 +283,8 @@
 <span class="{{eqCls}}" style="flex: 1; height: {{b.h}}px; transition: height .07s linear; background: {{spkColor}}; border-radius: 2px; animation-delay: {{b.d}}s"></span>
 </sc-for>
 </div>
-<button onClick="{{next}}" aria-label="다음 장면" style="flex: none; min-height: 40px; padding: 0 16px; border: 3px solid #1b1b1b; border-radius: 999px; background: {{nextBg}}; color: #1b1b1b; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; box-shadow: 0 4px 0 #1b1b1b; cursor: pointer; opacity: {{nextOp}}">다음 ▶</button>
+<button onClick="{{prev}}" aria-label="이전 장면" style="flex: none; min-height: 40px; padding: 0 12px; border: 3px solid #555; border-radius: 999px; background: transparent; color: #fff; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 15px; cursor: pointer; white-space: nowrap; opacity: {{prevOp}}">◀ 이전</button>
+<button onClick="{{next}}" aria-label="다음 장면" style="flex: none; min-height: 40px; padding: 0 16px; border: 3px solid #1b1b1b; border-radius: 999px; background: {{nextBg}}; color: #1b1b1b; font-family: 'Noto Sans KR', sans-serif; font-weight: 900; font-size: 17px; box-shadow: 0 4px 0 #1b1b1b; cursor: pointer; white-space: nowrap; opacity: {{nextOp}}">다음 ▶</button>
 </div>
 </div>
 
@@ -403,7 +404,8 @@ class Component extends DCLogic {
     let s = '';
     if (k === 'apt') {
       const lit = l.lit || 3;
-      [[30, 1], [198, 2], [366, 3]].forEach(([y, n]) => { if (lit < n) s += `<rect x="14" y="${y}" width="338" height="170" fill="#0B0E20" opacity=".74"/>`; });
+      [[30, 1], [198, 2], [366, 3]].forEach(([y, n]) => { if (lit !== n) s += `<rect x="14" y="${y}" width="338" height="170" fill="#0B0E20" opacity=".82"/>`; });
+      { const y = [30, 198, 366][lit - 1]; s += `<rect x="12" y="${y - 1}" width="342" height="172" rx="4" fill="none" stroke="#FFD23F" stroke-width="5"><animate attributeName="stroke-opacity" values="1;.45;1" dur="1.2s" repeatCount="indefinite"/></rect>`; }
       s += this.tag(24, 38, '702호 ★ 우리 집', '#FFD23F', K, 15) + this.tag(24, 206, '602호', '#fff', K, 15) + this.tag(24, 374, '502호', '#fff', K, 15);
     }
     if (k === 'aptFlash') {
@@ -545,6 +547,19 @@ class Component extends DCLogic {
     a._fi = setInterval(() => { const k = Math.min(1, (Date.now() - t0) / 500); try { a.volume = Math.max(0, Math.min(1, from + (to - from) * k)); } catch (e) {} if (k >= 1) { clearInterval(a._fi); a._fi = null; if (done) done(); } }, 40);
   }
   stopAll() { this.clearTimers(); this.stopVoice(); (this.fxa || []).forEach(a => { try { a.pause(); } catch (e) {} }); this.fxa = []; if (this.bg) { try { this.bg.a.pause(); } catch (e) {} this.bg = null; } }
+  back() {
+    const st = this.state, cuts = this.cuts(), flat = [];
+    cuts.forEach((c, i) => c.lines.forEach((l, j) => flat.push([i, j, l])));
+    let k = flat.findIndex(x => x[0] === st.ci && x[1] === st.li) - 1;
+    while (k > 0 && flat[k][2].end) k--;
+    if (k < 0) return;
+    const jS = flat.findIndex(x => x[2].jStart), mS = flat.findIndex(x => x[2].mStart);
+    const reset = {};
+    if (k < jS) Object.assign(reset, { mad: 0, maxAt: 0, jTaps: 0, thumps: [] });
+    if (k < mS) Object.assign(reset, { mopT: 300, dingAt: 0, mTaps: 0 });
+    if (Object.keys(reset).length) this.setState(reset);
+    this.setLine(flat[k][0], flat[k][1]);
+  }
   advance() {
     const st = this.state, cuts = this.cuts(), c = cuts[st.ci];
     if (st.li < c.lines.length - 1) this.setLine(st.ci, st.li + 1);
@@ -822,6 +837,8 @@ class Component extends DCLogic {
       shownText: l.t.slice(0, still ? l.t.length : st.shown), restText: still ? '' : l.t.slice(st.shown), caret: st.typing && !still && st.started ? '▍' : '',
       eqCls: st.typing && st.started && !still && !st.sound ? 'eq' : '', bars: hs.map((h, i) => ({ h: st.sound && !still ? 3 + Number((st.lf || '0000000000000')[i < 13 ? 12 - i : i - 13]) * 3.4 : h, d: (i % 7) * 0.07 })),
       nextBg: st.started ? '#FFD23F' : '#999', nextOp: st.started ? 1 : .5,
+      prevOp: st.started && (st.ci > 0 || st.li > 0) ? 1 : .35,
+      prev: () => { if (!st.started || (st.ci === 0 && st.li === 0) || Date.now() - (this.lineAt || 0) < 250) return; this.back(); },
       next: () => {
         if (!st.started || Date.now() - (this.lineAt || 0) < 300) return;
         if (st.typing) { this.clearTimers(); this.setState({ shown: l.t.length, typing: false }); if (l.mEnd) this.doDing(st.ci, st.li); else { if (l.max) this.doMax(); this.later(() => this.auto(st.ci, st.li), 1200); } return; }
